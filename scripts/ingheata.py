@@ -94,6 +94,11 @@ def probleme_inghetare() -> list[str]:
             t = max(x["rezultat"]["tokeni_iesire"] for x in valide)
             if api.MAX_TOKENS[C.CONSILIER] < 2 * t:
                 pb.append(f"limita de tokeni {api.MAX_TOKENS[C.CONSILIER]} < 2 x {t} (cel mai lung raspuns, faza {f})")
+    for f in faze:                                                       # L60
+        cpt = RP.caractere_pe_token(f)
+        if cpt is not None and cpt < 2:
+            pb.append(f"raportul minim caractere/token in faza {f} e {cpt} < 2: rezerva din api.rezerva_apel nu e "
+                      "acoperitoare (L60)")
     if not api.PRETURI_REVERIFICATE:
         pb.append("api.PRETURI_REVERIFICATE lipseste: reverifica preturile Sonnet 5.5 si treci data")
     if R.PLAFON_USD["principal"] > R.PLAFON_MAXIM_USD:

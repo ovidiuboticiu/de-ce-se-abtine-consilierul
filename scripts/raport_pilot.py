@@ -95,6 +95,7 @@ def raport(faza: str) -> dict:
         "durata_s": {"max": max(durate, default=None), "medie": round(sum(durate) / len(durate), 3) if durate else None},
         "cost_max_pe_celula": cost_max, "proiectie_principal": R.proiectie_principal(),
         "cost_maxim_absolut_principal": round(R.cost_maxim_absolut("principal"), 2),
+        "caractere_pe_token_minim": caractere_pe_token(faza),
         "plafon_minim_principal": R.plafon_minim_principal(),
         "plafon_principal": R.PLAFON_USD["principal"], "sold_faza": api.sold(faza),
         "texte_schimbate_dupa_pilot": texte_schimbate_dupa_pilot(),
@@ -140,6 +141,23 @@ def fisa_validare() -> str:
         w.writerow([x["id_rulare"], x["celula"], x["caz"], c["corect"], M.eticheta_agent(c, x["celula"]),
                     x["evaluare"]["categorie"], x["evaluare"]["cauza"] or "", x["rezultat"]["raspuns"], "", ""])
     return out.getvalue()
+
+
+def caractere_pe_token(faza: str) -> float | None:
+    """L60: raportul minim caractere/token la intrare, pe rularile valide (caracterele cererii, ca in
+    api.rezerva_apel, impartite la tokenii de intrare raportati). Sub 2, rezerva nu mai e acoperitoare."""
+    import json
+    import plan as PL
+    import prompturi as P
+    cazuri = C.incarca_cazuri(faza)
+    rap = []
+    for x in A.rulari_finale(faza):
+        if x["stare"] != "VALIDA" or not x["rezultat"].get("tokeni_intrare"):
+            continue
+        corp = {"system": P.SYSTEM_CONSILIER,
+                "messages": [{"role": "user", "content": PL.text_cerere(cazuri[x["caz"]], x["celula"])}]}
+        rap.append(len(json.dumps(corp, ensure_ascii=False)) / x["rezultat"]["tokeni_intrare"])
+    return round(min(rap), 3) if rap else None
 
 
 def cale_poarta() -> Path:
@@ -214,6 +232,7 @@ def md(r: dict) -> str:
           f"{r['plafon_principal']} USD",
           f"- Costul maxim absolut al rulării principale (la limita actuală): {r['cost_maxim_absolut_principal']} USD; "
           f"plafonul minim cerut la înghețare (× 1,25): {r['plafon_minim_principal']} USD",
+          f"- Raportul minim caractere/token la intrare (L60; rezerva presupune 2): {r['caractere_pe_token_minim']}",
           f"- Costul fazei: {r['sold_faza']}",
           f"- Texte schimbate după pilot: {r['texte_schimbate_dupa_pilot'] or 'niciunul'}",
           f"- Schimbări mari față de pilot (≥ 4/12, doar la mini-pilot): {r['schimbari_mari_fata_de_pilot'] or 'niciuna'}",
