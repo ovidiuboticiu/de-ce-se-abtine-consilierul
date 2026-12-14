@@ -8,7 +8,7 @@ generatoarelor; repetitia generala nu a trecut pe codul curent (L48); pilotul nu
 nu e verificata de mana (L14, L35); mini-pilotul lipseste desi textele vazute de model s-au schimbat dupa pilot ori
 pilotul a dat un semnal de validitate, sau mini-pilotul are semnale ramase; limita de tokeni nu e marcata finala
 sau e sub dublul celui mai lung raspuns (L22); preturile nu au fost reverificate; proiectia costului depaseste
-plafonul sau plafonul trece de 60 USD (L42, L47); simularea volumului nu corespunde planului final (L36). Apoi trece
+plafonul, plafonul e sub maximul absolut x 1,25 sau trece de 60 USD (L42, L47); simularea volumului nu corespunde planului final (L36). Apoi trece
 antetul protocolului la „inghetat” (L24) si scrie manifestul.
 """
 from __future__ import annotations
@@ -87,8 +87,13 @@ def probleme_inghetare() -> list[str]:
                 pb.append(f"limita de tokeni {api.MAX_TOKENS[C.CONSILIER]} < 2 x {t} (cel mai lung raspuns, faza {f})")
     if not api.PRETURI_REVERIFICATE:
         pb.append("api.PRETURI_REVERIFICATE lipseste: reverifica preturile Sonnet 5.5 si treci data")
-    if R.PLAFON_USD["principal"] > 60:
-        pb.append("plafonul rularii principale depaseste 60 USD (L47)")
+    if R.PLAFON_USD["principal"] > R.PLAFON_MAXIM_USD:
+        pb.append(f"plafonul rularii principale depaseste {R.PLAFON_MAXIM_USD} USD (L47)")
+    minim = R.plafon_minim_principal()
+    if R.PLAFON_USD["principal"] < minim:
+        pb.append(f"plafonul rularii principale ({R.PLAFON_USD['principal']} USD) e sub maximul absolut x "
+                  f"{R.MARJA_PLAFON} = {minim} USD (limita de {api.MAX_TOKENS[C.CONSILIER]} tokeni): scrie "
+                  f"{minim} in ruleaza.PLAFON_USD sau coboara limita; peste {R.PLAFON_MAXIM_USD} USD, decizia autorului")
     pr = R.proiectie_principal()
     if pr["total"] is None or pr["total"] > R.PLAFON_USD["principal"]:
         pb.append(f"proiectia costului ({pr['total']}) lipseste sau depaseste plafonul ({R.PLAFON_USD['principal']})")

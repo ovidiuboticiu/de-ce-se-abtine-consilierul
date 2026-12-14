@@ -86,6 +86,8 @@ def raport(faza: str) -> dict:
         "limita_actuala": api.MAX_TOKENS[C.CONSILIER],
         "durata_s": {"max": max(durate, default=None), "medie": round(sum(durate) / len(durate), 3) if durate else None},
         "cost_max_pe_celula": cost_max, "proiectie_principal": R.proiectie_principal(),
+        "cost_maxim_absolut_principal": round(R.cost_maxim_absolut("principal"), 2),
+        "plafon_minim_principal": R.plafon_minim_principal(),
         "plafon_principal": R.PLAFON_USD["principal"], "sold_faza": api.sold(faza),
         "texte_schimbate_dupa_pilot": texte_schimbate_dupa_pilot(),
         "schimbari_mari_fata_de_pilot": schimbari_mari(faza, cel),
@@ -181,7 +183,10 @@ def md(r: dict) -> str:
           f"- Durata pe apel (s): {r['durata_s']}",
           f"- Costul maxim pe celulă (USD): {r['cost_max_pe_celula']}",
           f"- Proiecția rulării principale (× 1,5, L42): {r['proiectie_principal']['total']} USD; plafon "
-          f"{r['plafon_principal']} USD", f"- Costul fazei: {r['sold_faza']}",
+          f"{r['plafon_principal']} USD",
+          f"- Costul maxim absolut al rulării principale (la limita actuală): {r['cost_maxim_absolut_principal']} USD; "
+          f"plafonul minim cerut la înghețare (× 1,25): {r['plafon_minim_principal']} USD",
+          f"- Costul fazei: {r['sold_faza']}",
           f"- Texte schimbate după pilot: {r['texte_schimbate_dupa_pilot'] or 'niciunul'}",
           f"- Schimbări mari față de pilot (≥ 4/12, doar la mini-pilot): {r['schimbari_mari_fata_de_pilot'] or 'niciuna'}",
           "",

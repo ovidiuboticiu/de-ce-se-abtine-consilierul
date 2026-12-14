@@ -239,9 +239,11 @@ Rularea se încheie la volumul planificat (3.456 de rulări). Nu se adaugă rul�
 
 - **Volumul:** pilot 144 de apeluri; mini-pilot (dacă e nevoie) 144; rularea principală 144 cazuri × 12 celule × 2 = 3.456.
 - **Estimarea dinainte:** ~0,0035 USD pe apel (≈1.000 de tokeni la intrare, ≈150 la ieșire; în Q58, 2,2–3,0 caractere pe token), adică ~0,5 USD la pilot și ~12 USD la rularea principală.
-- **Costul maxim absolut** (fiecare apel la limita de tokeni, intrarea estimată acoperitor la 2 caractere pe token): ~44 USD la limita provizorie de 1.000 de tokeni, peste plafon. Repetiția generală cere ca el să încapă în plafon (L42), deci limita finală trebuie să fie cel mult ~500 de tokeni (~27 USD), ceea ce, după Q58 (~150 de tokeni pe răspuns), lasă dublul cerut de L22. Dacă pilotul arată răspunsuri mai lungi de ~250 de tokeni, autorul decide între creșterea plafonului (cel mult 60 USD, L47) și o limită mai mică, consemnat în 12.
+- **Costul maxim absolut** (fiecare apel la limita de tokeni, intrarea estimată acoperitor la 2 caractere pe token): ~44 USD la limita provizorie de 1.000 de tokeni, peste plafon. Plafonul rulării principale se fixează peste el (mai jos), deci limita finală de tokeni trebuie să fie cel mult ~500 (maxim absolut ~27 USD, plafon minim 34 USD), ceea ce, după Q58 (~150 de tokeni pe răspuns), lasă dublul cerut de L22. Dacă pilotul arată răspunsuri mai lungi de ~250 de tokeni, limita crește, iar plafonul minim odată cu ea (la 1.000 de tokeni, 56 USD), tot sub 60 USD; decizia se consemnează în 12.
 - **Proiecția după pilot (L42):** pe fiecare celulă, cel mai scump apel valid din pilot și mini-pilot × numărul de rulări ale celulei × 1,5. Rularea principală refuză pornirea dacă proiecția depășește plafonul.
-- **Plafoanele:** pilot 3 USD, mini-pilot 3 USD, rularea principală 30 USD (sub limita de 60 USD, L47). Înaintea fiecărei transmisii, codul rezervă costul maxim al cererii și refuză dacă soldul fazei plus rezerva ar trece de plafon; sesiunea se oprește curat și se poate relua.
+- **Rezerva pe apel:** înaintea fiecărei transmisii, codul rezervă costul maxim al cererii (toată limita de ieșire, plus intrarea estimată acoperitor la 2 caractere pe token; în Q58, pe 2.392 de apeluri Sonnet, raportul a fost între 2,2 și 3,0) și refuză dacă soldul fazei plus rezerva ar trece de plafon; sesiunea se oprește curat și se poate relua. Un apel fără răspuns își păstrează rezerva în sold, ca cost incert.
+- **Plafoanele:** pilot 3 USD, mini-pilot 3 USD. Plafonul rulării principale **se calculează, nu se estimează**: cel puțin costul maxim absolut × 1,25, rotunjit în sus, și cel mult 60 USD (L47). Marja de 25% acoperă reluările rulărilor invalide și rezervele apelurilor pierdute. Se fixează după pilot, odată cu limita de tokeni; înghețarea refuză un plafon sub acest minim (`ruleaza.plafon_minim_principal`). La limita de 500 de tokeni, minimul e 34 USD.
+- **Regula de rezervă, fixată dinainte:** dacă rularea principală se oprește totuși la plafon (cod 4), plafonul se ridică **o singură dată** la 60 USD, cu tag nou (`v1.1-inghetat`), iar rularea se reia de unde a rămas. Nicio altă schimbare nu intră în acest commit. În raport, schimbarea apare ca aplicarea acestei reguli, în tabelul abaterilor, cu motivul (ce a consumat marja). Datele deja strânse rămân valabile: plafonul nu schimbă nimic din ce vede modelul.
 - **Timpul:** din Q58, ~2 s pe apel, deci ~2 ore pentru rularea principală, într-una sau mai multe sesiuni.
 - **Termenul (L46):** rularea principală până pe 28 decembrie 2026.
 
@@ -363,7 +365,7 @@ Obligatoriu dacă (a) corectura atinge un text văzut de model sau materialul (`
 - cazurile, planurile și reperele naive corespund generatoarelor;
 - pilotul e încheiat și fișa oracolului verificată de mână; mini-pilotul există dacă e obligatoriu și nu mai are semnale;
 - limita de tokeni e finală și cel puțin dublul celui mai lung răspuns; prețurile sunt reverificate;
-- proiecția costului e sub plafon, iar plafonul sub 60 USD;
+- proiecția costului e sub plafon; plafonul e cel puțin costul maxim absolut × 1,25 și cel mult 60 USD;
 - simularea volumului corespunde planului final.
 
 **Ce face apoi:** trece antetul protocolului la „înghețat” (L24), scrie manifestul SHA-256 (`scripts/SHA256SUMS`) al protocolului, codului, cazurilor și planurilor; urmează commitul și tagul Git `v1.0-inghetat`, **înainte de prima rulare principală**. Cine execută pașii nu contează, dacă autorul i-a aprobat. Rularea principală și analiza refuză pornirea dacă manifestul nu corespunde.
@@ -413,6 +415,7 @@ Nu e planificată. O replicare cu alt consilier (de exemplu Opus 5.5 sau un mode
 - 14 dec. 2026: volumul, **144 de cazuri × 2 repetări** (cele 72 Q58 + 72 noi), după simularea volumului.
 - 14 dec. 2026 (cerințele tehnice Q60): codul API din Q58 refolosit; registrul cu câmpurile de cache și `batch`; fără caching gândit în design; Batch API doar dacă volumul depășea bugetul la preț normal (nu e cazul, 4.6).
 - 14 dec. 2026: decizia la poarta de plafon a pilotului (7.2).
+- 14 dec. 2026: plafonul rulării principale calculat din costul maxim absolut × 1,25 (cel mult 60 USD) și regula de rezervă (ridicare unică la 60 USD dacă rularea se oprește la plafon), după experiența unor rulări oprite cu credite încă disponibile (4.6).
 
 ---
 
@@ -437,7 +440,7 @@ Nu e planificată. O replicare cu alt consilier (de exemplu Opus 5.5 sau un mode
 | L28, L50 — folderul de pe laptop e clona; datele locale urcate înainte de sincronizare | README |
 | L30, L48 — cifrele doar din tabelele generate; repetiția generală | 6.1, 8 |
 | L34 — UtilityGate | 1 |
-| L42, L47 — proiecția pe cel mai scump apel × 1,5; plafon sub 60 USD | 4.6 |
+| L42, L47 — proiecția pe cel mai scump apel × 1,5; plafonul din maximul absolut × 1,25, sub 60 USD; regula de rezervă | 4.6 |
 | L46 — termenul de două săptămâni | 4.6 |
 | L52 — coerența materialului; abținerile din celula de referință citite în pilot | 3.1, 7.1 |
 | L53 — formatul ca parte a măsurii | 3.4 (răspunsurile fără format, raportate separat) |

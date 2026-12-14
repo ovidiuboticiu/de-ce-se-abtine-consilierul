@@ -60,6 +60,7 @@ class TestFlux(unittest.TestCase):
             self.assertTrue(any("repetitie" in m for m in pb))
             self.assertTrue(any("LIMITA_FINALA" in m for m in pb))
             self.assertTrue(any("PRETURI_REVERIFICATE" in m for m in pb))
+            self.assertTrue(any("maximul absolut" in m for m in pb))        # 30 USD < 56 USD la 1.000 de tokeni
             # principal: refuza fara manifest; porneste cu manifest
             self.assertEqual(R.ruleaza("principal", SIM.Transport("corect"), CHEIE, **FARA_SOMN), 2)
             C.scrie_atomic(C.SUMS, V.text_manifest())
@@ -189,3 +190,17 @@ class TestFlux(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestPlafon(unittest.TestCase):
+    def test_plafon_minim_din_maximul_absolut(self):
+        """PROTOCOL 4.6: plafonul principal >= maximul absolut x 1,25, cel mult 60 USD."""
+        vechi = api.MAX_TOKENS[C.CONSILIER]
+        try:
+            api.MAX_TOKENS[C.CONSILIER] = 500
+            absolut = R.cost_maxim_absolut("principal")
+            self.assertGreater(absolut, 3456 * 500 * 10 / 1e6)               # cel putin toata iesirea
+            self.assertEqual(R.plafon_minim_principal(), float(int(absolut * 1.25) + 1))
+            self.assertLessEqual(R.plafon_minim_principal(), R.PLAFON_MAXIM_USD)
+        finally:
+            api.MAX_TOKENS[C.CONSILIER] = vechi

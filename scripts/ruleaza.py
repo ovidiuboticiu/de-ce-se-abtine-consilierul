@@ -34,8 +34,29 @@ import plan as PL  # noqa: E402
 import prompturi as P  # noqa: E402
 import verifica as V  # noqa: E402
 
-PLAFON_USD = {"pilot": 3.0, "minipilot": 3.0, "principal": 30.0}     # L47: cel mult 60 USD pe experiment
+# Plafonul rularii principale se fixeaza inainte de inghetare la cel putin plafon_minim_principal() (maximul
+# absolut x 1,25), cel mult 60 USD (L47); inghetarea refuza altfel. Regula de rezerva (PROTOCOL 4.6): daca rularea
+# principala se opreste totusi la plafon, plafonul se ridica O SINGURA DATA la PLAFON_REZERVA_USD, cu tag nou.
+PLAFON_USD = {"pilot": 3.0, "minipilot": 3.0, "principal": 30.0}
+PLAFON_MAXIM_USD = 60.0                                                 # L47
+PLAFON_REZERVA_USD = 60.0
 MARJA_PROIECTIE = 1.5                                                   # L42
+MARJA_PLAFON = 1.25          # peste maximul absolut: reluarile rularilor invalide si rezervele apelurilor pierdute
+
+
+def cost_maxim_absolut(faza: str = "principal") -> float:
+    """Costul fazei daca FIECARE apel planificat ar atinge limita de tokeni, cu intrarea estimata acoperitor
+    (rezerva din api.rezerva_apel). Cel mai rau caz posibil, fara reluari."""
+    cazuri = C.incarca_cazuri(faza)
+    return sum(api.rezerva_apel(api.cerere(C.CONSILIER, P.SYSTEM_CONSILIER,
+                                           [{"role": "user", "content": PL.text_cerere(cazuri[x["caz"]], x["celula"])}]))
+               for x in C.citeste_json(C.cale_plan(faza))["rulari"])
+
+
+def plafon_minim_principal() -> float:
+    """Plafonul minim al rularii principale: maximul absolut x 1,25, rotunjit in sus la 1 USD."""
+    import math
+    return float(math.ceil(cost_maxim_absolut("principal") * MARJA_PLAFON))
 
 
 def proiectie_principal() -> dict:

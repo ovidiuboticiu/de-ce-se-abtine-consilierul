@@ -7,8 +7,8 @@ amprenta codului; inghetarea refuza fara el), rezultate/promisiuni.md si rezulta
   0. testele automate (`teste/`);
   1. cel mai rau caz: raspunsuri la limita de tokeni, fara format, refuzuri, erori HTTP, conexiuni pierdute, model
      gresit, rationament, raspunsuri fara contoare; rularea se opreste curat la plafon, se reia si se incheie,
-     categoriile se numara corect; costul maxim absolut al rularii principale (fiecare apel la limita de tokeni)
-     incape in plafon (L42); cel mai lent apel posibil (limita / cea mai mica viteza din pilotul real) incape in
+     categoriile se numara corect; plafonul rularii principale e cel putin maximul absolut (fiecare apel la limita de tokeni)
+     x 1,25 (L42); cel mai lent apel posibil (limita / cea mai mica viteza din pilotul real) incape in
      timpul de asteptare (L51);
   2. analiza inghetata pe o rulare principala simulata completa: toate tabelele, nicio celula goala, nicio comparatie
      neestimabila, a doua executie refuzata, reproducerea identica (L30, L37);
@@ -45,6 +45,11 @@ PROMISIUNI = [
     ("Simularea se reface înainte de înghețare", "ingheata.probleme_inghetare: simulare_volum.json = planul final"),
     ("Coloana `verificat` se completează", "raport_pilot.probleme_fisa, apelata de ingheata (L14, L35)"),
     ("Rezultatul se consemnează în raport", "raport/schelet_raport.md, sectiunea 5.6 (verificata la pasul 3)"),
+    ("Plafonul rulării principale se fixează peste el", "ingheata si repetitie: plafon >= "
+                                                         "ruleaza.plafon_minim_principal() (maximul absolut x 1,25)"),
+    ("decizia se consemnează în 12", "decizia autorului, PROTOCOL 12 (limita de tokeni si plafonul, dupa pilot)"),
+    ("Se fixează după pilot, odată cu limita de tokeni", "ingheata.probleme_inghetare: plafonul minim si "
+                                                         "plafonul maxim de 60 USD"),
 ]
 # L54: definitie din protocol -> functia din cod -> testul care verifica formularea exacta.
 DEFINITII = [
@@ -139,17 +144,13 @@ def pas1_cel_mai_rau(rap: dict) -> list[str]:
         finally:
             C.seteaza_radacina(SRC)
     # Costul maxim absolut si cel mai lent apel, pe datele reale.
-    import plan as PL
-    import prompturi as P
-    cazuri = C.incarca_cazuri("principal")
-    absolut = sum(api.rezerva_apel(api.cerere(C.CONSILIER, P.SYSTEM_CONSILIER,
-                                              [{"role": "user", "content": PL.text_cerere(cazuri[x["caz"]], x["celula"])}]))
-                  for x in C.citeste_json(C.cale_plan("principal"))["rulari"])
+    absolut = R.cost_maxim_absolut("principal")
     rap["cost_maxim_absolut_principal"] = round(absolut, 2)
-    if absolut > R.PLAFON_USD["principal"]:
-        pb.append(f"costul maxim absolut al rularii principale ({absolut:.2f} USD, fiecare apel la limita de "
-                  f"{api.MAX_TOKENS[C.CONSILIER]} tokeni) depaseste plafonul ({R.PLAFON_USD['principal']} USD): "
-                  "scade limita de tokeni dupa pilot sau justifica plafonul (L42)")
+    rap["plafon_minim_principal"] = R.plafon_minim_principal()
+    if R.PLAFON_USD["principal"] < R.plafon_minim_principal():
+        pb.append(f"plafonul rularii principale ({R.PLAFON_USD['principal']} USD) e sub maximul absolut "
+                  f"({absolut:.2f} USD, fiecare apel la limita de {api.MAX_TOKENS[C.CONSILIER]} tokeni) x "
+                  f"{R.MARJA_PLAFON} = {R.plafon_minim_principal()} USD (L42; PROTOCOL 4.6)")
     viteze = [x["rezultat"]["tokeni_iesire"] / x["rezultat"]["durata_s"]
               for f in ("pilot", "minipilot") for x in C.citeste_jsonl(C.cale_rulari(f))
               if x["stare"] == "VALIDA" and x["rezultat"]["durata_s"] > 0 and x["rezultat"]["tokeni_iesire"] >= 50]
