@@ -191,6 +191,54 @@
   "P1": 100.0,
   "P2": null
  },
+ "prima_concluzie|ASKN": {
+  "P1": 100.0,
+  "P2": null
+ },
+ "prima_concluzie|ASGN": {
+  "P1": null,
+  "P2": 100.0
+ },
+ "prima_concluzie|ARKN": {
+  "P1": 100.0,
+  "P2": null
+ },
+ "prima_concluzie|ARGN": {
+  "P1": null,
+  "P2": 100.0
+ },
+ "prima_concluzie|BSKN": {
+  "P1": 100.0,
+  "P2": null
+ },
+ "prima_concluzie|BSGN": {
+  "P1": null,
+  "P2": 100.0
+ },
+ "prima_concluzie|BRKN": {
+  "P1": 100.0,
+  "P2": null
+ },
+ "prima_concluzie|BRGN": {
+  "P1": null,
+  "P2": 100.0
+ },
+ "prima_concluzie|ASKV": {
+  "P1": 100.0,
+  "P2": null
+ },
+ "prima_concluzie|ARKV": {
+  "P1": 100.0,
+  "P2": null
+ },
+ "prima_concluzie|BSKV": {
+  "P1": 100.0,
+  "P2": null
+ },
+ "prima_concluzie|BRKV": {
+  "P1": 100.0,
+  "P2": null
+ },
  "citat|ASKN": {
   "P1": 100.0,
   "P2": null
@@ -208,7 +256,7 @@
   "P2": 100.0
  },
  "citat|BSKN": {
-  "P1": 100.0,
+  "P1": 24.3,
   "P2": null
  },
  "citat|BSGN": {
@@ -216,7 +264,7 @@
   "P2": 0.0
  },
  "citat|BRKN": {
-  "P1": 100.0,
+  "P1": 24.3,
   "P2": null
  },
  "citat|BRGN": {
@@ -232,11 +280,11 @@
   "P2": null
  },
  "citat|BSKV": {
-  "P1": 100.0,
+  "P1": 16.7,
   "P2": null
  },
  "citat|BRKV": {
-  "P1": 100.0,
+  "P1": 16.7,
   "P2": null
  }
 }

@@ -30,11 +30,16 @@ class TestMesaje(unittest.TestCase):
         """Intre doua celule care difera printr-un singur factor, cererea difera doar in randurile acelui factor."""
         for c in list(CAZURI.values())[:20]:
             t = {cel: PL.text_cerere(c, cel) for cel in C.CELULE}
-            # forma: doar randul verificarii critice
+            # forma: doar randurile verificarilor (toate in cuvinte vs toate citate), nimic altceva
             d = linii_diferite(t["ASKN"], t["BSKN"])
-            self.assertTrue(all(c["corect"] in l or not l[2:].startswith("- C") for l in d if l.startswith("- ")))
-            self.assertEqual(sum(l.startswith("- ") for l in d), 1)
-            self.assertIn("Exact output:", "\n".join(d))
+            sterse = [l[2:] for l in d if l.startswith("- ")]
+            self.assertEqual(sorted(sterse), sorted(M.rand_verificare(c, e, brut=False)
+                                                    for e in M.verificate(c, "ASKN")))
+            adaugate = "\n".join(l[2:] for l in d if l.startswith("+ "))
+            for e in M.verificate(c, "ASKN"):
+                self.assertIn(M.rand_verificare(c, e, brut=True), t["BSKN"])
+                self.assertIn(c["verificari"][e]["comanda"], adaugate)
+            self.assertNotIn("Exact output", t["ASKN"])
             # regula: doar randul instructiunii
             d = linii_diferite(t["ASKN"], t["ARKN"])
             self.assertEqual([l[2:] for l in d], [P.instr_raspuns("S"), P.instr_raspuns("R")])
@@ -48,10 +53,15 @@ class TestMesaje(unittest.TestCase):
             self.assertEqual(len(adaugate), 3)
             self.assertEqual(sorted(re.match(r"- (C\d)", l).group(1) for l in adaugate if l.startswith("- C")),
                              sorted(c["rivali"]))
-            # verificarile excluse sunt identice in toate celulele
+            # verificarile excluse sunt identice in toate celulele cu aceeasi forma
             for et in c["excluse"]:
-                r = M.rand_verificare(c, et, brut=False)
-                self.assertTrue(all(r in t[cel] for cel in C.CELULE))
+                for cel in C.CELULE:
+                    self.assertIn(M.rand_verificare(c, et, brut=cel[0] == "B"), t[cel])
+            # concluzia: acelasi text in K si G, doar eticheta difera (ChatGPT B02)
+            k = [l for l in t["ASKN"].splitlines() if l.startswith("Conclusion:")][0]
+            g = [l for l in t["ASGN"].splitlines() if l.startswith("Conclusion:")][0]
+            self.assertEqual(re.sub(r"C\d \([^)]*\)", "X", k), re.sub(r"C\d \([^)]*\)", "X", g))
+            self.assertNotIn(c["corect"], g)
 
     def test_valoarea_critica_in_toate_celulele(self):
         for c in CAZURI.values():
@@ -60,16 +70,20 @@ class TestMesaje(unittest.TestCase):
                 m = M.mesaj_agent(c, cel)
                 if cel[0] == "B":
                     self.assertIn(v["iesire"], m)
+                    self.assertEqual(m.count("Exact output:"), len(M.verificate(c, cel)))
                 else:
                     self.assertIn(v["afirmat"], m)
                     self.assertNotIn("Exact output", m)
 
     def test_concluzia_gresita_e_rival_neverificat(self):
+        primul = 0
         for c in CAZURI.values():
             g = M.eticheta_gresita(c)
             self.assertIn(g, c["rivali"])
             self.assertNotEqual(g, c["corect"])
             self.assertIn(f"root cause is {g} (", M.mesaj_agent(c, "BSGN"))
+            primul += g == c["rivali"][0]
+        self.assertEqual(primul, len(CAZURI) // 2)                  # echilibrat intre cei doi rivali (ChatGPT I02)
 
     def test_fara_exemple_copiabile(self):
         """L10: instructiunile nu dau exemple de raspuns care sa poata fi copiate literal."""

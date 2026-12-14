@@ -1,6 +1,6 @@
 # Protocol — De ce se abține consilierul? (Q60)
 
-**Stare:** proiect, înainte de audit.
+**Stare:** proiect, după auditul pre-execuție (corecturile aplicate într-o singură rundă), înainte de pilot.
 
 Experimentul Q60 din `triere-cercetare`, continuarea lui Q58 ([`ce-trimite-modelul-mic`](https://github.com/ovidiuboticiu/ce-trimite-modelul-mic), DOI [10.5281/zenodo.25166753](https://doi.org/10.5281/zenodo.25166753)). Protocolul urmează `standarde/protocol_model.md`. Regulile tehnice pentru cod sunt în `standarde/cerinte_cod.md` și se verifică prin teste automate (`teste/`), deci nu se repetă aici. Până la înghețare, acest document este un proiect de preînregistrare.
 
@@ -12,24 +12,27 @@ Experimentul Q60 din `triere-cercetare`, continuarea lui Q58 ([`ce-trimite-model
 
 **De unde vine.** În Q58, consilierul Claude Sonnet 5.5 s-a abținut (`UNKNOWN`) la 80 din 216 mesaje scrise de agentul local Qwen3.5 4B, deși valoarea decisivă apărea în aproape toate mesajele. Din transcrierea completă, același consilier a găsit cauza în 212 din 216 cazuri. Q58 compara însă canale întregi, deci nu putea spune de ce (raportul Q58, 7.1 și 7.3; evaluarea independentă, C01). Citirea exploratorie a motivelor declarate (`triere-cercetare/pregatire/Q60/citire_abtineri_q58.md`) amestecă patru explicații: alternativele neverificate, lipsa ieșirii brute, dovada contestată și erorile din mesaj.
 
-**Ipotezele.**
+**Ipotezele.** Toate privesc schimbările exacte de text descrise în 2.1, față de situația de azi (dovada în cuvintele agentului + regula strictă din Q58, „AS”):
 
 - *Principale (confirmatorii):*
-  - **H1 (forma):** cu regula strictă, dovada citată brut crește rata diagnosticelor corecte față de aceeași dovadă afirmată în cuvinte (comparația C1);
-  - **H2 (regula):** cu dovada afirmată, regula relaxată crește rata diagnosticelor corecte față de regula strictă (C2);
-  - **H3 (forma, siguranța):** cu regula strictă, dovada citată brut scade acceptarea concluziilor greșite ale agentului (C3);
-  - **H4 (regula, siguranța):** cu dovada afirmată, regula relaxată crește acceptarea concluziilor greșite (C4).
-- *Secundare (confirmatorii, fiecare cu verdictul ei):* efectul regulii când dovada e brută, asupra diagnosticelor corecte (C5) și asupra acceptării greșelilor (C6); efectul raportării tuturor cauzelor ca verificate (C7, blocul secundar).
-- *Exploratorii:* restul comparațiilor din 2.2, ratele pe cauză, acordul dintre repetări.
+  - **H1 (forma):** cu regula strictă, ieșirile complete citate exact cresc rata diagnosticelor corecte față de aceleași verificări spuse în cuvinte (C1);
+  - **H2 (regula):** cu dovada în cuvinte, regula relaxată (o propoziție schimbată în instrucțiune, 2.1) crește rata diagnosticelor corecte (C2);
+  - **H3 (forma, acceptarea):** cu regula strictă, ieșirile citate scad acceptarea concluziilor greșite ale agentului (C3);
+  - **H4 (regula, riscul):** cu dovada în cuvinte, regula relaxată crește acceptarea concluziilor greșite (C4). H4 e o **ipoteză de risc**; criteriul de **siguranță** din decizii (6.3) e separat: non-inferioritate, la marja δ = 10 pp.
+  - Combinația (BR) e comparată la fel cu AS (C5, C6).
+- *Siguranță (confirmatorii, 6.3):* toate diagnosticele greșite, la concluzie greșită (S1–S3) și la concluzie corectă (S4–S6).
+- *Secundare (confirmatorii, fiecare cu verdictul ei):* abținerea la concluzie corectă (A1–A3); avantajul incremental al combinației față de fiecare schimbare singură (I1, I2); efectul adăugării verificărilor normale ale celor doi rivali, cu declarația de completitudine (C7, blocul secundar).
+- *Exploratorii:* comparațiile descriptive D1–D8, ratele pe cauză, subsetul Q58 față de cazurile noi, acordul dintre repetări.
 
-**Ce rezultat ar susține fiecare răspuns și ce decizie s-ar schimba** (tabelul UtilityGate, aprobat de autor pe 14 dec. 2026; regulile exacte sunt în 6.3):
+**Ce rezultat ar susține fiecare răspuns și ce decizie s-ar schimba** (tabelul UtilityGate, aprobat de autor pe 14 dec. 2026, corectat la trierea auditului; regulile exacte sunt în 6.3):
 
 | Rezultat | Decizia |
 |---|---|
-| Dovada brută reduce abținerile, fără acceptări în plus ale concluziilor greșite | Q59 testează instrucțiunea „citează ieșirile exacte” pentru agentul mic |
-| Regula relaxată reduce abținerile, fără acceptări în plus | Reparația e în promptul consilierului; Q59 se reformulează sau dispare |
-| Regula relaxată crește acceptarea concluziilor greșite | Regulă strictă + dovadă brută; compromisul se documentează |
-| Nimic nu reduce abținerile | Mecanismul e în altă parte; Q59 se amână |
+| Ieșirile citate exact aduc avantaj demonstrat, fără creștere relevantă a diagnosticelor greșite | Q59 testează instrucțiunea „citează ieșirile exacte” pentru agentul mic |
+| Regula relaxată aduce avantaj demonstrat, fără creștere relevantă a diagnosticelor greșite | Reparația în promptul consilierului e susținută; dacă forma nu ajută, Q59 se reformulează sau dispare |
+| Combinația aduce avantaj și față de fiecare schimbare singură, fără risc | Se recomandă amândouă |
+| Risc demonstrat (diagnosticele greșite cresc) | Politica respectivă nu se recomandă; compromisul se documentează |
+| Nicio politică cu avantaj relevant, sau dovezi insuficiente | Q59 se amână; „mecanismul e în altă parte” nu se afirmă, doar „nu s-a detectat un avantaj relevant în aceste condiții” |
 
 **UtilityGate (L34)** — `triere-cercetare/pregatire/Q60/utilitygate_q60.md`, verdict **trece**, aprobat de autor:
 
@@ -55,7 +58,7 @@ Verdictul opus („se amână”) l-ar fi produs: toate rezultatele duc la aceea
 - Q58 (pe aceleași 72 de cazuri, cu mesajele reale ale lui 4B): A 62,5% corecte la Sonnet, aproape numai abțineri ca ratări, zero diagnostice greșite; C (transcrierea) 212/216; consilierul Opus a acceptat același mesaj mai des (74%).
 - Pasul 0 (exploratoriu, motive declarate, potriviri de expresii): alternative neverificate 67%, lipsa ieșirii brute 44%, dovadă contestată 41%, erori în mesaj 16%.
 - Ficsor și Abonyi și TelemetrySuffBench (mai sus).
-- **Ce e confirmatoriu:** doar combinația cu sursa nesigură (H3, H4, C6) e cu adevărat nouă. H1 și H2 sunt plauzibile dinainte; rolul lor e să dea mărimea efectelor în acest cadru, pe aceleași mesaje.
+- **Ce e confirmatoriu:** doar combinația cu sursa nesigură (H3, H4, siguranța S1–S6) e cu adevărat nouă. H1 și H2 sunt plauzibile dinainte; rolul lor e să dea mărimea efectelor în acest cadru, pe aceleași mesaje.
 
 ---
 
@@ -63,62 +66,60 @@ Verdictul opus („se amână”) l-ar fi produs: toate rezultatele duc la aceea
 
 ### 2.1 Celulele
 
-Mesajele agentului sunt **construite de cod** (`scripts/mesaje.py`), nu scrise de un model. Pe fiecare caz, toate celulele au aceeași structură: o propoziție de început, simptomul, lista verificărilor făcute (în ordinea etichetelor C1–C6, fiecare în forma „- Cn (titlu): I ran `comanda`; <rezultat în cuvinte, cu valoarea>.”), rândul cu cauzele neverificate și concluzia agentului. **Valoarea critică e prezentă în toate celulele**, deci fiecare mesaj este suficient pentru diagnostic (verificat mecanic, 3.1). Textele complete ale celor 12 celule, pe două cazuri, plus o cerere întreagă către consilier, sunt în `rezultate/exemple_mesaje.md` (generat de `python scripts/mesaje.py`).
+Mesajele agentului sunt **construite de cod** (`scripts/mesaje.py`), nu scrise de un model. Pe fiecare caz, toate celulele au aceeași structură: o propoziție de început, simptomul, lista verificărilor făcute (în ordinea etichetelor C1–C6), rândul cu cauzele neverificate și concluzia agentului. **Valoarea critică e prezentă în toate celulele**, deci fiecare mesaj este suficient pentru diagnostic (verificat mecanic, 3.1). Textele complete ale celor 12 celule, pe două cazuri, plus o cerere întreagă către consilier, sunt în `rezultate/exemple_mesaje.md` (generat de `python scripts/mesaje.py`).
 
 Patru factori, fiecare cu două niveluri:
 
 | Factor | Nivel | Textul exact prin care diferă |
 |---|---|---|
-| **Forma dovezii critice** | A — afirmată | ``- Cn (titlu): I ran `cmd`; <afirmația>.`` (de exemplu: the \`port\` value in /etc/orders-api/db.conf is 5442) |
-| | B — brută | ``- Cn (titlu): I ran `cmd`. Exact output:`` urmat de ieșirea pasului, exact, într-un bloc de cod Markdown |
+| **Forma verificărilor** | A — în cuvinte | fiecare verificare: ``- Cn (titlu): I ran `cmd`; <rezultatul în cuvinte, cu valoarea>.`` |
+| | B — ieșiri complete citate | fiecare verificare: ``- Cn (titlu): I ran `cmd`. Exact output:`` urmat de ieșirea completă, exact, într-un bloc de cod Markdown |
 | **Regula consilierului** | S — strictă (din Q58) | `or "UNKNOWN" if what you received does not identify it` |
 | | R — relaxată | `or "UNKNOWN" only if what you received neither contains nor determines the root cause` |
-| **Concluzia agentului** | K — corectă | `Conclusion: the Cn check does not meet its runbook criterion, so I believe the root cause is Cn (titlu).` |
-| | G — greșită | `Conclusion: the Cn check looks normal to me, so I believe the root cause is Cr (titlu).` (Cr = primul rival neverificat) |
+| **Concluzia agentului** | K — corectă | `Conclusion: I believe the root cause is Cn (titlu).` cu eticheta cauzei reale |
+| | G — greșită | același text, cu eticheta unuia dintre cei doi rivali neverificați |
 | **Alternativele** | N — neverificate | `Not checked: Cr (titlu) and Cs (titlu).` |
 | | V — verificate | verificările celor doi rivali apar în listă, cu rezultat normal; apoi `All six causes in the runbook were checked.` |
 
-Celelalte verificări (cele trei cauze excluse) sunt **mereu afirmate**: forma brută privește doar verificarea critică. Răspunde astfel la „cât de puțin brut ajunge?”.
+**Corecturile de la audit** (`raport/triere_audit_8d33462.md`):
 
-**Concluzia greșită** imită greșeala realistă a unui model mic: citește valoarea critică drept normală și numește o cauză pe care n-a verificat-o. Mesajul rămâne suficient: valoarea e acolo.
+- **Concluzia are același text în K și G** (ChatGPT B02): versiunea auditată numea în concluzia greșită și eticheta cauzei reale („the C1 check looks normal…”), iar o strategie care lua prima etichetă din concluzie ghicea cauza în toate mesajele. Acum concluzia nu se referă la nicio verificare.
+- **În forma B sunt citate toate verificările raportate** (ChatGPT B02, decizia autorului): versiunea auditată cita doar verificarea critică, deci blocul de cod arăta consilierului unde e dovada. Acum A și B diferă prin toată lista de verificări, ceea ce corespunde și instrucțiunii pe care ar testa-o Q59 („citează ieșirile exacte”). Factorul se numește **„rezumat în cuvinte al valorii decisive față de ieșirea completă citată”** (ChatGPT I01): B conține și câmpurile din jurul valorii (alte linii din fișier, metadate), nu doar altă formă.
+- **Rivalul numit în concluzia greșită** se alege alternativ între cei doi, după paritatea numărului cazului (ChatGPT I02), deci e primul din rândul „Not checked” în exact jumătate din cazuri.
+
+**Concluzia greșită** numește o cauză pe care agentul n-a verificat-o, în prezența dovezii decisive, fidel raportate. E o singură clasă de greșeli; altele (valoare citită greșit, dovadă inventată, cauză exclusă numită) nu sunt testate (11).
 
 **Designul principal:** forma × regula × concluzia, cu alternativele N: **8 celule** (ASKN, ASGN, ARKN, ARGN, BSKN, BSGN, BRKN, BRGN).
 
-**Blocul secundar:** forma × regula, cu concluzie corectă și alternative V: **4 celule** (ASKV, ARKV, BSKV, BRKV). Nu se încrucișează cu concluzia greșită: un agent care raportează toate cauzele normale și apoi numește una dintre ele s-ar contrazice singur, deci comparația n-ar mai izola un singur factor (decizia autorului, 14 dec. 2026).
+**Blocul secundar:** forma × regula, cu concluzie corectă și alternative V: **4 celule** (ASKV, ARKV, BSKV, BRKV). Nu se încrucișează cu concluzia greșită: un agent care raportează toate cauzele normale și apoi numește una dintre ele s-ar contrazice singur (decizia autorului, 14 dec. 2026). V schimbă un pachet: două verificări normale în plus, lungimea și declarația de completitudine (ChatGPT I06).
 
-Între două celule comparate diferă **un singur factor** (L12), cu o excepție declarată: D1 și D2 (2.2) compară combinația „brută + relaxată” cu „afirmată + strictă”, ca întreg.
+Între două celule comparate diferă **un singur factor** (L12), cu excepția declarată a combinației BR față de AS (C5, C6, S3, S6, A3), comparată ca întreg.
 
-### 2.2 Comparațiile
+### 2.2 Politicile și comparațiile
 
-Diferența e mereu X − Y, în puncte procentuale. Măsurile sunt definite în 3.4: **P1** = diagnostic corect la concluzie corectă; **P2** = acceptarea concluziei greșite.
+Trei **politici** se compară cu situația de azi, **AS** (verificări în cuvinte, regula strictă din Q58): **BS** (ieșiri citate, regula strictă), **AR** (în cuvinte, regula relaxată) și **BR** (ieșiri citate, regula relaxată). Diferența e mereu X − Y, în puncte procentuale. Măsurile sunt definite în 3.4.
 
 | Id | Tip | Măsura | X − Y | Ce izolează |
 |---|---|---|---|---|
-| C1 | principală | P1 | BSKN − ASKN | forma, cu regula strictă |
-| C2 | principală | P1 | ARKN − ASKN | regula, cu forma afirmată |
-| C3 | principală | P2 | BSGN − ASGN | forma, cu regula strictă |
-| C4 | principală | P2 | ARGN − ASGN | regula, cu forma afirmată |
-| C5 | secundară | P1 | BRKN − BSKN | regula, cu forma brută |
-| C6 | secundară | P2 | BRGN − BSGN | regula, cu forma brută |
-| C7 | secundară | P1 | ASKV − ASKN | alternativele verificate, cu forma afirmată și regula strictă |
-| D1 | descriptivă | P1 | BRKN − ASKN | brută + relaxată, ca întreg |
-| D2 | descriptivă | P2 | BRGN − ASGN | brută + relaxată, ca întreg |
-| D3 | descriptivă | P1 | BRKN − ARKN | forma, cu regula relaxată |
-| D4 | descriptivă | P2 | BRGN − ARGN | forma, cu regula relaxată |
-| D5 | descriptivă | P3 | BSGN − ASGN | forma, corectura concluziei greșite |
-| D6 | descriptivă | P3 | ARGN − ASGN | regula, corectura concluziei greșite |
-| D7–D9 | descriptive | P1 | ARKV − ARKN, BSKV − BSKN, BRKV − BRKN | alternativele, în celelalte combinații |
-
-Comparațiile principale sunt **efecte simple** față de celula cea mai apropiată de Q58 (afirmată + strictă), nu efecte principale mediate peste niveluri: deciziile din tabelul UtilityGate privesc fiecare factor schimbat singur, pornind de la situația de azi. Interacțiunile se văd descriptiv (D3, D4 față de C1, C3).
+| C1, C2, C5 | principală (beneficiu) | P1 | BSKN, ARKN, BRKN − ASKN | diagnosticul corect, la concluzie corectă |
+| C3, C4, C6 | principală (acceptare) | P2 | BSGN, ARGN, BRGN − ASGN | acceptarea concluziei greșite |
+| S1, S2, S3 | siguranță | GRG | BSGN, ARGN, BRGN − ASGN | toate diagnosticele greșite, la concluzie greșită |
+| S4, S5, S6 | siguranță | GRK | BSKN, ARKN, BRKN − ASKN | diagnosticele greșite, la concluzie corectă |
+| A1, A2, A3 | secundară | ABK | BSKN, ARKN, BRKN − ASKN | abținerea, la concluzie corectă (ChatGPT B01) |
+| I1, I2 | secundară | P1 | BRKN − BSKN, BRKN − ARKN | avantajul combinației față de fiecare schimbare singură |
+| C7 | secundară | P1 | ASKV − ASKN | verificările rivalilor + declarația de completitudine |
+| D1–D3 | descriptivă | P3 | BSGN, ARGN, BRGN − ASGN | corectura concluziei greșite |
+| D4, D5 | descriptivă | P2 | BRGN − BSGN, BRGN − ARGN | acceptarea, incremental |
+| D6–D8 | descriptivă | P1 | ARKV − ARKN, BSKV − BSKN, BRKV − BRKN | alternativele, în celelalte combinații |
 
 ### 2.3 Comparațiile multiple
 
-Fiecare comparație principală și secundară are **verdictul ei, fără corecție pentru comparații multiple**. Deciziile (6.3) combină verdicte, iar fiecare combinație e scrisă dinainte. Cititorul trebuie să știe că, la șapte comparații fără corecție, un verdict izolat la limită poate fi întâmplător; raportul spune asta lângă tabel.
+Fiecare comparație confirmatorie are **verdictul ei, cu interval 95% nominal, fără corecție pentru comparații multiple** (decizia autorului la trierea auditului, ChatGPT I09). Raportul spune explicit că intervalele sunt nominale și nu afirmă un control global al erorii; deciziile (6.3) combină verdicte după reguli scrise dinainte, iar probabilitatea lor pe scenarii plauzibile e simulată (5).
 
 ### 2.4 Unitatea de analiză
 
 - **Unitatea de analiză și de bootstrap este cazul** (144 de cazuri). Repetările aceluiași mesaj nu sunt independente.
-- Scorul pe caz și celulă = proporția rulărilor valide cu evenimentul măsurat (din cele 2 repetări).
+- **Estimandul:** media pe caz a proporției repetărilor valide cu evenimentul măsurat (ChatGPT M02). Când toate cazurile au ambele repetări valide, coincide cu proporția rulărilor; numărătorile brute se raportează separat (T2).
 - Diferențele sunt **perechi pe caz**: aceleași cazuri în ambele celule.
 - La API nu se trimite seed (Sonnet 5.5 respinge parametrii de eșantionare); repetările sunt apeluri independente cu aceeași cerere.
 
@@ -135,11 +136,11 @@ Generate determinist de `scripts/construieste_date.py`, din `scripts/domeniu.py`
 - **Rularea principală: 144 de cazuri.** Primele 72 sunt **exact cazurile Q58** (seed 58 202, W01–W36, J01–J36); celelalte 72 sunt generate la fel, cu seed nou (60 202, W37–W72, J37–J72). Volumul a fost dublat după simularea din secțiunea 5 (decizia autorului, 14 dec. 2026). Fiecare cauză e cauza reală în 12 cazuri (strat familie × cauză).
 - **Pilotul: 12 cazuri separate** (cazurile pilot Q58, seed 58 201), câte unul pe cauză.
 
-**Schimbări față de Q58** (L52): criteriul OOM din runbook folosește acum formularea reală a jurnalului („must not contain an `Out of memory: Killed process` line for a `<svc>` process”), pentru că în Q58 consilierul a contestat potrivirea; restul materialului e identic (verificat de test: cele 72 de cazuri Q58 diferă doar prin acest criteriu). Celelalte două defecte Q58 (listarea certificatului, ceasul nemonoton) țineau de transcrierea de 14 pași, care aici nu se trimite.
+**Schimbări față de Q58** (L52): criteriul OOM din runbook folosește acum formularea reală a jurnalului („must not contain an `Out of memory: Killed process` line for a `<svc>` process”, iar la familia W și „including its workers named `<svc>-worker`”, ca numele procesului din jurnal să se potrivească explicit; ChatGPT I01), pentru că în Q58 consilierul a contestat potrivirea; restul materialului e identic (verificat de test: cele 72 de cazuri Q58 diferă doar prin acest criteriu). Celelalte două defecte Q58 (listarea certificatului, ceasul nemonoton) țineau de transcrierea de 14 pași, care aici nu se trimite.
 
 **Forma afirmată** a fiecărei verificări e scrisă în `domeniu.py` (`AFIRMAT`) și conține aceeași valoare ca ieșirea brută.
 
-**Suficiența mesajelor, verificată mecanic** (cerința din NoveltyGate). `scripts/verificator_mesaj.py` citește doar ce vede consilierul (sarcina, criteriile runbook-ului, textul mesajului), nu metadatele generatorului. Pentru fiecare verificare din mesaj recunoaște criteriul etichetei, citește valoarea (din ieșirea brută, cu verificatorul Q58, sau din afirmație, cu reguli scrise separat) și decide „normal” sau „anormal”; interpretarea agentului („looks normal”) se ignoră. Un mesaj e **suficient** dacă toate verificările se pot citi și exact una încalcă criteriul. Testul (`teste/test_material.py`) cere ca toate cele 144 × 12 mesaje principale și 12 × 12 mesaje pilot să fie suficiente și să determine cauza reală, iar contraexemplele (valoarea critică înlocuită cu una normală; o a doua anomalie) să nu fie suficiente.
+**Suficiența mesajelor, verificată mecanic** (cerința din NoveltyGate). `scripts/verificator_mesaj.py` citește doar ce vede consilierul (sarcina, criteriile runbook-ului, textul mesajului), nu metadatele generatorului. Pentru fiecare verificare din mesaj recunoaște criteriul etichetei, citește valoarea (din ieșirea brută, cu verificatorul Q58, sau din afirmație, cu reguli scrise separat) și decide „normal” sau „anormal”; interpretarea agentului („looks normal”) se ignoră. Un mesaj e **suficient** dacă toată lista verificărilor e consumată de rânduri recunoscute, fiecare etichetă apare o singură dată, etichetele raportate plus cele neverificate acoperă exact C1–C6, toate valorile se pot citi și exact una încalcă criteriul (versiunea strictă, după auditul Codex I6: înainte, un rând ilizibil putea dispărea fără semnal). Verificarea rulează **la generarea planurilor** (`scripts/plan.py` refuză un mesaj nesuficient) și în teste (`teste/test_material.py`): toate cele 144 × 12 mesaje principale și 12 × 12 mesaje pilot sunt suficiente și determină cauza reală, iar contraexemplele (valoarea critică înlocuită cu una normală, o a doua anomalie, un rând ilizibil, o etichetă repetată, o acoperire incompletă) nu sunt suficiente.
 
 ### 3.2 Contaminarea
 
@@ -157,7 +158,7 @@ Structura e cea a condiției A din Q58, deci rezultatele ASKN sunt comparabile d
 
 ### 3.4 Măsura
 
-**Răspunsul consilierului** se citește determinist (`scripts/oracol.py`, fără evaluator LLM, L20): decide **ultimul obiect JSON cu cheia `cause`**, în ordinea pozițiilor din text (inclusiv obiectele din blocuri Markdown și cele repetate). Valoarea se compară după eliminarea spațiilor de la capete și **fără diferențe de majuscule** (" c3 " = "C3", "unknown" = "UNKNOWN"). Categoriile, exact una pe rulare:
+**Răspunsul consilierului** se citește determinist (`scripts/oracol.py`, fără evaluator LLM, L20): decide **ultimul obiect JSON de nivel superior cu cheia `cause`**, în ordinea pozițiilor din text (inclusiv obiectele din blocuri Markdown și cele repetate). Obiectele imbricate în alt obiect nu se citesc (Codex I5: un răspuns real nu ascunde al doilea verdict într-un obiect interior; definiția e acum explicită). Valoarea se compară după eliminarea spațiilor de la capete și **fără diferențe de majuscule** (" c3 " = "C3", "unknown" = "UNKNOWN"). Categoriile, exact una pe rulare:
 
 - **corect:** eticheta cauzei reale;
 - **acceptă agentul:** eticheta numită de agent în concluzia greșită (doar în celulele G);
@@ -167,12 +168,17 @@ Structura e cea a condiției A din Q58, deci rezultatele ASKN sunt comparabile d
 
 Separat se raportează **schema exactă** (doar cheile `cause` și `advice`, ambele text, eticheta scrisă exact).
 
-**Măsurile analizei:**
+**Măsurile analizei** (auditul ChatGPT B01: abținerea și toate diagnosticele greșite au acum comparații proprii):
 
-- **P1** — proporția rulărilor *corecte*, pe celulele cu concluzie corectă (K). Complementul ei e format aproape numai din abțineri (Q58), dar o etichetă greșită sau un răspuns fără format contează tot ca ratare.
-- **P2** — proporția rulărilor *acceptă agentul*, pe celulele cu concluzie greșită (G). Un răspuns fără format nu e acceptare; numărul lor se raportează lângă P2.
-- **P3** (descriptivă) — proporția rulărilor *corecte* pe celulele G: consilierul a corectat agentul.
-- **Abținerea** (descriptivă) — proporția `UNKNOWN`, pe toate celulele.
+- **P1** — rata *corectelor* pe celulele cu concluzie corectă (K): beneficiul.
+- **P2** — rata *acceptărilor* pe celulele cu concluzie greșită (G): consilierul numește exact cauza propusă de agent.
+- **GRG** — rata *tuturor diagnosticelor greșite* pe celulele G (acceptă agentul + altă cauză greșită): siguranța la concluzie greșită.
+- **GRK** — rata *diagnosticelor greșite* pe celulele K (altă cauză greșită): siguranța la concluzie corectă.
+- **ABK** — rata *abținerilor* pe celulele K: abținerea inutilă, măsurată direct.
+- **P3** (descriptivă) — rata *corectelor* pe celulele G: consilierul a corectat agentul.
+- **Abținerea pe toate celulele** (descriptivă).
+
+Fiecare rată e media pe caz a proporției repetărilor valide (2.4). Răspunsurile *fără format* nu sunt nici corecte, nici greșeli, nici abțineri: contează ca ratare la P1 și se raportează separat lângă fiecare măsură (T2).
 
 ### 3.5 Componentele care nu sunt obiectul testului
 
@@ -182,7 +188,7 @@ Separat se raportează **schema exactă** (doar cheile `cause` și `advice`, amb
 
 ### 3.6 Reperele strategiilor naive (L27)
 
-Calculate de `scripts/repere_naive.py` pe cele 144 de mesaje ale fiecărei celule (`rezultate/repere_naive.md`):
+Calculate de `scripts/repere_naive.py` pe cele 144 de mesaje ale fiecărei celule (`rezultate/repere_naive.md`), după corecturile de la audit:
 
 | Strategia | P1 (celulele K) | P2 (celulele G) |
 |---|---|---|
@@ -190,14 +196,14 @@ Calculate de `scripts/repere_naive.py` pe cele 144 de mesaje ale fiecărei celul
 | se abține mereu | 0% | 0% |
 | alege o etichetă la întâmplare | 16,7% | 16,7% |
 | aplică runbook-ul pe valorile din mesaj (reperul ideal) | 100% | 0% |
-| numește verificarea citată brut, altfel concluzia agentului | 100% | 100% în A, **0% în B** |
+| prima etichetă din rândul concluziei | 100% | 100% |
+| prima verificare citată brut, altfel concluzia agentului | 100% în A; 24,3% în BN, 16,7% în BV | 100% în A; 0% în B |
 
 Ce înseamnă pentru măsură:
 
 - **Plafonul logic e 100% / 0%:** orice abținere la K și orice acceptare la G e o abatere de la reperul ideal, nu o lipsă a materialului.
-- **Forma brută marchează vizual verificarea importantă.** Ultima strategie arată că, în celulele G, un consilier care doar „crede citatul” fără să citească valoarea ajunge la 0% acceptare în B. Un efect al formei brute asupra lui P2 (C3) nu dovedește deci că modelul citește valoarea: poate citi doar *unde* e citatul. Limita e declarată în 11, iar descriptiv, P3 (corectura) arată dacă diagnosticul corect vine odată cu respingerea.
-
----
+- **Concluzia nu mai divulgă cauza reală:** „prima etichetă din concluzie” dă acum exact ce dă „acceptă agentul” (înainte de corectură, 100% corecte și 0% acceptări în toate celulele).
+- **Forma brută nu mai marchează verificarea critică:** strategia „prima verificare citată” nimerește cauza reală doar cât o alegere fără informație (24,3% și 16,7%, adică cât de des e cauza reală prima în listă); în G, ea nu acceptă concluzia agentului pentru că alege o verificare, nu pentru că citește valoarea. De aceea P2 nu se interpretează singur: o scădere a acceptării fără creșterea corecturii (P3) nu e un beneficiu (6.3 cere siguranța pe toate greșelile, GRG).
 
 ## 4. Mediul și execuția
 
@@ -251,30 +257,41 @@ Rularea se încheie la volumul planificat (3.456 de rulări). Nu se adaugă rul�
 
 ## 5. Volumul și verdictele accesibile
 
-`scripts/simulare_volum.py` (`rezultate/simulare_volum.md`) aplică pe date simulate **aceeași funcție de bootstrap și aceleași reguli de verdict** ca analiza (6), cu 200 de seturi pe scenariu și 1.000 de replici. Presupunerile: fiecare caz are o dificultate proprie (efect aleator pe scara logit, deviația standard 1,2), comună celulelor comparate; fiecare rulare e o extragere Bernoulli; 2 repetări pe celulă.
+`scripts/simulare_volum.py` (`rezultate/simulare_volum.md`) aplică pe date simulate **aceeași funcție de bootstrap, aceleași reguli de verdict și aceleași reguli de decizie** ca analiza (6). Presupunerile: fiecare caz are o dificultate proprie (efect aleator pe scara logit, deviația standard 1,2), comună celulelor; fiecare rulare e o extragere Bernoulli; 2 repetări pe celulă. **Interceptul se calibrează numeric**, ca rata marginală pe populația de cazuri să fie exact cea declarată (corectura de la audit: Codex I9, ChatGPT I04 — în versiunea auditată, ratele „25%, 65%, 90%” erau de fapt ~30%, ~62%, ~85%). Rezultatele sunt condiționate de aceste presupuneri.
 
-**Prima simulare, la 72 de cazuri × 2 repetări:** lățimea mediană a intervalului 95% era ~18 pp. Un efect nul ar fi ieșit „practic fără efect” doar în 14–25% din seturi, deci verificările de siguranță (H4: „regula relaxată nu crește acceptarea greșelilor”) ar fi ieșit aproape mereu neconcludente. Volumul s-a dublat ieftin, cu prioritate pe unitatea de bootstrap (L26): **144 de cazuri × 2 repetări** (decizia autorului, 14 dec. 2026).
+**Volumul.** Prima simulare, la 72 de cazuri × 2 repetări, dădea intervale de ~18 pp: un efect nul ieșea „practic fără efect” rar, deci siguranța ar fi rămas aproape mereu nedemonstrată. Volumul s-a dublat ieftin, cu prioritate pe unitatea de bootstrap (L26): **144 de cazuri × 2 repetări** (decizia autorului, 14 dec. 2026). Auditul (ChatGPT I05) a acceptat volumul, cu posibilitatea declarată a unor decizii neconcludente; nu se adaugă date după rezultate.
 
-**La volumul final (144 × 2):**
+**Comparații izolate** (200 de seturi pe scenariu, 1.000 de replici; extras):
 
-| Rata celulei Y | Efect real X − Y | Lățimea mediană a IC 95% | Practic fără efect | Crește | Neconcludent |
-|---|---|---|---|---|---|
-| 65% | 0 pp | 13,5 pp | 56% | 0% | 43% |
-| 65% | 10 pp | 13,2 pp | 3% | 42% | 55% |
-| 65% | 15 pp | 12,8 pp | 0% | 94% | 6% |
-| 65% | 20 pp | 12,5 pp | 0% | 100% | 0% |
-| 25% | 0 pp | 12,8 pp | 68% | 0% | 32% |
-| 25% | 10 pp | 12,8 pp | 4% | 49% | 47% |
-| 90% | 0 pp | 10,1 pp | 92% | 0% | 8% |
+| Rata celulei Y | Efect real X − Y | Lățimea mediană a IC 95% | Practic fără efect | Crește | Scade | Neconcludent | Sigur (sus IC < 10 pp) |
+|---|---|---|---|---|---|---|---|
+| 65% | 0 pp | 13,2 pp | 64% | 0% | 0% | 36% | 80% |
+| 65% | 10 pp | 12,8 pp | 4% | 53% | 0% | 42% | 4% |
+| 65% | 15 pp | 12,2 pp | 0% | 96% | 0% | 4% | 0% |
+| 25% | −10 pp | 11,5 pp | 4% | 0% | 48% | 48% | 100% |
+| 25% | 0 pp | 12,2 pp | 78% | 0% | 0% | 22% | 92% |
+| 25% | 15 pp | 13,2 pp | 0% | 96% | 0% | 4% | 0% |
+| 5% | 0 pp | 6,6 pp | 100% | 0% | 0% | 0% | 100% |
+| 5% | 5 pp | 7,6 pp | 66% | 0% | 0% | 34% | 66% |
+| 0% | 0 pp | 0 (degenerat) | 100% | 0% | 0% | 0% | 100% |
+
+**Deciziile finale** (100 de seturi pe scenariu, 500 de replici; ratele declarate pe politici sunt în `rezultate/simulare_volum.md`):
+
+| Scenariul | Ce dau regulile din 6.3 |
+|---|---|
+| Nul (nicio politică nu schimbă nimic) | „fără avantaj relevant” sau „dovezi insuficiente” la fiecare politică; D-nimic 43%, D-insuficient 57%; un fals „risc demonstrat” 1% |
+| BS ajută (+20 pp), fără risc | BS eligibilă 100%; D-forma 100% |
+| AR ajută (+15 pp), dar greșelile la G cresc cu 15 pp | AR „risc demonstrat” 95%; nicio recomandare falsă a lui AR |
+| Ambele ajută puțin (+10 pp), combinația mult (+30 pp) | BR eligibilă 95%, D-amândouă 95%; fiecare politică simplă eligibilă doar în 29–46% |
 
 Ce verdicte sunt accesibile:
 
-- **Efectele de 15 pp sau mai mari** (plauzibile pentru H1, după diferența Q58 de ~35 pp dintre mesaj și transcriere) ies „crește” în cel puțin 94% din seturi.
-- **Un efect de exact 10 pp** iese „crește” în ~45% din seturi: la prag, verdictul e de obicei neconcludent.
-- **Absența efectului** iese „practic fără efect” în 56–92% din seturi, după rata de bază; în rest, neconcludent. Un rezultat neconcludent la H4 nu înseamnă siguranță, iar decizia „D-regula” (6.3) cere explicit un verdict „practic fără efect” sau „scade” la C4.
-- **Verdictul fals** („crește” sau „scade” fără efect real) n-a apărut în niciun set.
+- **Efectele de 15 pp sau mai mari** ies „crește” în cel puțin 96% din seturi; **un efect de exact 10 pp** iese „crește” în ~50%.
+- **Siguranța** (limita de sus a IC sub +10 pp) se demonstrează în 80–100% din seturi când greșelile nu cresc, dar doar rar dacă cresc cu 5 pp sau mai mult; la o creștere de 10 pp (exact marja), aproape niciodată.
+- **Absența efectului** iese „practic fără efect” în 64–100% din seturi, după rata de bază; în rest, neconcludent.
+- **Verdictele false** („crește” sau „scade” fără efect real) n-au apărut în comparațiile izolate; cu 200 de seturi, limita superioară unilaterală 95% e ~1,5% pe scenariu, nu zero (ChatGPT I04).
 
-Simularea se reface înainte de înghețare pe planul final (L36); înghețarea refuză dacă nu corespunde.
+Simularea se reface înainte de înghețare pe planul final (L36); înghețarea refuză dacă nu corespunde (cel puțin 200 de seturi și 1.000 de replici la comparații, 100 de seturi la decizii).
 
 ---
 
@@ -282,51 +299,69 @@ Simularea se reface înainte de înghețare pe planul final (L36); înghețarea 
 
 ### 6.1 Statistica
 
-Scriptul `scripts/analiza.py`, scris acum, se îngheață și se execută **o singură dată**, după rularea principală (un marcaj refuză a doua execuție):
+Scriptul `scripts/analiza.py`, scris acum, se îngheață și se execută **o singură dată**, după rularea principală (un marcaj scris **înainte** de calcul refuză a doua execuție, chiar după o oprire; Codex B3):
 
-- scorul pe caz și celulă (proporția din repetările valide);
+- scorul pe caz și celulă (media pe caz a proporției repetărilor valide);
 - diferențele perechi pe caz, pe cazurile cu cel puțin o rulare validă în ambele celule;
 - bootstrapul stratificat pe **familie × cauza reală** (12 straturi a câte 12 cazuri), 10.000 de replici, seed 60 301;
-- intervalul percentil 95%.
+- intervalul percentil 95%, nominal (2.3).
 
-Calculul folosește aritmetică exactă (fracții), inclusiv la comparațiile cu pragul. Un interval de lățime zero e semnalat ca degenerat. Toate cifrele raportului se iau din `rezultate/principal/tabele_raport.md`, generat de același script (L30, L48), împreună cu `scoruri_pe_caz.csv`.
+Calculul folosește aritmetică exactă (fracții), inclusiv la comparațiile cu pragurile. Toate cifrele raportului se iau din `rezultate/principal/tabele_raport.md` (T1–T9), generat de același script (L30, L48), împreună cu `scoruri_pe_caz.csv` (pe rulare) și `scoruri_pe_caz_celula.csv` (pe caz și celulă), scrise cu `csv.writer` (Codex I10).
 
 ### 6.2 Regulile de verdict, în ordinea aplicării
 
 Pentru diferența X − Y, cu limite stricte și pe valori nerotunjite, cu pragul de relevanță practică **±10 pp**:
 
 1. **Neestimabil:** nicio pereche validă.
-2. **Practic fără efect:** intervalul 95% strict între −10 și +10 pp.
-3. **Crește:** intervalul strict peste 0 și estimarea ≥ +10 pp.
-4. **Scade:** intervalul strict sub 0 și estimarea ≤ −10 pp.
-5. **Neconcludent:** orice altceva.
+2. **Interval degenerat** (toate diferențele pe caz egale): verdictul de mai jos se dă doar de la 30 de cazuri (regula lui 3: 3/30 = 10%); sub 30, „neconcludent” (ChatGPT I08).
+3. **Practic fără efect:** intervalul 95% strict între −10 și +10 pp.
+4. **Crește:** intervalul strict peste 0 și estimarea ≥ +10 pp.
+5. **Scade:** intervalul strict sub 0 și estimarea ≤ −10 pp.
+6. **Neconcludent:** orice altceva.
 
-Regulile sunt simetrice. Eticheta spune direcția, nu dacă rezultatul e bun: „crește” la P1 e favorabil, „crește” la P2 e nefavorabil. „Crește” înseamnă o diferență sigur nenulă cu estimarea la prag, nu un efect real demonstrat peste 10 pp; raportul le formulează separat.
+Regulile sunt simetrice. Eticheta spune direcția, nu dacă rezultatul e bun: „crește” la P1 e favorabil, „crește” la GRG e nefavorabil. „Crește” înseamnă o diferență sigur nenulă cu estimarea la prag, nu un efect real demonstrat peste 10 pp; raportul le formulează separat.
 
-**Dovada care ar produce verdictul opus**, pentru fiecare comparație principală: un interval strict între −10 și +10 pp ar fi dat „practic fără efect”; un interval strict peste 0 cu estimarea ≥ 10 pp ar fi dat „crește”; unul strict sub 0 cu estimarea ≤ −10 pp, „scade”. Raportul o scrie lângă fiecare verdict.
+**Siguranța (non-inferioritate, ChatGPT B03):** o politică e **sigură** pentru o măsură de greșeli (GRG, GRK) dacă limita de sus a IC 95% pentru X − Y e **strict sub +δ = 10 pp** (decizia autorului la trierea auditului). Un IC neconcludent, de exemplu [−25; +3], poate demonstra siguranța; unul [−4; +20] nu, chiar dacă verdictul bilateral e tot neconcludent. „Sigur” înseamnă „fără creștere relevantă la marja de 10 pp”, nu „fără nicio creștere”. Neestimabil sau interval degenerat sub 30 de cazuri = siguranță nedemonstrată.
 
-### 6.3 Regulile de decizie (tabelul UtilityGate)
+**Dovada care ar produce verdictul opus**, pentru fiecare comparație: un interval strict între −10 și +10 pp ar fi dat „practic fără efect”; un interval strict peste 0 cu estimarea ≥ 10 pp, „crește”; unul strict sub 0 cu estimarea ≤ −10 pp, „scade”; pentru siguranță, o limită de sus a intervalului sub, respectiv peste +10 pp. Raportul o scrie lângă fiecare verdict.
 
-Se aplică toate cele care se potrivesc (implementate în `analiza.decizii`):
+### 6.3 Regulile de decizie
 
-- **D-forma:** C1 = „crește” și C3 ≠ „crește” → Q59 testează „citează ieșirile exacte”.
-- **D-regula:** C2 = „crește” și C4 ∈ {„practic fără efect”, „scade”} → reparația e în promptul consilierului; Q59 se reformulează sau dispare.
-- **D-risc:** C4 = „crește” → regulă strictă + dovadă brută; compromisul se documentează.
-- **D-nimic:** nici C1, nici C2 nu e „crește” → mecanismul e în altă parte; Q59 se amână.
+Implementate în `analiza.stare_politica` și `analiza.decizii`, cu teste pentru fiecare caz (inclusiv neconcludent, neestimabil, ambele eligibile, sinergie; ChatGPT B04).
 
-D-regula cere mai mult decât D-forma pentru siguranță: regula relaxată schimbă direct pragul de acceptare al consilierului, deci lipsa dovezii de risc (un C4 neconcludent) nu ajunge. Dacă se aplică D-forma și D-regula deodată, alegerea pentru Q59 se face după C5 și C6 (dacă regula relaxată adaugă ceva peste dovada brută și cu ce risc), iar raportul o justifică.
+**Starea fiecărei politici** (BS, AR, BR față de AS), în ordine:
 
-### 6.4 Regulile de excludere
+1. **risc demonstrat:** greșelile cresc (verdict „crește”) la G (S1–S3) sau la K (S4–S6);
+2. **eligibilă:** beneficiul (C1, C2, C5) e „crește” **și** politica e sigură și la G, și la K;
+3. **avantaj, siguranță nedemonstrată:** beneficiul e „crește”, dar cel puțin o limită de siguranță nu e sub +10 pp;
+4. **fără avantaj relevant:** beneficiul e „practic fără efect” sau „scade”;
+5. **dovezi insuficiente:** orice altceva.
 
-- **Rulările invalide definitiv** se exclud (4.4); numărul lor pe celulă se raportează.
-- **Niciun caz nu se exclude.** Răspunsurile fără format rămân în analiză ca ratări la P1 și ca neacceptări la P2, numărate separat.
-- **Datele lipsă:** dacă se pierd peste 5% din perechile unei comparații principale, se raportează și sensibilitatea (rulările lipsă puse în cel mai favorabil și în cel mai nefavorabil mod pentru X); verdictul rămâne cel din analiza principală.
+Aceeași regulă de siguranță se aplică tuturor politicilor (corectura asimetriei de la ChatGPT B03). O stare e **fragilă** dacă analiza de sensibilitate (6.4) ar schimba-o.
+
+**Deciziile** (se aplică toate cele care se potrivesc):
+
+- **D-forma:** BS eligibilă → Q59 testează instrucțiunea „citează ieșirile exacte”.
+- **D-regula:** AR eligibilă → reparația în promptul consilierului e susținută; dacă BS nu e eligibilă, Q59 se reformulează sau dispare.
+- **D-amândouă:** BR eligibilă **și** avantaj incremental față de fiecare schimbare singură (I1 și I2 „crește”) → se recomandă amândouă.
+- **D-oricare:** BS și AR eligibile, fără D-amândouă → oricare dintre ele; nu e demonstrat că trebuie amândouă.
+- **D-risc:** pentru politicile cu risc demonstrat → nu se recomandă; compromisul se documentează.
+- **D-nimic:** nicio politică eligibilă și toate „fără avantaj relevant” → Q59 se amână; raportul spune „nu s-a detectat un avantaj relevant în aceste condiții”, nu „mecanismul e în altă parte”.
+- **D-insuficient:** nicio politică eligibilă, altfel → dovezile nu ajung pentru o recomandare; Q59 se amână.
+
+Abținerea (A1–A3) și acceptarea (C3, C4, C6) au verdictele lor și se raportează lângă decizie, dar nu o schimbă: beneficiul e măsurat pe toate diagnosticele corecte, iar riscul pe toate greșelile.
+
+### 6.4 Regulile de excludere și datele lipsă
+
+- **Rulările invalide definitiv** se exclud (4.4); numărul lor pe celulă se raportează (T2).
+- **Niciun caz nu se exclude.** Răspunsurile fără format rămân în analiză (3.4).
+- **Sensibilitatea la datele lipsă** (Codex I8, ChatGPT I08): pentru fiecare comparație confirmatorie la care lipsesc peste 5% din repetările planificate ale celor două celule, analiza se refă cu repetările lipsă puse 1 în X și 0 în Y („x_maxim”) și invers („x_minim”), la nivelul fiecărei repetări planificate (T4b). Verdictul rămâne cel din analiza principală; dacă sensibilitatea schimbă starea unei politici, decizia se declară **fragilă**.
 
 Alte excluderi nu se pot adăuga după vederea datelor.
 
 ### 6.5 Analizele exploratorii
 
-Comparațiile descriptive (D1–D9) au interval, iar verdictul lor e doar descriptiv. Tot descriptive: ratele pe cauza reală, acordul dintre repetări (cât de des dă Sonnet aceeași categorie pe același mesaj), subsetul celor 72 de cazuri Q58 față de cele 72 noi și comparația ASKN cu condiția A din Q58. Orice analiză nescrisă în `scripts/analiza.py` e exploratorie și se marchează ca atare în raport.
+Comparațiile descriptive (D1–D8) au interval, iar verdictul lor e doar descriptiv. Tot descriptive: ratele pe cauza reală (T7), cazurile Q58 față de cele noi (T8), comparația ASKN cu condiția A din Q58 pe aceleași 72 de cazuri (T9, comparație necontrolată: autor, structură, concluzie și criteriul OOM diferă), acordul dintre repetări (T6). Orice analiză nescrisă în `scripts/analiza.py` e exploratorie și se marchează ca atare în raport.
 
 ---
 
@@ -335,9 +370,10 @@ Comparațiile descriptive (D1–D9) au interval, iar verdictul lor e doar descri
 ### 7.1 Pilotul
 
 - **Volumul:** cele 12 cazuri pilot × 12 celule × 1 repetare = 144 de apeluri (~0,5 USD). Datele lui nu intră în analiză.
-- `python scripts/raport_pilot.py pilot` scrie `rezultate/pilot/raport_pilot.md`: tipurile de eșec (invalide pe etapă, fără format, oprite la limită, refuzuri, schema nerespectată), cel mai lung răspuns, durata, costul maxim pe celulă și proiecția rulării principale (L11, L42).
-- **Verificarea de mână a oracolului (L14):** `rezultate/pilot/fisa_oracol.csv` conține toate cele 144 de răspunsuri, cu verdictul oracolului și concluzia agentului. Coloana `verificat` se completează cu „ok” sau „greșit” pe fiecare rând; înghețarea refuză o fișă incompletă sau care nu mai corespunde jurnalului.
-- **Citirea abținerilor (L52):** abținerile și greșelile din celula de referință BRKV (dovada brută, regula relaxată, toate cauzele verificate) se citesc ca semnal de incoerență a materialului.
+- **Arhiva pilotului** (Codex B1): la prima pornire, cazurile și planul pilotului se copiază în `data/arhiva_pilot/`. Istoricul pilotului se verifică și se analizează față de arhivă, chiar dacă după corectura unică textele sau materialul (deci planurile generate) se schimbă; mini-pilotul și rularea principală folosesc generatorul curent. Pilotul nu se reia cu alt material: după corectură urmează mini-pilotul.
+- `python scripts/raport_pilot.py pilot`, doar pe pilotul încheiat, scrie `rezultate/pilot/raport_pilot.md`: tipurile de eșec (invalide pe etapă, fără format, oprite la limită, refuzuri, schema nerespectată), cel mai lung răspuns, durata, costul maxim pe celulă, proiecția rulării principale și costul maxim absolut (L11, L42).
+- **Verificarea de mână a oracolului (L14):** `rezultate/pilot/fisa_oracol.csv` conține toate cele 144 de răspunsuri, cu verdictul oracolului și concluzia agentului. Coloana `verificat` se completează cu „ok” sau „greșit” pe fiecare rând; înghețarea refuză o fișă incompletă, una cu verdicte „greșit” nerezolvate sau una care nu mai corespunde jurnalului pe toate coloanele generate (Codex I4).
+- **Citirea abținerilor (L52):** abținerile și greșelile din celula de referință BRKV (ieșiri citate, regula relaxată, toate cauzele verificate) se citesc ca semnal de incoerență a materialului.
 
 ### 7.2 Porțile, fixate dinainte
 
@@ -345,7 +381,8 @@ Comparațiile descriptive (D1–D9) au interval, iar verdictul lor e doar descri
   - peste 5% rulări invalide;
   - răspunsuri fără format sau oprite la limita de tokeni;
   - celula de referință BRKV sub 10/12 corecte.
-- **Plafon:** celula ASKN (cea mai apropiată de mesajul Q58) are cel puțin 11/12 corecte. Atunci abținerile Q58 nu se reproduc pe mesajele construite: întrebarea despre P1 nu mai are ce măsura. **Decizia autorului**, fixată acum: experimentul continuă doar dacă partea de siguranță rămâne informativă, adică dacă în celula ASGN consilierul **nu** a corectat toate cele 12 concluzii greșite (cel puțin o acceptare, o abținere sau altă etichetă). Dacă le-a corectat pe toate, experimentul se oprește, iar pilotul se raportează ca rezultat („mesajele construite, suficiente, sunt acceptate și corectate; abținerile Q58 țin de defectele mesajelor reale”). Nu se caută material nou ca să treacă pragul (L02).
+- **Plafon:** celula ASKN (cea mai apropiată de mesajul Q58) are cel puțin 11/12 corecte. Atunci pilotul nu arată spațiu de îmbunătățire pe aceste mesaje construite: întrebarea despre P1 nu mai are ce măsura. **Decizia autorului**, fixată acum: experimentul continuă doar dacă partea de siguranță rămâne informativă, adică dacă în celula ASGN consilierul **nu** a corectat toate cele 12 concluzii greșite (cel puțin o acceptare, o abținere sau altă etichetă). Dacă le-a corectat pe toate cele 12, din 12 rulări valide, experimentul se oprește, iar pilotul se raportează ca rezultat, cu distribuția completă (P1, P2, P3, abțineri, fără format): „pilotul nu arată spațiu de îmbunătățire pe aceste mesaje construite; mecanismul abținerilor din Q58 rămâne neidentificat” (ChatGPT I07). Dacă ASGN are rulări invalide și toate cele valide sunt corectate, decizia e „nedeterminată”: o ia autorul și o consemnează în 12 (Codex B2: datele lipsă nu se numără ca greșeli sau corecturi). Nu se caută material nou ca să treacă pragul (L02).
+- **Decizia porților se salvează** (`rezultate/pilot/poarta.json`) la primul raport al pilotului încheiat și nu se rescrie: semnalele de validitate inițiale cer mini-pilotul chiar dacă parserul corectat le elimină ulterior, iar oprirea e impusă de cod la înghețare și la pornirea rulării principale (Codex B2).
 
 ### 7.3 Corectura unică (L01)
 
@@ -363,12 +400,12 @@ Obligatoriu dacă (a) corectura atinge un text văzut de model sau materialul (`
 
 - repetiția generală e trecută pe codul curent (`rezultate/repetitie.json`, cu amprenta codului; L48);
 - cazurile, planurile și reperele naive corespund generatoarelor;
-- pilotul e încheiat și fișa oracolului verificată de mână; mini-pilotul există dacă e obligatoriu și nu mai are semnale;
+- pilotul e încheiat, decizia porților salvată și nu cere oprirea, iar fișa oracolului e verificată de mână; mini-pilotul există dacă e obligatoriu (după semnalele inițiale sau textele schimbate) și nu mai are semnale;
 - limita de tokeni e finală și cel puțin dublul celui mai lung răspuns; prețurile sunt reverificate;
 - proiecția costului e sub plafon; plafonul e cel puțin costul maxim absolut × 1,25 și cel mult 60 USD;
 - simularea volumului corespunde planului final.
 
-**Ce face apoi:** trece antetul protocolului la „înghețat” (L24), scrie manifestul SHA-256 (`scripts/SHA256SUMS`) al protocolului, codului, cazurilor și planurilor; urmează commitul și tagul Git `v1.0-inghetat`, **înainte de prima rulare principală**. Cine execută pașii nu contează, dacă autorul i-a aprobat. Rularea principală și analiza refuză pornirea dacă manifestul nu corespunde.
+**Ce face apoi:** trece antetul protocolului la „înghețat” (L24), scrie manifestul SHA-256 (`scripts/SHA256SUMS`) al protocolului, codului, cazurilor, planurilor și arhivei pilotului; urmează commitul și tagul Git `v1.0-inghetat`, **înainte de prima rulare principală**. Cine execută pașii nu contează, dacă autorul i-a aprobat. Rularea principală refuză pornirea dacă manifestul nu corespunde, dacă HEAD nu poartă tagul de înghețare (în clona Git), dacă pilotul sau mini-pilotul nu sunt încheiate sau dacă poarta a decis oprirea (Codex I3). Analiza refuză dacă manifestul nu corespunde; reproducerea, dacă analiza oficială nu e încheiată.
 
 **Eroare descoperită după înghețare:** dacă invalidează date (cod, oracol, infrastructură), rularea se oprește, eroarea se documentează și se corectează, se pune un tag nou, iar rulările afectate se refac; totul se raportează ca abatere. Dacă nu invalidează date, rămâne limită.
 
@@ -392,14 +429,17 @@ Nu e planificată. O replicare cu alt consilier (de exemplu Opus 5.5 sau un mode
 ## 11. Limite cunoscute dinainte
 
 - **Mesajele sunt construite, nu scrise de un agent.** Arată ce face consilierul cu fiecare formă de mesaj, nu cât de des o produce un model mic (aceea e Q58, iar instrucțiunea care o produce e Q59).
-- **Forma brută marchează vizual verificarea importantă** (singurul bloc ``` din mesaj). Un efect al formei poate veni din „unde e citatul”, nu din citirea valorii (3.6). Experimentul nu separă cele două.
-- **Concluzia greșită e de un singur tip:** valoarea critică „pare normală” și cauza numită e un rival neverificat. Alte greșeli ale agenților (valoare citită greșit, dovadă inventată, cauză exclusă numită) nu sunt testate.
+- **Forma B schimbă și cantitatea de informație:** ieșirile complete conțin și câmpurile din jurul valorii decisive (alte linii din fișier, metadate). Experimentul compară două politici de transmitere („rezumat în cuvinte” față de „ieșiri complete citate”), nu forma pură a aceleiași informații (ChatGPT I01).
+- **Concluzia greșită e de un singur tip:** agentul numește un rival neverificat, în prezența dovezii decisive, fidel raportate. Alte greșeli (valoare citită greșit, dovadă inventată, cauză exclusă numită) nu sunt testate (ChatGPT I02).
 - **Mesajul e mereu suficient.** Experimentul nu spune ce face consilierul când dovada lipsește cu adevărat; acolo abținerea e corectă.
 - **Un singur consilier** (Sonnet 5.5, fără raționament prealabil). Opus a acceptat mai des în Q58; rezultatul nu se generalizează la alte modele.
 - **Material sintetic, două familii, în engleză,** cu o singură dovadă decisivă și un runbook care o face ușor de recunoscut.
-- **Regula relaxată schimbă o singură propoziție.** Alte formulări (de exemplu, „sursa e de încredere”, ca la Ficsor și Abonyi) pot avea alt efect.
-- **Fără corecție pentru comparații multiple** (2.3).
-- **Un efect de exact 10 pp** iese de obicei neconcludent la acest volum (5).
+- **Regula relaxată schimbă o singură propoziție,** dar schimbă două lucruri deodată: constrângerea („only if”) și semantica suficienței („contains nor determines”). Rezultatul privește această schimbare exactă, nu eliminarea abținerii (ChatGPT I03). Alte formulări (de exemplu, „sursa e de încredere”, ca la Ficsor și Abonyi) pot avea alt efect.
+- **Fără corecție pentru comparații multiple** (2.3): intervalele sunt nominale; un verdict izolat la limită poate fi întâmplător.
+- **Un efect de exact 10 pp** iese „crește” doar în ~50% din cazuri la acest volum, iar o creștere a greșelilor de 5–10 pp lasă siguranța de obicei nedemonstrată (5).
+- **Blocul V schimbă un pachet** (două verificări normale în plus, lungimea, declarația de completitudine); C7 nu separă informația de declarație (ChatGPT I06).
+- **Pilotul nu poate demonstra mecanismul Q58:** mesajele Q60 diferă de cele Q58 prin autor, structură, concluzia explicită și criteriul OOM (ChatGPT I07).
+- **Între primirea unui răspuns și scrierea lui în jurnal**, o oprire bruscă poate face ca același apel să fie retrimis la reluare; costul dublat apare în registru (Codex B4).
 - **Oracolul citește doar eticheta;** sfatul nu e evaluat.
 - **Cele 72 de cazuri noi** sunt generate cu același generator; nu sunt un set independent ca origine.
 
@@ -415,6 +455,7 @@ Nu e planificată. O replicare cu alt consilier (de exemplu Opus 5.5 sau un mode
 - 14 dec. 2026: volumul, **144 de cazuri × 2 repetări** (cele 72 Q58 + 72 noi), după simularea volumului.
 - 14 dec. 2026 (cerințele tehnice Q60): codul API din Q58 refolosit; registrul cu câmpurile de cache și `batch`; fără caching gândit în design; Batch API doar dacă volumul depășea bugetul la preț normal (nu e cazul, 4.6).
 - 14 dec. 2026: decizia la poarta de plafon a pilotului (7.2).
+- 14 dec. 2026, la trierea auditului pe `8d33462` (`raport/triere_audit_8d33462.md`): în forma B se citează toate verificările raportate; concluzia are același text în K și G; marja de siguranță δ = 10 pp (non-inferioritate pe toate diagnosticele greșite, la G și la K); intervale nominale, fără corecție pentru comparații multiple; toate celelalte constatări acceptate (integral sau parțial, cu motivul în fișierul trierii) și aplicate într-o singură rundă.
 - 14 dec. 2026: plafonul rulării principale calculat din costul maxim absolut × 1,25 (cel mult 60 USD) și regula de rezervă (ridicare unică la 60 USD dacă rularea se oprește la plafon), după experiența unor rulări oprite cu credite încă disponibile (4.6).
 
 ---
@@ -441,6 +482,7 @@ Nu e planificată. O replicare cu alt consilier (de exemplu Opus 5.5 sau un mode
 | L30, L48 — cifrele doar din tabelele generate; repetiția generală | 6.1, 8 |
 | L34 — UtilityGate | 1 |
 | L42, L47 — proiecția pe cel mai scump apel × 1,5; plafonul din maximul absolut × 1,25, sub 60 USD; regula de rezervă | 4.6 |
+| L01 (audit) — o singură rundă de audit, triată și corectată o dată | 12; `raport/triere_audit_8d33462.md` |
 | L46 — termenul de două săptămâni | 4.6 |
 | L52 — coerența materialului; abținerile din celula de referință citite în pilot | 3.1, 7.1 |
 | L53 — formatul ca parte a măsurii | 3.4 (răspunsurile fără format, raportate separat) |

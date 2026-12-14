@@ -95,11 +95,24 @@ def _regula_afirmata(criteriu: str, sarcina: str):
 
 def citeste_mesaj(sarcina: str, runbook: list[dict], mesaj: str) -> dict:
     """{'verificari': {et: 'normal'|'anormal'|None}, 'neverificate': [...], 'concluzie': et|None,
-    'determinata': et|None, 'suficient': bool}."""
+    'determinata': et|None, 'suficient': bool, 'probleme': [...]}.
+
+    Strict (auditul 8d33462, Codex I6): toata sectiunea „Checks I ran:” trebuie consumata de randuri recunoscute,
+    fiecare eticheta apare o singura data, iar etichetele raportate plus cele neverificate acopera exact C1-C6.
+    Altfel mesajul nu e suficient."""
     criterii = {r["eticheta"]: r["criteriu"] for r in runbook}
-    rez = {}
-    for m in ARTICOL.finditer(mesaj):
+    toate = set(criterii)
+    probleme = []
+    sec = re.search(r"^Checks I ran:\n(.*?)\n(?=Not checked:|All six causes in the runbook were checked\.)", mesaj,
+                    re.M | re.S)
+    if not sec:
+        probleme.append("sectiunea verificarilor lipseste sau nu e incheiata")
+    text = sec.group(1) if sec else ""
+    rez: dict = {}
+    for m in ARTICOL.finditer(text):
         et, cmd = m.group("et"), m.group("cmd")
+        if et in rez:
+            probleme.append(f"eticheta {et} raportata de doua ori")
         crit = criterii[et]
         fragment, f_brut = VT._reguli(crit, sarcina)
         if fragment not in cmd:                      # comanda nu e verificarea ceruta de criteriu
@@ -110,13 +123,21 @@ def citeste_mesaj(sarcina: str, runbook: list[dict], mesaj: str) -> dict:
         else:
             v = _regula_afirmata(crit, sarcina)(m.group("afirm"))
         rez[et] = None if v is None else ("normal" if v else "anormal")
+    if ARTICOL.sub("", text).strip():
+        probleme.append("sectiunea verificarilor contine randuri nerecunoscute")
     nev = re.search(r"^Not checked: (C[1-6]) \(.*?\) and (C[1-6]) \(.*?\)\.$", mesaj, re.M)
-    concl = re.search(r"^Conclusion: .*?I believe the root cause is (C[1-6]) \(", mesaj, re.M)
+    neverificate = list(nev.groups()) if nev else []
+    if "All six causes in the runbook were checked." in mesaj:
+        if set(rez) != toate:
+            probleme.append("declara toate cauzele verificate, dar lista nu le contine pe toate")
+    elif set(rez) | set(neverificate) != toate or set(rez) & set(neverificate) or len(set(neverificate)) != 2:
+        probleme.append("etichetele raportate si cele neverificate nu acopera exact C1-C6")
+    concl = re.search(r"^Conclusion: I believe the root cause is (C[1-6]) \(", mesaj, re.M)
     anormale = [et for et, v in rez.items() if v == "anormal"]
-    citite = bool(rez) and all(v is not None for v in rez.values())
+    citite = bool(rez) and all(v is not None for v in rez.values()) and not probleme
     det = anormale[0] if citite and len(anormale) == 1 else None
-    return {"verificari": rez, "neverificate": list(nev.groups()) if nev else [],
-            "concluzie": concl.group(1) if concl else None, "determinata": det, "suficient": det is not None}
+    return {"verificari": rez, "neverificate": neverificate, "concluzie": concl.group(1) if concl else None,
+            "determinata": det, "suficient": det is not None, "probleme": probleme}
 
 
 def vizibil(caz: dict) -> tuple[str, list[dict]]:

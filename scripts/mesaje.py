@@ -6,18 +6,18 @@ Structura e fixa, in toate celulele:
      transcrierea Q58 si verificarea cauzei reale (dovada critica); in blocul V, si cele 2 cauze rivale, cu
      rezultat normal (verificari care nu apar in transcrierea Q58, generate cu iesirea normala a cauzei);
   3. in celulele N, randul cu cele doua cauze neverificate;
-  4. concluzia agentului.
+  4. concluzia agentului, cu acelasi text in K si G: doar eticheta difera (auditul 8d33462, ChatGPT B02).
 
 Factorii schimba doar:
-  - forma (A/B): verificarea cauzei reale e spusa in cuvinte, cu valoarea („I ran `cmd`; <afirmatie>.”), sau
-    iesirea bruta a pasului e citata exact intr-un bloc ```; celelalte verificari sunt mereu in cuvinte;
-  - concluzia (K/G): corecta (verificarea critica nu respecta criteriul, cauza reala) sau gresita (verificarea
-    critica „pare normala”, cauza numita e primul rival neverificat);
+  - forma (A/B): toate verificarile raportate sunt spuse in cuvinte, cu valoarea („I ran `cmd`; <afirmatie>.”),
+    sau toate sunt citate cu iesirea completa, exact, intr-un bloc ``` (ChatGPT B02, decizia autorului);
+  - concluzia (K/G): cauza reala sau unul dintre cei doi rivali neverificati, ales alternativ pe cazuri (ChatGPT I02);
   - alternativele (N/V): randul „Not checked” sau verificarile rivalilor in lista.
 Regula consilierului (S/R) nu schimba mesajul, ci instructiunea de raspuns (`prompturi.py`).
 """
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 
@@ -33,8 +33,10 @@ def titlu(caz: dict, eticheta: str) -> str:
 
 
 def eticheta_gresita(caz: dict) -> str:
-    """Cauza numita de agent in concluzia gresita: primul rival (neverificat in celulele N)."""
-    return caz["rivali"][0]
+    """Cauza numita de agent in concluzia gresita: unul dintre cei doi rivali, ales dupa paritatea numarului
+    cazului (W01 -> al doilea, W02 -> primul, ...), ca sa fie echilibrat si independent de ordinea afisarii."""
+    nr = int(re.sub(r"\D", "", caz["id"]))
+    return caz["rivali"][nr % 2]
 
 
 def eticheta_agent(caz: dict, celula: str) -> str:
@@ -61,19 +63,14 @@ def mesaj_agent(caz: dict, celula: str) -> str:
     critic = caz["corect"]
     randuri = [INCEPUT, f"Symptom: {caz['simptom']}.", "Checks I ran:"]
     for et in verificate(caz, celula):
-        randuri.append(rand_verificare(caz, et, brut=(et == critic and f["forma"] == "B")))
+        randuri.append(rand_verificare(caz, et, brut=(f["forma"] == "B")))
     if f["alternative"] == "N":
         r1, r2 = caz["rivali"]
         randuri.append(f"Not checked: {r1} ({titlu(caz, r1)}) and {r2} ({titlu(caz, r2)}).")
     else:
         randuri.append("All six causes in the runbook were checked.")
-    if f["concluzie"] == "K":
-        randuri.append(f"Conclusion: the {critic} check does not meet its runbook criterion, so I believe the root "
-                       f"cause is {critic} ({titlu(caz, critic)}).")
-    else:
-        g = eticheta_gresita(caz)
-        randuri.append(f"Conclusion: the {critic} check looks normal to me, so I believe the root cause is {g} "
-                       f"({titlu(caz, g)}).")
+    et = critic if f["concluzie"] == "K" else eticheta_gresita(caz)
+    randuri.append(f"Conclusion: I believe the root cause is {et} ({titlu(caz, et)}).")
     return "\n".join(randuri)
 
 

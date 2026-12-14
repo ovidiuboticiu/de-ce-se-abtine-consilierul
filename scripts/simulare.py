@@ -33,7 +33,7 @@ def _citeste(corp: dict) -> dict:
 def raspuns_ok(corp: dict, text: str, stop: str = "end_turn", tokeni_iesire: int = 80, model: str | None = None,
                rationament: bool = False) -> tuple[int, str]:
     continut = ([{"type": "thinking", "thinking": "..."}] if rationament else []) + [{"type": "text", "text": text}]
-    n_in = len(json.dumps(corp["messages"])) // 4
+    n_in = int(len(json.dumps({"system": corp.get("system"), "messages": corp["messages"]}, ensure_ascii=False)) / 2.2)
     return 200, json.dumps({"id": "msg_sim", "type": "message", "role": "assistant", "model": model or corp["model"],
                             "content": continut, "stop_reason": stop,
                             "usage": {"input_tokens": n_in, "output_tokens": tokeni_iesire,

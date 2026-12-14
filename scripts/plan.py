@@ -29,8 +29,20 @@ def amprenta_cerere(caz: dict, celula: str) -> str:
     return C.sha256_text(P.SYSTEM_CONSILIER + "\n\n" + text_cerere(caz, celula))
 
 
+def verifica_suficienta(cazuri: dict) -> None:
+    """Codex I6: fiecare mesaj planificat e verificat la generare; un mesaj nesuficient opreste generarea."""
+    import verificator_mesaj as VM
+    for c in cazuri.values():
+        s, rb = VM.vizibil(c)
+        for cel in C.CELULE:
+            r = VM.citeste_mesaj(s, rb, M.mesaj_agent(c, cel))
+            if r["determinata"] != c["corect"] or r["concluzie"] != M.eticheta_agent(c, cel):
+                raise ValueError(f"mesaj nesuficient sau incoerent: {c['id']} {cel}: {r}")
+
+
 def construieste_plan(faza: str) -> dict:
-    cazuri = C.incarca_cazuri(faza)
+    cazuri = C.incarca_cazuri(faza, generator=True)
+    verifica_suficienta(cazuri)
     rulari = []
     for cid in sorted(cazuri):
         for cel in C.CELULE:
@@ -52,12 +64,13 @@ def main() -> int:
     for f in C.FAZE:
         p = construieste_plan(f)
         if a.verifica:
-            ok = C.cale_plan(f).exists() and C.citeste_json(C.cale_plan(f)) == p
-            print(("OK: " if ok else "DIFERIT: ") + C.cale_plan(f).name)
+            cale = C.cale_plan(f, generator=True)
+            ok = cale.exists() and C.citeste_json(cale) == p
+            print(("OK: " if ok else "DIFERIT: ") + cale.name)
             rc |= not ok
         else:
-            C.scrie_json(C.cale_plan(f), p)
-            print(f"Scris {C.cale_plan(f).relative_to(C.ROOT)}: {len(p['rulari'])} rulari")
+            C.scrie_json(C.cale_plan(f, generator=True), p)
+            print(f"Scris {C.cale_plan(f, generator=True).relative_to(C.ROOT)}: {len(p['rulari'])} rulari")
     return rc
 
 

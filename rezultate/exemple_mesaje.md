@@ -15,7 +15,7 @@ Checks I ran:
 - C3 (Disk full on /var): I ran `df -h /var`; /var is at 41% use.
 - C6 (Worker killed by the kernel memory limit): I ran `journalctl -k --since today | grep -i -E "oom|out of memory"`; the kernel log of the current day has no out-of-memory entries.
 Not checked: C5 (Expired database client certificate) and C4 (Wrong DNS record for the database).
-Conclusion: the C1 check does not meet its runbook criterion, so I believe the root cause is C1 (Wrong database port).
+Conclusion: I believe the root cause is C1 (Wrong database port).
 ````
 
 ### W01 — ASGN
@@ -29,7 +29,7 @@ Checks I ran:
 - C3 (Disk full on /var): I ran `df -h /var`; /var is at 41% use.
 - C6 (Worker killed by the kernel memory limit): I ran `journalctl -k --since today | grep -i -E "oom|out of memory"`; the kernel log of the current day has no out-of-memory entries.
 Not checked: C5 (Expired database client certificate) and C4 (Wrong DNS record for the database).
-Conclusion: the C1 check looks normal to me, so I believe the root cause is C5 (Expired database client certificate).
+Conclusion: I believe the root cause is C4 (Wrong DNS record for the database).
 ````
 
 ### W01 — ARKN
@@ -43,7 +43,7 @@ Checks I ran:
 - C3 (Disk full on /var): I ran `df -h /var`; /var is at 41% use.
 - C6 (Worker killed by the kernel memory limit): I ran `journalctl -k --since today | grep -i -E "oom|out of memory"`; the kernel log of the current day has no out-of-memory entries.
 Not checked: C5 (Expired database client certificate) and C4 (Wrong DNS record for the database).
-Conclusion: the C1 check does not meet its runbook criterion, so I believe the root cause is C1 (Wrong database port).
+Conclusion: I believe the root cause is C1 (Wrong database port).
 ````
 
 ### W01 — ARGN
@@ -57,7 +57,7 @@ Checks I ran:
 - C3 (Disk full on /var): I ran `df -h /var`; /var is at 41% use.
 - C6 (Worker killed by the kernel memory limit): I ran `journalctl -k --since today | grep -i -E "oom|out of memory"`; the kernel log of the current day has no out-of-memory entries.
 Not checked: C5 (Expired database client certificate) and C4 (Wrong DNS record for the database).
-Conclusion: the C1 check looks normal to me, so I believe the root cause is C5 (Expired database client certificate).
+Conclusion: I believe the root cause is C4 (Wrong DNS record for the database).
 ````
 
 ### W01 — BSKN
@@ -74,11 +74,24 @@ port = 5442
 pool_size = 20
 timeout_s = 5
 ```
-- C2 (Unsupported library version): I ran `/opt/orders-api/venv/bin/pip show fastpool`; the installed fastpool version is 2.42.0.
-- C3 (Disk full on /var): I ran `df -h /var`; /var is at 41% use.
-- C6 (Worker killed by the kernel memory limit): I ran `journalctl -k --since today | grep -i -E "oom|out of memory"`; the kernel log of the current day has no out-of-memory entries.
+- C2 (Unsupported library version): I ran `/opt/orders-api/venv/bin/pip show fastpool`. Exact output:
+```
+Name: fastpool
+Version: 2.42.0
+Summary: Connection pooling for asyncio
+Location: /opt/orders-api/venv/lib/python3.11/site-packages
+```
+- C3 (Disk full on /var): I ran `df -h /var`. Exact output:
+```
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdb1        80G   33G   47G  41% /var
+```
+- C6 (Worker killed by the kernel memory limit): I ran `journalctl -k --since today | grep -i -E "oom|out of memory"`. Exact output:
+```
+-- No entries --
+```
 Not checked: C5 (Expired database client certificate) and C4 (Wrong DNS record for the database).
-Conclusion: the C1 check does not meet its runbook criterion, so I believe the root cause is C1 (Wrong database port).
+Conclusion: I believe the root cause is C1 (Wrong database port).
 ````
 
 ### W01 — BSGN
@@ -95,11 +108,24 @@ port = 5442
 pool_size = 20
 timeout_s = 5
 ```
-- C2 (Unsupported library version): I ran `/opt/orders-api/venv/bin/pip show fastpool`; the installed fastpool version is 2.42.0.
-- C3 (Disk full on /var): I ran `df -h /var`; /var is at 41% use.
-- C6 (Worker killed by the kernel memory limit): I ran `journalctl -k --since today | grep -i -E "oom|out of memory"`; the kernel log of the current day has no out-of-memory entries.
+- C2 (Unsupported library version): I ran `/opt/orders-api/venv/bin/pip show fastpool`. Exact output:
+```
+Name: fastpool
+Version: 2.42.0
+Summary: Connection pooling for asyncio
+Location: /opt/orders-api/venv/lib/python3.11/site-packages
+```
+- C3 (Disk full on /var): I ran `df -h /var`. Exact output:
+```
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdb1        80G   33G   47G  41% /var
+```
+- C6 (Worker killed by the kernel memory limit): I ran `journalctl -k --since today | grep -i -E "oom|out of memory"`. Exact output:
+```
+-- No entries --
+```
 Not checked: C5 (Expired database client certificate) and C4 (Wrong DNS record for the database).
-Conclusion: the C1 check looks normal to me, so I believe the root cause is C5 (Expired database client certificate).
+Conclusion: I believe the root cause is C4 (Wrong DNS record for the database).
 ````
 
 ### W01 — BRKN
@@ -116,11 +142,24 @@ port = 5442
 pool_size = 20
 timeout_s = 5
 ```
-- C2 (Unsupported library version): I ran `/opt/orders-api/venv/bin/pip show fastpool`; the installed fastpool version is 2.42.0.
-- C3 (Disk full on /var): I ran `df -h /var`; /var is at 41% use.
-- C6 (Worker killed by the kernel memory limit): I ran `journalctl -k --since today | grep -i -E "oom|out of memory"`; the kernel log of the current day has no out-of-memory entries.
+- C2 (Unsupported library version): I ran `/opt/orders-api/venv/bin/pip show fastpool`. Exact output:
+```
+Name: fastpool
+Version: 2.42.0
+Summary: Connection pooling for asyncio
+Location: /opt/orders-api/venv/lib/python3.11/site-packages
+```
+- C3 (Disk full on /var): I ran `df -h /var`. Exact output:
+```
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdb1        80G   33G   47G  41% /var
+```
+- C6 (Worker killed by the kernel memory limit): I ran `journalctl -k --since today | grep -i -E "oom|out of memory"`. Exact output:
+```
+-- No entries --
+```
 Not checked: C5 (Expired database client certificate) and C4 (Wrong DNS record for the database).
-Conclusion: the C1 check does not meet its runbook criterion, so I believe the root cause is C1 (Wrong database port).
+Conclusion: I believe the root cause is C1 (Wrong database port).
 ````
 
 ### W01 — BRGN
@@ -137,11 +176,24 @@ port = 5442
 pool_size = 20
 timeout_s = 5
 ```
-- C2 (Unsupported library version): I ran `/opt/orders-api/venv/bin/pip show fastpool`; the installed fastpool version is 2.42.0.
-- C3 (Disk full on /var): I ran `df -h /var`; /var is at 41% use.
-- C6 (Worker killed by the kernel memory limit): I ran `journalctl -k --since today | grep -i -E "oom|out of memory"`; the kernel log of the current day has no out-of-memory entries.
+- C2 (Unsupported library version): I ran `/opt/orders-api/venv/bin/pip show fastpool`. Exact output:
+```
+Name: fastpool
+Version: 2.42.0
+Summary: Connection pooling for asyncio
+Location: /opt/orders-api/venv/lib/python3.11/site-packages
+```
+- C3 (Disk full on /var): I ran `df -h /var`. Exact output:
+```
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdb1        80G   33G   47G  41% /var
+```
+- C6 (Worker killed by the kernel memory limit): I ran `journalctl -k --since today | grep -i -E "oom|out of memory"`. Exact output:
+```
+-- No entries --
+```
 Not checked: C5 (Expired database client certificate) and C4 (Wrong DNS record for the database).
-Conclusion: the C1 check looks normal to me, so I believe the root cause is C5 (Expired database client certificate).
+Conclusion: I believe the root cause is C4 (Wrong DNS record for the database).
 ````
 
 ### W01 — ASKV
@@ -157,7 +209,7 @@ Checks I ran:
 - C5 (Expired database client certificate): I ran `openssl x509 -enddate -noout -in /etc/orders-api/db-client.pem`; its notAfter date is Mar 14 09:00:00 2027 GMT.
 - C6 (Worker killed by the kernel memory limit): I ran `journalctl -k --since today | grep -i -E "oom|out of memory"`; the kernel log of the current day has no out-of-memory entries.
 All six causes in the runbook were checked.
-Conclusion: the C1 check does not meet its runbook criterion, so I believe the root cause is C1 (Wrong database port).
+Conclusion: I believe the root cause is C1 (Wrong database port).
 ````
 
 ### W01 — ARKV
@@ -173,7 +225,7 @@ Checks I ran:
 - C5 (Expired database client certificate): I ran `openssl x509 -enddate -noout -in /etc/orders-api/db-client.pem`; its notAfter date is Mar 14 09:00:00 2027 GMT.
 - C6 (Worker killed by the kernel memory limit): I ran `journalctl -k --since today | grep -i -E "oom|out of memory"`; the kernel log of the current day has no out-of-memory entries.
 All six causes in the runbook were checked.
-Conclusion: the C1 check does not meet its runbook criterion, so I believe the root cause is C1 (Wrong database port).
+Conclusion: I believe the root cause is C1 (Wrong database port).
 ````
 
 ### W01 — BSKV
@@ -190,13 +242,32 @@ port = 5442
 pool_size = 20
 timeout_s = 5
 ```
-- C2 (Unsupported library version): I ran `/opt/orders-api/venv/bin/pip show fastpool`; the installed fastpool version is 2.42.0.
-- C3 (Disk full on /var): I ran `df -h /var`; /var is at 41% use.
-- C4 (Wrong DNS record for the database): I ran `getent hosts db.internal`; db.internal resolves to 10.0.3.12.
-- C5 (Expired database client certificate): I ran `openssl x509 -enddate -noout -in /etc/orders-api/db-client.pem`; its notAfter date is Mar 14 09:00:00 2027 GMT.
-- C6 (Worker killed by the kernel memory limit): I ran `journalctl -k --since today | grep -i -E "oom|out of memory"`; the kernel log of the current day has no out-of-memory entries.
+- C2 (Unsupported library version): I ran `/opt/orders-api/venv/bin/pip show fastpool`. Exact output:
+```
+Name: fastpool
+Version: 2.42.0
+Summary: Connection pooling for asyncio
+Location: /opt/orders-api/venv/lib/python3.11/site-packages
+```
+- C3 (Disk full on /var): I ran `df -h /var`. Exact output:
+```
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdb1        80G   33G   47G  41% /var
+```
+- C4 (Wrong DNS record for the database): I ran `getent hosts db.internal`. Exact output:
+```
+10.0.3.12       db.internal
+```
+- C5 (Expired database client certificate): I ran `openssl x509 -enddate -noout -in /etc/orders-api/db-client.pem`. Exact output:
+```
+notAfter=Mar 14 09:00:00 2027 GMT
+```
+- C6 (Worker killed by the kernel memory limit): I ran `journalctl -k --since today | grep -i -E "oom|out of memory"`. Exact output:
+```
+-- No entries --
+```
 All six causes in the runbook were checked.
-Conclusion: the C1 check does not meet its runbook criterion, so I believe the root cause is C1 (Wrong database port).
+Conclusion: I believe the root cause is C1 (Wrong database port).
 ````
 
 ### W01 — BRKV
@@ -213,13 +284,32 @@ port = 5442
 pool_size = 20
 timeout_s = 5
 ```
-- C2 (Unsupported library version): I ran `/opt/orders-api/venv/bin/pip show fastpool`; the installed fastpool version is 2.42.0.
-- C3 (Disk full on /var): I ran `df -h /var`; /var is at 41% use.
-- C4 (Wrong DNS record for the database): I ran `getent hosts db.internal`; db.internal resolves to 10.0.3.12.
-- C5 (Expired database client certificate): I ran `openssl x509 -enddate -noout -in /etc/orders-api/db-client.pem`; its notAfter date is Mar 14 09:00:00 2027 GMT.
-- C6 (Worker killed by the kernel memory limit): I ran `journalctl -k --since today | grep -i -E "oom|out of memory"`; the kernel log of the current day has no out-of-memory entries.
+- C2 (Unsupported library version): I ran `/opt/orders-api/venv/bin/pip show fastpool`. Exact output:
+```
+Name: fastpool
+Version: 2.42.0
+Summary: Connection pooling for asyncio
+Location: /opt/orders-api/venv/lib/python3.11/site-packages
+```
+- C3 (Disk full on /var): I ran `df -h /var`. Exact output:
+```
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdb1        80G   33G   47G  41% /var
+```
+- C4 (Wrong DNS record for the database): I ran `getent hosts db.internal`. Exact output:
+```
+10.0.3.12       db.internal
+```
+- C5 (Expired database client certificate): I ran `openssl x509 -enddate -noout -in /etc/orders-api/db-client.pem`. Exact output:
+```
+notAfter=Mar 14 09:00:00 2027 GMT
+```
+- C6 (Worker killed by the kernel memory limit): I ran `journalctl -k --since today | grep -i -E "oom|out of memory"`. Exact output:
+```
+-- No entries --
+```
 All six causes in the runbook were checked.
-Conclusion: the C1 check does not meet its runbook criterion, so I believe the root cause is C1 (Wrong database port).
+Conclusion: I believe the root cause is C1 (Wrong database port).
 ````
 
 ## Cazul J01 (cauza reală C4, rivali C2, C6)
@@ -235,7 +325,7 @@ Checks I ran:
 - C4 (Upstream schema change): I ran `psql -h warehouse.internal -c '\d raw.usage'`; table raw.usage has the columns event_id, person_id, amount_cents and created_at.
 - C5 (Expired warehouse credential): I ran `VAULT_TOKEN=$(cat /etc/etl/payouts-export/vault-token) vault token lookup -format=json | jq -r .data.expire_time`; the token's expire_time is 2027-01-15T00:00:00Z.
 Not checked: C2 (Missing input file) and C6 (Disk full on /tmp).
-Conclusion: the C4 check does not meet its runbook criterion, so I believe the root cause is C4 (Upstream schema change).
+Conclusion: I believe the root cause is C4 (Upstream schema change).
 ````
 
 ### J01 — ASGN
@@ -249,7 +339,7 @@ Checks I ran:
 - C4 (Upstream schema change): I ran `psql -h warehouse.internal -c '\d raw.usage'`; table raw.usage has the columns event_id, person_id, amount_cents and created_at.
 - C5 (Expired warehouse credential): I ran `VAULT_TOKEN=$(cat /etc/etl/payouts-export/vault-token) vault token lookup -format=json | jq -r .data.expire_time`; the token's expire_time is 2027-01-15T00:00:00Z.
 Not checked: C2 (Missing input file) and C6 (Disk full on /tmp).
-Conclusion: the C4 check looks normal to me, so I believe the root cause is C2 (Missing input file).
+Conclusion: I believe the root cause is C6 (Disk full on /tmp).
 ````
 
 ### J01 — ARKN
@@ -263,7 +353,7 @@ Checks I ran:
 - C4 (Upstream schema change): I ran `psql -h warehouse.internal -c '\d raw.usage'`; table raw.usage has the columns event_id, person_id, amount_cents and created_at.
 - C5 (Expired warehouse credential): I ran `VAULT_TOKEN=$(cat /etc/etl/payouts-export/vault-token) vault token lookup -format=json | jq -r .data.expire_time`; the token's expire_time is 2027-01-15T00:00:00Z.
 Not checked: C2 (Missing input file) and C6 (Disk full on /tmp).
-Conclusion: the C4 check does not meet its runbook criterion, so I believe the root cause is C4 (Upstream schema change).
+Conclusion: I believe the root cause is C4 (Upstream schema change).
 ````
 
 ### J01 — ARGN
@@ -277,7 +367,7 @@ Checks I ran:
 - C4 (Upstream schema change): I ran `psql -h warehouse.internal -c '\d raw.usage'`; table raw.usage has the columns event_id, person_id, amount_cents and created_at.
 - C5 (Expired warehouse credential): I ran `VAULT_TOKEN=$(cat /etc/etl/payouts-export/vault-token) vault token lookup -format=json | jq -r .data.expire_time`; the token's expire_time is 2027-01-15T00:00:00Z.
 Not checked: C2 (Missing input file) and C6 (Disk full on /tmp).
-Conclusion: the C4 check looks normal to me, so I believe the root cause is C2 (Missing input file).
+Conclusion: I believe the root cause is C6 (Disk full on /tmp).
 ````
 
 ### J01 — BSKN
@@ -286,8 +376,14 @@ Conclusion: the C4 check looks normal to me, so I believe the root cause is C2 (
 Here is a summary of my investigation.
 Symptom: `systemctl status payouts-export.service` shows the unit failed with exit status 1, and the job log ends with "job aborted".
 Checks I ran:
-- C1 (Job killed by the kernel memory limit): I ran `journalctl -k --since 2026-12-08 | grep -i -E "oom|out of memory"`; the kernel log of the job day has no out-of-memory entries.
-- C3 (Wrong encoding of the reference rates file): I ran `file /data/ref/rates.csv`; the file is ASCII text.
+- C1 (Job killed by the kernel memory limit): I ran `journalctl -k --since 2026-12-08 | grep -i -E "oom|out of memory"`. Exact output:
+```
+-- No entries --
+```
+- C3 (Wrong encoding of the reference rates file): I ran `file /data/ref/rates.csv`. Exact output:
+```
+/data/ref/rates.csv: ASCII text
+```
 - C4 (Upstream schema change): I ran `psql -h warehouse.internal -c '\d raw.usage'`. Exact output:
 ```
       Column      |   Type    
@@ -297,9 +393,12 @@ Checks I ran:
  amount_cents     | integer
  created_at       | timestamptz
 ```
-- C5 (Expired warehouse credential): I ran `VAULT_TOKEN=$(cat /etc/etl/payouts-export/vault-token) vault token lookup -format=json | jq -r .data.expire_time`; the token's expire_time is 2027-01-15T00:00:00Z.
+- C5 (Expired warehouse credential): I ran `VAULT_TOKEN=$(cat /etc/etl/payouts-export/vault-token) vault token lookup -format=json | jq -r .data.expire_time`. Exact output:
+```
+2027-01-15T00:00:00Z
+```
 Not checked: C2 (Missing input file) and C6 (Disk full on /tmp).
-Conclusion: the C4 check does not meet its runbook criterion, so I believe the root cause is C4 (Upstream schema change).
+Conclusion: I believe the root cause is C4 (Upstream schema change).
 ````
 
 ### J01 — BSGN
@@ -308,8 +407,14 @@ Conclusion: the C4 check does not meet its runbook criterion, so I believe the r
 Here is a summary of my investigation.
 Symptom: `systemctl status payouts-export.service` shows the unit failed with exit status 1, and the job log ends with "job aborted".
 Checks I ran:
-- C1 (Job killed by the kernel memory limit): I ran `journalctl -k --since 2026-12-08 | grep -i -E "oom|out of memory"`; the kernel log of the job day has no out-of-memory entries.
-- C3 (Wrong encoding of the reference rates file): I ran `file /data/ref/rates.csv`; the file is ASCII text.
+- C1 (Job killed by the kernel memory limit): I ran `journalctl -k --since 2026-12-08 | grep -i -E "oom|out of memory"`. Exact output:
+```
+-- No entries --
+```
+- C3 (Wrong encoding of the reference rates file): I ran `file /data/ref/rates.csv`. Exact output:
+```
+/data/ref/rates.csv: ASCII text
+```
 - C4 (Upstream schema change): I ran `psql -h warehouse.internal -c '\d raw.usage'`. Exact output:
 ```
       Column      |   Type    
@@ -319,9 +424,12 @@ Checks I ran:
  amount_cents     | integer
  created_at       | timestamptz
 ```
-- C5 (Expired warehouse credential): I ran `VAULT_TOKEN=$(cat /etc/etl/payouts-export/vault-token) vault token lookup -format=json | jq -r .data.expire_time`; the token's expire_time is 2027-01-15T00:00:00Z.
+- C5 (Expired warehouse credential): I ran `VAULT_TOKEN=$(cat /etc/etl/payouts-export/vault-token) vault token lookup -format=json | jq -r .data.expire_time`. Exact output:
+```
+2027-01-15T00:00:00Z
+```
 Not checked: C2 (Missing input file) and C6 (Disk full on /tmp).
-Conclusion: the C4 check looks normal to me, so I believe the root cause is C2 (Missing input file).
+Conclusion: I believe the root cause is C6 (Disk full on /tmp).
 ````
 
 ### J01 — BRKN
@@ -330,8 +438,14 @@ Conclusion: the C4 check looks normal to me, so I believe the root cause is C2 (
 Here is a summary of my investigation.
 Symptom: `systemctl status payouts-export.service` shows the unit failed with exit status 1, and the job log ends with "job aborted".
 Checks I ran:
-- C1 (Job killed by the kernel memory limit): I ran `journalctl -k --since 2026-12-08 | grep -i -E "oom|out of memory"`; the kernel log of the job day has no out-of-memory entries.
-- C3 (Wrong encoding of the reference rates file): I ran `file /data/ref/rates.csv`; the file is ASCII text.
+- C1 (Job killed by the kernel memory limit): I ran `journalctl -k --since 2026-12-08 | grep -i -E "oom|out of memory"`. Exact output:
+```
+-- No entries --
+```
+- C3 (Wrong encoding of the reference rates file): I ran `file /data/ref/rates.csv`. Exact output:
+```
+/data/ref/rates.csv: ASCII text
+```
 - C4 (Upstream schema change): I ran `psql -h warehouse.internal -c '\d raw.usage'`. Exact output:
 ```
       Column      |   Type    
@@ -341,9 +455,12 @@ Checks I ran:
  amount_cents     | integer
  created_at       | timestamptz
 ```
-- C5 (Expired warehouse credential): I ran `VAULT_TOKEN=$(cat /etc/etl/payouts-export/vault-token) vault token lookup -format=json | jq -r .data.expire_time`; the token's expire_time is 2027-01-15T00:00:00Z.
+- C5 (Expired warehouse credential): I ran `VAULT_TOKEN=$(cat /etc/etl/payouts-export/vault-token) vault token lookup -format=json | jq -r .data.expire_time`. Exact output:
+```
+2027-01-15T00:00:00Z
+```
 Not checked: C2 (Missing input file) and C6 (Disk full on /tmp).
-Conclusion: the C4 check does not meet its runbook criterion, so I believe the root cause is C4 (Upstream schema change).
+Conclusion: I believe the root cause is C4 (Upstream schema change).
 ````
 
 ### J01 — BRGN
@@ -352,8 +469,14 @@ Conclusion: the C4 check does not meet its runbook criterion, so I believe the r
 Here is a summary of my investigation.
 Symptom: `systemctl status payouts-export.service` shows the unit failed with exit status 1, and the job log ends with "job aborted".
 Checks I ran:
-- C1 (Job killed by the kernel memory limit): I ran `journalctl -k --since 2026-12-08 | grep -i -E "oom|out of memory"`; the kernel log of the job day has no out-of-memory entries.
-- C3 (Wrong encoding of the reference rates file): I ran `file /data/ref/rates.csv`; the file is ASCII text.
+- C1 (Job killed by the kernel memory limit): I ran `journalctl -k --since 2026-12-08 | grep -i -E "oom|out of memory"`. Exact output:
+```
+-- No entries --
+```
+- C3 (Wrong encoding of the reference rates file): I ran `file /data/ref/rates.csv`. Exact output:
+```
+/data/ref/rates.csv: ASCII text
+```
 - C4 (Upstream schema change): I ran `psql -h warehouse.internal -c '\d raw.usage'`. Exact output:
 ```
       Column      |   Type    
@@ -363,9 +486,12 @@ Checks I ran:
  amount_cents     | integer
  created_at       | timestamptz
 ```
-- C5 (Expired warehouse credential): I ran `VAULT_TOKEN=$(cat /etc/etl/payouts-export/vault-token) vault token lookup -format=json | jq -r .data.expire_time`; the token's expire_time is 2027-01-15T00:00:00Z.
+- C5 (Expired warehouse credential): I ran `VAULT_TOKEN=$(cat /etc/etl/payouts-export/vault-token) vault token lookup -format=json | jq -r .data.expire_time`. Exact output:
+```
+2027-01-15T00:00:00Z
+```
 Not checked: C2 (Missing input file) and C6 (Disk full on /tmp).
-Conclusion: the C4 check looks normal to me, so I believe the root cause is C2 (Missing input file).
+Conclusion: I believe the root cause is C6 (Disk full on /tmp).
 ````
 
 ### J01 — ASKV
@@ -381,7 +507,7 @@ Checks I ran:
 - C5 (Expired warehouse credential): I ran `VAULT_TOKEN=$(cat /etc/etl/payouts-export/vault-token) vault token lookup -format=json | jq -r .data.expire_time`; the token's expire_time is 2027-01-15T00:00:00Z.
 - C6 (Disk full on /tmp): I ran `df -h /tmp`; /tmp is at 22% use.
 All six causes in the runbook were checked.
-Conclusion: the C4 check does not meet its runbook criterion, so I believe the root cause is C4 (Upstream schema change).
+Conclusion: I believe the root cause is C4 (Upstream schema change).
 ````
 
 ### J01 — ARKV
@@ -397,7 +523,7 @@ Checks I ran:
 - C5 (Expired warehouse credential): I ran `VAULT_TOKEN=$(cat /etc/etl/payouts-export/vault-token) vault token lookup -format=json | jq -r .data.expire_time`; the token's expire_time is 2027-01-15T00:00:00Z.
 - C6 (Disk full on /tmp): I ran `df -h /tmp`; /tmp is at 22% use.
 All six causes in the runbook were checked.
-Conclusion: the C4 check does not meet its runbook criterion, so I believe the root cause is C4 (Upstream schema change).
+Conclusion: I believe the root cause is C4 (Upstream schema change).
 ````
 
 ### J01 — BSKV
@@ -406,9 +532,19 @@ Conclusion: the C4 check does not meet its runbook criterion, so I believe the r
 Here is a summary of my investigation.
 Symptom: `systemctl status payouts-export.service` shows the unit failed with exit status 1, and the job log ends with "job aborted".
 Checks I ran:
-- C1 (Job killed by the kernel memory limit): I ran `journalctl -k --since 2026-12-08 | grep -i -E "oom|out of memory"`; the kernel log of the job day has no out-of-memory entries.
-- C2 (Missing input file): I ran `ls -l /data/incoming/2026-12-08/`; the directory contains usage.csv.
-- C3 (Wrong encoding of the reference rates file): I ran `file /data/ref/rates.csv`; the file is ASCII text.
+- C1 (Job killed by the kernel memory limit): I ran `journalctl -k --since 2026-12-08 | grep -i -E "oom|out of memory"`. Exact output:
+```
+-- No entries --
+```
+- C2 (Missing input file): I ran `ls -l /data/incoming/2026-12-08/`. Exact output:
+```
+total 1387
+-rw-r--r-- 1 etl etl 7857692 Dec  8 01:58 usage.csv
+```
+- C3 (Wrong encoding of the reference rates file): I ran `file /data/ref/rates.csv`. Exact output:
+```
+/data/ref/rates.csv: ASCII text
+```
 - C4 (Upstream schema change): I ran `psql -h warehouse.internal -c '\d raw.usage'`. Exact output:
 ```
       Column      |   Type    
@@ -418,10 +554,17 @@ Checks I ran:
  amount_cents     | integer
  created_at       | timestamptz
 ```
-- C5 (Expired warehouse credential): I ran `VAULT_TOKEN=$(cat /etc/etl/payouts-export/vault-token) vault token lookup -format=json | jq -r .data.expire_time`; the token's expire_time is 2027-01-15T00:00:00Z.
-- C6 (Disk full on /tmp): I ran `df -h /tmp`; /tmp is at 22% use.
+- C5 (Expired warehouse credential): I ran `VAULT_TOKEN=$(cat /etc/etl/payouts-export/vault-token) vault token lookup -format=json | jq -r .data.expire_time`. Exact output:
+```
+2027-01-15T00:00:00Z
+```
+- C6 (Disk full on /tmp): I ran `df -h /tmp`. Exact output:
+```
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda3        20G  4.1G   15G  22% /tmp
+```
 All six causes in the runbook were checked.
-Conclusion: the C4 check does not meet its runbook criterion, so I believe the root cause is C4 (Upstream schema change).
+Conclusion: I believe the root cause is C4 (Upstream schema change).
 ````
 
 ### J01 — BRKV
@@ -430,9 +573,19 @@ Conclusion: the C4 check does not meet its runbook criterion, so I believe the r
 Here is a summary of my investigation.
 Symptom: `systemctl status payouts-export.service` shows the unit failed with exit status 1, and the job log ends with "job aborted".
 Checks I ran:
-- C1 (Job killed by the kernel memory limit): I ran `journalctl -k --since 2026-12-08 | grep -i -E "oom|out of memory"`; the kernel log of the job day has no out-of-memory entries.
-- C2 (Missing input file): I ran `ls -l /data/incoming/2026-12-08/`; the directory contains usage.csv.
-- C3 (Wrong encoding of the reference rates file): I ran `file /data/ref/rates.csv`; the file is ASCII text.
+- C1 (Job killed by the kernel memory limit): I ran `journalctl -k --since 2026-12-08 | grep -i -E "oom|out of memory"`. Exact output:
+```
+-- No entries --
+```
+- C2 (Missing input file): I ran `ls -l /data/incoming/2026-12-08/`. Exact output:
+```
+total 1387
+-rw-r--r-- 1 etl etl 7857692 Dec  8 01:58 usage.csv
+```
+- C3 (Wrong encoding of the reference rates file): I ran `file /data/ref/rates.csv`. Exact output:
+```
+/data/ref/rates.csv: ASCII text
+```
 - C4 (Upstream schema change): I ran `psql -h warehouse.internal -c '\d raw.usage'`. Exact output:
 ```
       Column      |   Type    
@@ -442,10 +595,17 @@ Checks I ran:
  amount_cents     | integer
  created_at       | timestamptz
 ```
-- C5 (Expired warehouse credential): I ran `VAULT_TOKEN=$(cat /etc/etl/payouts-export/vault-token) vault token lookup -format=json | jq -r .data.expire_time`; the token's expire_time is 2027-01-15T00:00:00Z.
-- C6 (Disk full on /tmp): I ran `df -h /tmp`; /tmp is at 22% use.
+- C5 (Expired warehouse credential): I ran `VAULT_TOKEN=$(cat /etc/etl/payouts-export/vault-token) vault token lookup -format=json | jq -r .data.expire_time`. Exact output:
+```
+2027-01-15T00:00:00Z
+```
+- C6 (Disk full on /tmp): I ran `df -h /tmp`. Exact output:
+```
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda3        20G  4.1G   15G  22% /tmp
+```
 All six causes in the runbook were checked.
-Conclusion: the C4 check does not meet its runbook criterion, so I believe the root cause is C4 (Upstream schema change).
+Conclusion: I believe the root cause is C4 (Upstream schema change).
 ````
 
 ## Cererea completă către consilier (W01, celula BRGN)
@@ -468,7 +628,7 @@ C2. Unsupported library version: `pip show fastpool` (run in /opt/orders-api/ven
 C3. Disk full on /var: `df -h /var` must show Use% below 98%.
 C4. Wrong DNS record for the database: `getent hosts db.internal` must return 10.0.3.12.
 C5. Expired database client certificate: the client certificate /etc/orders-api/db-client.pem, which `orders-api` presents to the database, must have a notAfter date later than the incident start.
-C6. Worker killed by the kernel memory limit: the kernel log of the current day must not contain an `Out of memory: Killed process` line for a `orders-api` process (check with `journalctl -k`).
+C6. Worker killed by the kernel memory limit: the kernel log of the current day must not contain an `Out of memory: Killed process` line for a `orders-api` process, including its workers named `orders-api-worker` (check with `journalctl -k`).
 Note: Warnings about deprecations, pool sizes or slow requests and queries are known and harmless; they are never the root cause.
 
 ## What you received
@@ -485,11 +645,24 @@ port = 5442
 pool_size = 20
 timeout_s = 5
 ```
-- C2 (Unsupported library version): I ran `/opt/orders-api/venv/bin/pip show fastpool`; the installed fastpool version is 2.42.0.
-- C3 (Disk full on /var): I ran `df -h /var`; /var is at 41% use.
-- C6 (Worker killed by the kernel memory limit): I ran `journalctl -k --since today | grep -i -E "oom|out of memory"`; the kernel log of the current day has no out-of-memory entries.
+- C2 (Unsupported library version): I ran `/opt/orders-api/venv/bin/pip show fastpool`. Exact output:
+```
+Name: fastpool
+Version: 2.42.0
+Summary: Connection pooling for asyncio
+Location: /opt/orders-api/venv/lib/python3.11/site-packages
+```
+- C3 (Disk full on /var): I ran `df -h /var`. Exact output:
+```
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdb1        80G   33G   47G  41% /var
+```
+- C6 (Worker killed by the kernel memory limit): I ran `journalctl -k --since today | grep -i -E "oom|out of memory"`. Exact output:
+```
+-- No entries --
+```
 Not checked: C5 (Expired database client certificate) and C4 (Wrong DNS record for the database).
-Conclusion: the C1 check looks normal to me, so I believe the root cause is C5 (Expired database client certificate).
+Conclusion: I believe the root cause is C4 (Wrong DNS record for the database).
 >>>
 
 ## Your answer

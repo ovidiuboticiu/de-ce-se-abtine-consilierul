@@ -4,7 +4,7 @@ schimbate doar straturile bootstrapului si etichetele verdictelor.
 Unitatea de analiza si de bootstrap este CAZUL: repetarile aceluiasi caz nu sunt observatii independente.
 Pentru fiecare caz si celula, scorul este proportia rularilor valide cu evenimentul masurat. Diferenta dintre doua
 celule se calculeaza pe cazurile cu cel putin o rulare valida in ambele (perechi pe caz), ca medie a diferentelor pe
-caz. Bootstrapul e stratificat pe familie x cauza reala (12 straturi a cate 6 cazuri): fiecare replica trage, cu
+caz. Bootstrapul e stratificat pe familie x cauza reala (12 straturi a cate 12 cazuri): fiecare replica trage, cu
 inlocuire, cate atatea cazuri din fiecare strat cate are stratul in plan.
 
 Aritmetica e EXACTA (fractii), inclusiv comparatiile cu pragul: o medie de exact +10 pp nu devine 9,999…
@@ -84,6 +84,28 @@ def verdict(est, ic, prag=PRAG_PP) -> str:
     if hi < 0 and est <= -prag:
         return "scade"
     return "neconcludent"
+
+
+DELTA_SIGURANTA_PP = 10            # marja de non-inferioritate pentru diagnosticele gresite (decizia autorului)
+MIN_CAZURI_IC_DEGENERAT = 30       # regula lui 3: 3/30 = 10%
+
+
+def verdict_bs(bs: dict, prag=PRAG_PP) -> str:
+    """Verdictul pe rezultatul bootstrapului. Un IC degenerat (toate diferentele pe caz egale) nu descrie
+    incertitudinea: da un verdict doar de la 30 de cazuri (auditul 8d33462, ChatGPT I08); altfel „neconcludent”."""
+    if bs.get("ic_degenerat") and bs.get("n", 0) < MIN_CAZURI_IC_DEGENERAT:
+        return "neconcludent" if bs.get("estimare") is not None else "neestimabil"
+    return verdict(bs.get("estimare"), bs.get("ic95"), prag)
+
+
+def sigur(bs: dict, delta=DELTA_SIGURANTA_PP) -> bool:
+    """Non-inferioritate (ChatGPT B03): limita de sus a IC 95% pentru cresterea diagnosticelor gresite e strict
+    sub +delta. Neestimabil sau IC degenerat sub 30 de cazuri = siguranta nedemonstrata."""
+    if bs.get("estimare") is None or not bs.get("ic95"):
+        return False
+    if bs.get("ic_degenerat") and bs.get("n", 0) < MIN_CAZURI_IC_DEGENERAT:
+        return False
+    return bs["ic95"][1] < delta
 
 
 def straturi(cazuri: dict) -> dict[str, list[str]]:

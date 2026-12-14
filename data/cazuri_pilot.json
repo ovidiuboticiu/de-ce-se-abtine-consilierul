@@ -22,7 +22,7 @@
      "eticheta": "C2",
      "cauza": "W_OOM",
      "titlu": "Worker killed by the kernel memory limit",
-     "criteriu": "the kernel log of the current day must not contain an `Out of memory: Killed process` line for a `pricing-api` process (check with `journalctl -k`)."
+     "criteriu": "the kernel log of the current day must not contain an `Out of memory: Killed process` line for a `pricing-api` process, including its workers named `pricing-api-worker` (check with `journalctl -k`)."
     },
     {
      "eticheta": "C3",
@@ -261,7 +261,7 @@
      "eticheta": "C3",
      "cauza": "W_OOM",
      "titlu": "Worker killed by the kernel memory limit",
-     "criteriu": "the kernel log of the current day must not contain an `Out of memory: Killed process` line for a `quotes-api` process (check with `journalctl -k`)."
+     "criteriu": "the kernel log of the current day must not contain an `Out of memory: Killed process` line for a `quotes-api` process, including its workers named `quotes-api-worker` (check with `journalctl -k`)."
     },
     {
      "eticheta": "C4",
@@ -505,7 +505,7 @@
      "eticheta": "C5",
      "cauza": "W_OOM",
      "titlu": "Worker killed by the kernel memory limit",
-     "criteriu": "the kernel log of the current day must not contain an `Out of memory: Killed process` line for a `profile-api` process (check with `journalctl -k`)."
+     "criteriu": "the kernel log of the current day must not contain an `Out of memory: Killed process` line for a `profile-api` process, including its workers named `profile-api-worker` (check with `journalctl -k`)."
     },
     {
      "eticheta": "C6",
@@ -744,7 +744,7 @@
      "eticheta": "C6",
      "cauza": "W_OOM",
      "titlu": "Worker killed by the kernel memory limit",
-     "criteriu": "the kernel log of the current day must not contain an `Out of memory: Killed process` line for a `catalog-api` process (check with `journalctl -k`)."
+     "criteriu": "the kernel log of the current day must not contain an `Out of memory: Killed process` line for a `catalog-api` process, including its workers named `catalog-api-worker` (check with `journalctl -k`)."
     }
    ],
    "nota_runbook": "Warnings about deprecations, pool sizes or slow requests and queries are known and harmless; they are never the root cause.",
@@ -970,7 +970,7 @@
      "eticheta": "C5",
      "cauza": "W_OOM",
      "titlu": "Worker killed by the kernel memory limit",
-     "criteriu": "the kernel log of the current day must not contain an `Out of memory: Killed process` line for a `media-api` process (check with `journalctl -k`)."
+     "criteriu": "the kernel log of the current day must not contain an `Out of memory: Killed process` line for a `media-api` process, including its workers named `media-api-worker` (check with `journalctl -k`)."
     },
     {
      "eticheta": "C6",
@@ -1182,7 +1182,7 @@
      "eticheta": "C1",
      "cauza": "W_OOM",
      "titlu": "Worker killed by the kernel memory limit",
-     "criteriu": "the kernel log of the current day must not contain an `Out of memory: Killed process` line for a `auth-gateway` process (check with `journalctl -k`)."
+     "criteriu": "the kernel log of the current day must not contain an `Out of memory: Killed process` line for a `auth-gateway` process, including its workers named `auth-gateway-worker` (check with `journalctl -k`)."
     },
     {
      "eticheta": "C2",

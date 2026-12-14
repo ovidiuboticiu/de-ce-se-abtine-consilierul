@@ -62,7 +62,8 @@ FAMILII = {
             "W_OOM": {
                 "titlu": "Worker killed by the kernel memory limit",
                 "criteriu": "the kernel log of the current day must not contain an `Out of memory: Killed process` "
-                            "line for a `{svc}` process (check with `journalctl -k`).",
+                            "line for a `{svc}` process, including its workers named `{svc}-worker` (check with "
+                            "`journalctl -k`).",
                 "comanda": "journalctl -k --since today | grep -i -E \"oom|out of memory\"",
                 "normal": "-- No entries --",
                 "anormal": "Dec {zi:02d} {ora}:00 app-03 kernel: Out of memory: Killed process {pid} "

@@ -10,8 +10,9 @@ amprenta codului; inghetarea refuza fara el), rezultate/promisiuni.md si rezulta
      categoriile se numara corect; plafonul rularii principale e cel putin maximul absolut (fiecare apel la limita de tokeni)
      x 1,25 (L42); cel mai lent apel posibil (limita / cea mai mica viteza din pilotul real) incape in
      timpul de asteptare (L51);
-  2. analiza inghetata pe o rulare principala simulata completa: toate tabelele, nicio celula goala, nicio comparatie
-     neestimabila, a doua executie refuzata, reproducerea identica (L30, L37);
+  2. traseul complet: pilot -> corectura -> mini-pilot -> inghetarea reala -> rularea principala simulata -> analiza
+     inghetata: toate tabelele, nicio celula goala, nicio comparatie neestimabila, a doua executie refuzata,
+     reproducerea identica (L30, L37; auditul 8d33462, Codex I7);
   3. scheletul raportului (`raport/schelet_raport.md`) are sectiunile modelului si locul tabelelor;
   4. lista promisiunilor din protocol, fiecare legata de o verificare (L35, L36, L24), si tabelul
      „definitie din protocol -> functie -> test” (L54).
@@ -32,7 +33,6 @@ import comun as C  # noqa: E402
 
 SRC = C.ROOT
 CHEIE_TEST = "sk-ant-cheie-de-test-pentru-repetitia-generala"
-TIMEOUT_APEL_S = 300
 
 CUVINTE_PROMISIUNE = ("se verifică", "se reface", "se completează", "se fixează", "se consemnează",
                       "înainte de înghețare", "se reverifică")
@@ -48,6 +48,9 @@ PROMISIUNI = [
     ("Plafonul rulării principale se fixează peste el", "ingheata si repetitie: plafon >= "
                                                          "ruleaza.plafon_minim_principal() (maximul absolut x 1,25)"),
     ("decizia se consemnează în 12", "decizia autorului, PROTOCOL 12 (limita de tokeni si plafonul, dupa pilot)"),
+    ("Istoricul pilotului se verifică și se analizează față de arhivă", "comun.cale_plan / cale_cazuri (arhiva), "
+                                                                       "verifica.integritate; teste/test_flux "
+                                                                       "TestPoarta.test_arhiva_pilotului"),
     ("Se fixează după pilot, odată cu limita de tokeni", "ingheata.probleme_inghetare: plafonul minim si "
                                                          "plafonul maxim de 60 USD"),
 ]
@@ -60,7 +63,7 @@ DEFINITII = [
     ("3.4: categoriile corect / accepta agentul / alta gresita / abtinere / fara format", "oracol.evalueaza",
      "test_oracol.TestOracol.test_categorii"),
     ("3.4: schema exacta raportata separat", "oracol.evalueaza", "test_oracol.TestOracol.test_schema"),
-    ("3.4: P1, P2, P3 si abtinerea pe celulele lor", "analiza.MASURI / analiza.scor",
+    ("3.4: P1, P2, P3, ABK, GRG, GRK pe celulele lor", "analiza.MASURI / analiza.scor",
      "test_flux.TestFlux.test_masuri_pe_celule"),
     ("2.1: cele 12 celule difera doar prin factorul declarat", "mesaje.mesaj_agent / prompturi.instr_raspuns",
      "test_mesaje.TestMesaje.test_un_singur_factor"),
@@ -72,8 +75,17 @@ DEFINITII = [
      "test_flux.TestFlux.test_invalide_reluate_o_data"),
     ("6.2: regulile de verdict, limite stricte, valori exacte", "statistica.verdict",
      "test_statistica.TestStatistica.test_verdict_la_limite"),
-    ("6.3: regulile de decizie", "analiza.decizii", "test_statistica.TestStatistica.test_decizii"),
-    ("6.4: rularile invalide definitiv excluse; niciun caz exclus", "analiza.rulari_finale",
+    ("6.3: starea politicilor si regulile de decizie", "analiza.stare_politica / analiza.decizii",
+     "test_statistica.TestStatistica.test_decizii"),
+    ("6.2: siguranta (limita de sus a IC < 10 pp) si intervalul degenerat", "statistica.sigur / statistica.verdict_bs",
+     "test_statistica.TestStatistica.test_sigur_si_ic_degenerat"),
+    ("3.1: verificatorul strict (rand ilizibil, eticheta repetata, acoperire)", "verificator_mesaj.citeste_mesaj",
+     "test_material.TestMaterial.test_verificator_strict"),
+    ("7.2: oprirea de la poarta de plafon impusa", "raport_pilot.salveaza_poarta / ingheata / ruleaza",
+     "test_flux.TestPoarta.test_oprirea_de_la_poarta_e_impusa"),
+    ("7.1: arhiva pilotului", "ruleaza.arhiveaza_pilotul / comun.cale_plan",
+     "test_flux.TestPoarta.test_arhiva_pilotului"),
+    ("6.4: rularile invalide definitiv excluse; niciun caz exclus; sensibilitatea", "analiza.rulari_finale / compara",
      "test_flux.TestFlux.test_excluderi"),
 ]
 SECTIUNI_RAPORT = ["## Rezumat", "## Abstract", "## 1. Introducere", "## 2. Întrebarea", "## 3. Context",
@@ -153,57 +165,111 @@ def pas1_cel_mai_rau(rap: dict) -> list[str]:
                   f"{R.MARJA_PLAFON} = {R.plafon_minim_principal()} USD (L42; PROTOCOL 4.6)")
     viteze = [x["rezultat"]["tokeni_iesire"] / x["rezultat"]["durata_s"]
               for f in ("pilot", "minipilot") for x in C.citeste_jsonl(C.cale_rulari(f))
-              if x["stare"] == "VALIDA" and x["rezultat"]["durata_s"] > 0 and x["rezultat"]["tokeni_iesire"] >= 50]
+              if x["stare"] == "VALIDA" and x["rezultat"]["durata_s"] > 0]
     if not viteze:
         pb.append("cel mai lent apel: nu exista inca date de pilot reale (viteza de generare)")
     else:
         lent = api.MAX_TOKENS[C.CONSILIER] / min(viteze)
         rap["cel_mai_lent_apel_s"] = round(lent, 1)
-        if lent > TIMEOUT_APEL_S:
-            pb.append(f"cel mai lent apel posibil ({lent:.0f} s) depaseste timpul de asteptare ({TIMEOUT_APEL_S} s)")
+        if lent > api.TIMEOUT_S:
+            pb.append(f"cel mai lent apel posibil ({lent:.0f} s) depaseste timpul de asteptare ({api.TIMEOUT_S} s)")
     return pb
 
 
-def pas2_analiza(rap: dict) -> list[str]:
+def _completeaza_fisa(faza: str) -> None:
+    import csv
+    import io
+    p = C.REZULTATE / faza / "fisa_oracol.csv"
+    randuri = list(csv.DictReader(io.StringIO(p.read_text(encoding="utf-8"), newline="")))
+    out = io.StringIO()
+    w = csv.DictWriter(out, fieldnames=list(randuri[0]), lineterminator="\n")
+    w.writeheader()
+    for r in randuri:
+        r["verificat"] = "ok"
+        w.writerow(r)
+    C.scrie_atomic(p, out.getvalue())
+
+
+def pas2_traseu_complet(rap: dict) -> list[str]:
+    """Traseul pozitiv complet (Codex I7): pilot -> corectura (un text vazut de model schimbat) -> mini-pilot ->
+    inghetarea reala -> rularea principala -> analiza o singura data -> reproducerea."""
     import analiza as A
+    import api
+    import ingheata as I
+    import raport_pilot as RP
+    import repere_naive as RN
     import ruleaza as R
     import simulare as SIM
     import verifica as V
     pb = []
+    vechi = (api.LIMITA_FINALA, api.PRETURI_REVERIFICATE, dict(api.MAX_TOKENS), dict(R.PLAFON_USD))
     with tempfile.TemporaryDirectory() as t:
         t = Path(t)
         copie(t)
         C.seteaza_radacina(t)
         try:
             if R.ruleaza("pilot", SIM.Transport("realist", 21), CHEIE_TEST, somn=lambda s: None) != 0:
-                pb.append("analiza simulata: pilotul simulat nu s-a incheiat")
-            C.scrie_atomic(C.SUMS, V.text_manifest())
+                pb.append("traseu complet: pilotul simulat nu s-a incheiat")
+            r = RP.raport("pilot")
+            RP.salveaza_poarta(r)
+            C.scrie_atomic(C.REZULTATE / "pilot" / "fisa_oracol.csv", RP.fisa_oracol("pilot"))
+            _completeaza_fisa("pilot")
+            # corectura unica simulata: un text vazut de model se schimba in fisier (mini-pilotul devine obligatoriu)
+            m = C.SCRIPTS / "mesaje.py"
+            m.write_text(m.read_text(encoding="utf-8") + "\n# corectura simulata (repetitia generala)\n",
+                         encoding="utf-8")
+            if not RP.texte_schimbate_dupa_pilot():
+                pb.append("traseu complet: schimbarea textelor dupa pilot nu a fost detectata")
+            if not any("mini-pilotul e obligatoriu" in x for x in I.probleme_inghetare()):
+                pb.append("traseu complet: inghetarea nu cere mini-pilotul dupa schimbarea textelor")
+            if R.ruleaza("minipilot", SIM.Transport("realist", 23), CHEIE_TEST, somn=lambda s: None) != 0:
+                pb.append("traseu complet: mini-pilotul simulat nu s-a incheiat")
+            C.scrie_atomic(C.REZULTATE / "minipilot" / "fisa_oracol.csv", RP.fisa_oracol("minipilot"))
+            _completeaza_fisa("minipilot")
+            # limitele fixate dupa pilot (in memorie, doar in folderul temporar)
+            api.LIMITA_FINALA, api.PRETURI_REVERIFICATE = True, "simulat"
+            api.MAX_TOKENS[C.CONSILIER] = 500
+            R.PLAFON_USD["principal"] = R.plafon_minim_principal()
+            C.scrie_json(C.REZULTATE / "repere_naive.json", RN.calculeaza())
+            shutil.copy2(SRC / "rezultate" / "simulare_volum.json", C.REZULTATE / "simulare_volum.json")
+            C.scrie_json(C.REZULTATE / "repetitie.json", {"trecuta": True, "amprenta_cod": V.amprenta_cod()})
+            pi = I.probleme_inghetare()
+            if pi or I.ingheata() != 0:
+                pb.append(f"traseu complet: inghetarea reala a refuzat: {pi[:5]}")
+            elif "**Stare:** înghețat" not in (C.ROOT / "PROTOCOL.md").read_text(encoding="utf-8"):
+                pb.append("traseu complet: antetul protocolului nu a trecut la „inghetat”")
             cod = R.ruleaza("principal", SIM.Transport("realist", 22), CHEIE_TEST, somn=lambda s: None)
             if cod != 0:
-                pb.append(f"analiza simulata: rularea principala simulata s-a oprit (cod {cod})")
+                pb.append(f"traseu complet: rularea principala simulata s-a oprit (cod {cod})")
             if A.executa("principal") != 0:
-                pb.append("analiza simulata: analiza a esuat")
+                pb.append("traseu complet: analiza a esuat")
             elif A.executa("principal") != 2:
-                pb.append("analiza simulata: a doua executie a analizei nu a fost refuzata")
+                pb.append("traseu complet: a doua executie a analizei nu a fost refuzata")
             else:
                 a = C.citeste_json(C.REZULTATE / "principal" / "analiza.json")
                 goale = [cel for cel, c in a["celule"].items() if not c["n_valide"]]
                 neest = [c["id"] for c in a["comparatii"] if c["verdict"] == "neestimabil"]
                 if goale:
-                    pb.append(f"analiza simulata: celule fara rulari valide: {goale}")
+                    pb.append(f"traseu complet: celule fara rulari valide: {goale}")
                 if neest:
-                    pb.append(f"analiza simulata: comparatii neestimabile: {neest}")
+                    pb.append(f"traseu complet: comparatii neestimabile: {neest}")
                 tab = (C.REZULTATE / "principal" / "tabele_raport.md").read_text(encoding="utf-8")
-                for k in ("T1", "T2", "T3", "T4", "T5", "T6", "T7"):
+                for k in ("T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9"):
                     if f"## {k}." not in tab:
-                        pb.append(f"analiza simulata: lipseste tabelul {k}")
+                        pb.append(f"traseu complet: lipseste tabelul {k}")
                 if A.reproducere(t / "reproducere") != 0:
-                    pb.append("analiza simulata: reproducerea nu e identica")
+                    pb.append("traseu complet: reproducerea nu e identica")
                 C.scrie_atomic(SRC / "rezultate" / "repetitie" / "tabele_raport_simulat.md", tab)
-                rap["analiza_simulata"] = {"volum": a["volum"], "decizii": a["decizii"],
-                                           "verdicte": {c["id"]: c["verdict"] for c in a["comparatii"]}}
+                rap["traseu_complet"] = {"volum": a["volum"], "decizii": a["decizii"],
+                                         "politici": {p: s["stare"] for p, s in a["politici"].items()},
+                                         "verdicte": {c["id"]: c["verdict"] for c in a["comparatii"]}}
         finally:
             C.seteaza_radacina(SRC)
+            api.LIMITA_FINALA, api.PRETURI_REVERIFICATE = vechi[0], vechi[1]
+            api.MAX_TOKENS.clear()
+            api.MAX_TOKENS.update(vechi[2])
+            R.PLAFON_USD.clear()
+            R.PLAFON_USD.update(vechi[3])
     return pb
 
 
@@ -252,7 +318,7 @@ def main() -> int:
         rap: dict = {"ora_utc": C.acum()}
         pb = pas0_teste()
         pb += pas1_cel_mai_rau(rap)
-        pb += pas2_analiza(rap)
+        pb += pas2_traseu_complet(rap)
         pb += pas3_schelet()
         pb += pas4_promisiuni(rap)
         rap.update({"trecuta": not pb, "probleme": pb, "amprenta_cod": V.amprenta_cod()})

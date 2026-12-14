@@ -78,15 +78,58 @@ def proiectie_principal() -> dict:
             "fara_observatie": [c for c in C.CELULE if c not in observat]}
 
 
+TAGURI_INGHETARE = ("v1.0-inghetat", "v1.1-inghetat")
+
+
+def tag_pe_head() -> list[str] | None:
+    """Tagurile de pe HEAD, daca radacina e o clona Git; None daca nu e (de exemplu, testele in folder temporar)."""
+    import subprocess
+    if not (C.ROOT / ".git").exists():
+        return None
+    try:
+        r = subprocess.run(["git", "-C", str(C.ROOT), "tag", "--points-at", "HEAD"], capture_output=True, text=True,
+                           timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return []
+    return r.stdout.split() if r.returncode == 0 else []
+
+
+def arhiveaza_pilotul() -> None:
+    """Codex B1: la prima pornire a pilotului, cazurile si planul lui se copiaza in data/arhiva_pilot/."""
+    arh = C.dosar_arhiva_pilot()
+    if (arh / "plan_pilot.json").exists():
+        return
+    C.scrie_atomic(arh / "cazuri_pilot.json", C.cale_cazuri("pilot", generator=True).read_text(encoding="utf-8"))
+    C.scrie_atomic(arh / "plan_pilot.json", C.cale_plan("pilot", generator=True).read_text(encoding="utf-8"))
+
+
 def probleme_pornire(faza: str) -> list[str]:
+    import raport_pilot as RP
     pb = []
-    if C.citeste_json(C.cale_cazuri(faza)) != G.construieste_set(C.set_cazuri(faza)):
-        pb.append(f"{C.cale_cazuri(faza).name} nu corespunde generatorului (python scripts/construieste_date.py)")
-    if not C.cale_plan(faza).exists() or C.citeste_json(C.cale_plan(faza)) != PL.construieste_plan(faza):
-        pb.append(f"{C.cale_plan(faza).name} nu corespunde generatorului (python scripts/plan.py)")
+    if C.citeste_json(C.cale_cazuri(faza, generator=True)) != G.construieste_set(C.set_cazuri(faza)):
+        pb.append(f"{C.cale_cazuri(faza, generator=True).name} nu corespunde generatorului "
+                  "(python scripts/construieste_date.py)")
+    cale_plan = C.cale_plan(faza, generator=True)
+    if not cale_plan.exists() or C.citeste_json(cale_plan) != PL.construieste_plan(faza):
+        pb.append(f"{cale_plan.name} nu corespunde generatorului (python scripts/plan.py)")
+    if faza == "pilot" and (C.dosar_arhiva_pilot() / "plan_pilot.json").exists() and not pb:
+        if C.citeste_json(C.cale_plan("pilot")) != PL.construieste_plan("pilot"):
+            pb.append("pilotul a rulat cu alt material sau alte texte: dupa corectura unica urmeaza mini-pilotul "
+                      "(PROTOCOL 7.4), nu reluarea pilotului")
+    if faza in ("minipilot", "principal"):                       # Codex I3: ordinea fazelor
+        pb += [f"pilotul nu e incheiat: {m}" for m in V.faza_incheiata("pilot")]
+        if not pb and RP.poarta_salvata() is None:
+            pb.append("decizia portilor pilotului nu e salvata (python scripts/raport_pilot.py pilot)")
     if faza == "principal":
         pb += [f"manifest: {m}" for m in V.verifica_sums()]
-        pb += [f"pilotul nu e incheiat: {m}" for m in V.faza_incheiata("pilot")]
+        if C.cale_rulari("minipilot").exists():
+            pb += [f"mini-pilotul nu e incheiat: {m}" for m in V.faza_incheiata("minipilot")]
+        poarta = RP.poarta_salvata()
+        if poarta and poarta.get("oprire"):                     # Codex B2: decizia de la poarta de plafon
+            pb.append("poarta de plafon a pilotului a decis oprirea experimentului (PROTOCOL 7.2)")
+        taguri = tag_pe_head()
+        if taguri is not None and not set(taguri) & set(TAGURI_INGHETARE):
+            pb.append(f"HEAD nu poarta tagul de inghetare ({' / '.join(TAGURI_INGHETARE)})")
         pr = proiectie_principal()
         if pr["total"] is None:
             pb.append("proiectia costului lipseste (nu exista rulari valide in pilot)")
@@ -139,6 +182,8 @@ def ruleaza(faza: str, transport=api.transport_http, cheie_api: str | None = Non
     if pb:
         print("OPRIT:\n  " + "\n  ".join(pb))
         return 2
+    if faza == "pilot":
+        arhiveaza_pilotul()
     sesiune = f"S{C.acum().replace('-', '').replace(':', '').replace('+0000', '')}_{uuid.uuid4().hex[:6]}"
     plan = C.citeste_json(C.cale_plan(faza))["rulari"]
     cazuri = C.incarca_cazuri(faza)
@@ -178,10 +223,14 @@ def ruleaza(faza: str, transport=api.transport_http, cheie_api: str | None = Non
         cod, motiv = 3, f"configurare: {e}"
     except KeyboardInterrupt:
         cod, motiv = 130, "intrerupt de utilizator"
-    _, _, rez = V.integritate(faza)
-    C.adauga_linie(C.cale_sesiuni(), {"tip": "inchidere", "sesiune": sesiune, "faza": faza, "ora_utc": C.acum(),
-                                      "motiv": motiv, "stare_faza": rez, "sold_faza": api.sold(faza)})
-    print(f"Sesiune inchisa ({motiv}). Stare: {rez}. Cost faza: {api.sold(faza)}")
+    except BaseException as e:                       # Codex I2: sesiunea se inchide si la o eroare neprevazuta
+        cod, motiv = 1, f"eroare neprevazuta: {e!r}"
+        raise
+    finally:
+        _, _, rez = V.integritate(faza)
+        C.adauga_linie(C.cale_sesiuni(), {"tip": "inchidere", "sesiune": sesiune, "faza": faza, "ora_utc": C.acum(),
+                                          "motiv": motiv, "stare_faza": rez, "sold_faza": api.sold(faza)})
+        print(f"Sesiune inchisa ({motiv}). Stare: {rez}. Cost faza: {api.sold(faza)}")
     return cod
 
 

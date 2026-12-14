@@ -17,7 +17,7 @@ FARA_SOMN = {"somn": lambda s: None}
 
 def completeaza_fisa(faza: str) -> None:
     p = C.REZULTATE / faza / "fisa_oracol.csv"
-    randuri = list(csv.DictReader(p.read_text(encoding="utf-8").splitlines()))
+    randuri = list(csv.DictReader(io.StringIO(p.read_text(encoding="utf-8"), newline="")))
     out = io.StringIO()
     w = csv.DictWriter(out, fieldnames=list(randuri[0]), lineterminator="\n")
     w.writeheader()
@@ -47,11 +47,14 @@ class TestFlux(unittest.TestCase):
     def test_flux_complet(self):
         with FolderTemporar():
             self.assertEqual(R.ruleaza("principal", SIM.Transport("corect"), CHEIE, **FARA_SOMN), 2)  # fara pilot
+            self.assertEqual(A.reproducere(C.ROOT / "repro"), 2)              # Codex B3: inainte de analiza oficiala
             self.assertEqual(R.ruleaza("pilot", SIM.Transport("realist", 3), CHEIE, **FARA_SOMN), 0)
             self.assertEqual(V.faza_incheiata("pilot"), [])
             self.assertEqual(RP.main.__name__, "main")
             r = RP.raport("pilot")
             self.assertIsNotNone(r["proiectie_principal"]["total"])
+            self.assertEqual(R.ruleaza("minipilot", SIM.Transport("corect"), CHEIE, **FARA_SOMN), 2)  # fara poarta
+            RP.salveaza_poarta(r)
             C.scrie_atomic(C.REZULTATE / "pilot" / "fisa_oracol.csv", RP.fisa_oracol("pilot"))
             self.assertTrue(any("neverificate" in m for m in RP.probleme_fisa("pilot")))
             completeaza_fisa("pilot")
@@ -67,6 +70,7 @@ class TestFlux(unittest.TestCase):
             self.assertEqual(R.ruleaza("principal", SIM.Transport("realist", 4), CHEIE, **FARA_SOMN), 0)
             self.assertEqual(A.executa("principal", b=200), 0)
             self.assertEqual(A.executa("principal", b=200), 2)                # analiza o singura data
+            self.assertEqual(A.reproducere(C.REZULTATE / "principal"), 2)      # Codex B3: dosarul oficial, refuzat
             a = C.citeste_json(C.REZULTATE / "principal" / "analiza.json")
             self.assertEqual(a["volum"]["valide"], 3456)
             # manifestul schimbat: rularea si analiza refuza
@@ -204,3 +208,37 @@ class TestPlafon(unittest.TestCase):
             self.assertLessEqual(R.plafon_minim_principal(), R.PLAFON_MAXIM_USD)
         finally:
             api.MAX_TOKENS[C.CONSILIER] = vechi
+
+
+class TestPoarta(unittest.TestCase):
+    def test_oprirea_de_la_poarta_e_impusa(self):
+        """Codex B2: daca ASKN >= 11/12 si ASGN 12/12 corectate, inghetarea si rularea principala refuza."""
+        with FolderTemporar():
+            self.assertEqual(R.ruleaza("pilot", SIM.Transport("corect"), CHEIE, **FARA_SOMN), 0)
+            r = RP.raport("pilot")
+            self.assertEqual(r["porti"]["decizie_plafon"], "oprire")
+            RP.salveaza_poarta(r)
+            self.assertTrue(RP.poarta_salvata()["oprire"])
+            self.assertTrue(any("oprirea" in m for m in I.probleme_inghetare()))
+            C.scrie_atomic(C.SUMS, V.text_manifest())
+            self.assertTrue(any("poarta de plafon" in m for m in R.probleme_pornire("principal")))
+
+    def test_arhiva_pilotului(self):
+        """Codex B1: o corectura a textelor dupa pilot nu strica istoricul pilotului."""
+        with FolderTemporar():
+            self.assertEqual(R.ruleaza("pilot", SIM.Transport("realist", 5), CHEIE, **FARA_SOMN), 0)
+            self.assertTrue((C.dosar_arhiva_pilot() / "plan_pilot.json").exists())
+            import mesaje
+            vechi = mesaje.INCEPUT
+            mesaje.INCEPUT = "Here is the summary of my investigation."
+            try:
+                import plan as PL
+                for f in C.FAZE:
+                    C.scrie_json(C.cale_plan(f, generator=True), PL.construieste_plan(f))
+                ok, pb, _ = V.integritate("pilot", strict_evaluare=True)
+                self.assertTrue(ok, pb)                                   # istoricul, fata de arhiva
+                self.assertTrue(any("mini-pilotul" in m for m in R.probleme_pornire("pilot")))
+                self.assertEqual(R.probleme_pornire("minipilot")[:1], ["decizia portilor pilotului nu e salvata "
+                                                                       "(python scripts/raport_pilot.py pilot)"])
+            finally:
+                mesaje.INCEPUT = vechi

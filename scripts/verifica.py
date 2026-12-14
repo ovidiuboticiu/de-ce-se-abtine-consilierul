@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import comun as C  # noqa: E402
 import oracol  # noqa: E402
 
+CONFIG_CERERE = ("consilier", "max_tokens", "parametri", "preturi")
 SECVENTE = ([(1, "VALIDA")], [(1, "INVALIDA")], [(1, "INVALIDA"), (2, "VALIDA")], [(1, "INVALIDA"), (2, "INVALIDA")])
 CAMPURI = {"id_rulare": str, "faza": str, "caz": str, "celula": str, "repetare": int, "incercare": int,
            "stare": str, "sesiune": str, "ora_utc": str, "sha256_prompt": str}
@@ -25,7 +26,9 @@ CAMPURI = {"id_rulare": str, "faza": str, "caz": str, "celula": str, "repetare":
 
 def fisiere_inghetate() -> list[Path]:
     fis = [C.ROOT / "PROTOCOL.md"] + sorted(C.SCRIPTS.glob("*.py"))
-    fis += [C.DATA / n for n in ("cazuri.json", "cazuri_pilot.json")] + [C.cale_plan(f) for f in C.FAZE]
+    fis += [C.DATA / n for n in ("cazuri.json", "cazuri_pilot.json")] + [C.cale_plan(f, generator=True) for f in C.FAZE]
+    arh = C.dosar_arhiva_pilot()
+    fis += [arh / n for n in ("cazuri_pilot.json", "plan_pilot.json") if (arh / n).exists()]
     return fis
 
 
@@ -87,7 +90,17 @@ def integritate(faza: str, strict_evaluare: bool | None = None) -> tuple[bool, l
         return False, ["lipseste planul fazei"], {}
     plan = {x["id_rulare"]: x for x in C.citeste_json(C.cale_plan(faza))["rulari"]}
     cazuri = C.incarca_cazuri(faza)
-    pornite = {s["sesiune"] for s in sesiuni if s.get("tip") == "pornire" and s.get("faza") == faza}
+    porniri = [s for s in sesiuni if s.get("tip") == "pornire" and s.get("faza") == faza]
+    pornite = {s["sesiune"] for s in porniri}
+    # Codex I3: aceeasi configuratie a cererii in toate sesiunile fazei (modelul, limita, parametrii, preturile).
+    config = {json.dumps({k: s.get(k) for k in CONFIG_CERERE}, sort_keys=True) for s in porniri}
+    if len(config) > 1:
+        pb.append(f"sesiunile fazei {faza} au configuratii diferite ale cererii: {sorted(config)}")
+    # Codex B4: fiecare incercare din jurnal are transmisia ei in registrul costurilor.
+    try:
+        trimise = {a.get("id_rulare") for a in C.citeste_jsonl(C.cale_apeluri_api()) if a.get("tip") == "trimis"}
+    except ValueError as e:
+        return False, [f"registrul costurilor: {e}"], {}
     pe_rulare: dict[str, list] = {}
     for x in rulari:
         for k, t in CAMPURI.items():
@@ -104,6 +117,8 @@ def integritate(faza: str, strict_evaluare: bool | None = None) -> tuple[bool, l
                 pb.append(f"{x['id_rulare']}: {k} difera de plan")
         if x.get("sesiune") not in pornite:
             pb.append(f"{x['id_rulare']}: sesiunea {x.get('sesiune')} nu are linie de pornire")
+        if f"{x['id_rulare']}#i{x.get('incercare')}" not in trimise:
+            pb.append(f"{x['id_rulare']}: incercarea {x.get('incercare')} lipseste din registrul costurilor")
         if x.get("stare") == "VALIDA":
             if not isinstance(x.get("rezultat"), dict) or not isinstance(x.get("evaluare"), dict):
                 pb.append(f"{x['id_rulare']}: rulare valida fara rezultat sau evaluare")
@@ -141,6 +156,8 @@ def main() -> int:
     rc = 0
     sums = verifica_sums()
     print("SHA256SUMS: " + ("OK" if not sums else "; ".join(sums[:5])))
+    if C.SUMS.exists() and sums:                 # Codex M1: pachetul inghetat cu manifest gresit = eroare
+        rc = 1
     for f in faze:
         ok, pb, rez = integritate(f)
         print(f"{f}: {'OK' if ok else 'PROBLEME'} {rez}")

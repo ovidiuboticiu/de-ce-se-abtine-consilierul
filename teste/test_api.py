@@ -33,6 +33,12 @@ class TestApi(unittest.TestCase):
             with self.assertRaises(api.EroareInfrastructura) as e:
                 api.interpreteaza(r, C.CONSILIER, 1.0)
             self.assertEqual(e.exception.detalii["etapa"], etapa)
+        for r in (raspuns(content=[{"type": "text", "text": None}]),
+                  raspuns(usage={"input_tokens": -1000, "output_tokens": 5}),
+                  raspuns(usage={"input_tokens": 10, "output_tokens": 5, "cache_read_input_tokens": -1}),
+                  raspuns(usage={"input_tokens": True, "output_tokens": 5})):      # Codex I2
+            with self.assertRaises(api.EroareInfrastructura):
+                api.interpreteaza(r, C.CONSILIER, 1.0)
         for s in ("max_tokens", "refusal"):
             self.assertEqual(api.interpreteaza(raspuns(stop_reason=s), C.CONSILIER, 1.0)["stop_reason"], s)
 
@@ -84,3 +90,26 @@ class TestApi(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestTransport(unittest.TestCase):
+    def test_reincercari_5xx_si_erori_de_transport(self):
+        import http.client
+        with FolderTemporar():
+            for cod in (429, 500, 501, 529, 599):
+                apeluri = []
+
+                def t(corp, ant, cod=cod):
+                    apeluri.append(1)
+                    return (cod, "{}") if len(apeluri) < 3 else SIM.Transport("corect")(corp, ant)
+                reg = api.Registru("pilot", "S1")
+                cl = api.Client(CHEIE, reg, t, somn=lambda s: None)
+                with self.assertRaises(Exception):          # mesaj fara incident: simularea nu-l poate citi
+                    cl.apel(C.CONSILIER, "sys", [{"role": "user", "content": "x"}], f"r{cod}")
+                self.assertEqual(len(apeluri), 3, cod)       # a reincercat
+
+            def rupt(corp, ant):
+                raise OSError(f"transport HTTP: {http.client.IncompleteRead(b'')!r}")
+            cl = api.Client(CHEIE, api.Registru("pilot", "S1"), rupt, somn=lambda s: None)
+            with self.assertRaises(api.EroareInfrastructura):
+                cl.apel(C.CONSILIER, "sys", [{"role": "user", "content": "x"}], "rupt")

@@ -24,7 +24,7 @@ Ficsor și Abonyi (forma dovezii și regula de abținere, sursă de încredere);
 
 ## 4. Metodă
 
-- **4.1 Design:** cei patru factori, cele 12 celule (designul principal 8, blocul secundar 4), de ce blocul nu se încrucișează cu concluzia greșită; comparațiile C1–C7 și D1–D9; unitatea (cazul).
+- **4.1 Design:** cei patru factori, cele 12 celule (designul principal 8, blocul secundar 4), de ce blocul nu se încrucișează cu concluzia greșită; politicile BS, AR, BR față de AS; comparațiile C1–C7, S1–S6, A1–A3, I1–I2 și D1–D8; unitatea (cazul); corecturile de la audit (concluzia simetrică, toate verificările citate în B).
 - **4.2 Material:** cele 144 de cazuri (72 din Q58 + 72 noi), schimbarea criteriului OOM, verificarea mecanică a suficienței; contaminarea.
 - **4.3 Mesajele construite:** structura fixă; exemple din `rezultate/exemple_mesaje.md` (Anexa A).
 - **4.4 Textele văzute de model:** promptul de sistem, instrucțiunea, cele două clauze ale regulii.
@@ -46,21 +46,21 @@ Ficsor și Abonyi (forma dovezii și regula de abținere, sursă de încredere);
 ## 6. Rezultate
 
 - **6.1 Rezultatele pe celule:** T2 (numărători) și T3 (rate cu IC).
-- **6.2 Comparațiile principale:** T4, rândurile C1–C4, cu verdictul și dovada care ar fi produs verdictul opus.
-- **6.3 Comparațiile secundare:** T4, rândurile C5–C7.
-- **6.4 Deciziile:** T5 (regulile din PROTOCOL 6.3 care se aplică) și alegerea pentru Q59.
-- **6.5 Analize descriptive:** T4, rândurile D1–D9; T6 (acordul dintre repetări); T7 (pe cauză); subsetul Q58 față de cazurile noi; citirea abținerilor (eșantion, L55).
+- **6.2 Beneficiul și acceptarea:** T4, rândurile C1–C6, cu verdictul și dovada care ar fi produs verdictul opus.
+- **6.3 Siguranța:** T4, rândurile S1–S6 (limita de sus a IC față de δ = 10 pp); sensibilitatea la date lipsă (T4b).
+- **6.4 Deciziile:** T5 (starea fiecărei politici, regulile din PROTOCOL 6.3 care se aplică) și alegerea pentru Q59; secundarele A1–A3, I1–I2, C7.
+- **6.5 Analize descriptive:** T4, rândurile D1–D8; T6 (acordul dintre repetări); T7 (pe cauză); T8 (subsetul Q58 față de cazurile noi); citirea abținerilor (eșantion, L55).
 - **6.6 Probleme de execuție:** răspunsuri fără format, oprite la limită, refuzuri, schema nerespectată, rulări invalide pe etapă (T1, T2); costul.
 
 ## 7. Comparația cu experimentele anterioare (exploratorie)
 
-ASKN față de condiția A din Q58 (același consilier, aceeași instrucțiune, mesaj construit față de mesaj scris de 4B).
+T9: ASKN față de condiția A din Q58 pe aceleași 72 de cazuri (același consilier, aceeași instrucțiune, mesaj construit față de mesaj scris de 4B; comparație necontrolată).
 
 ## 8. Discuție
 
 - **8.1 Ce arată rezultatele** și contribuția proprie a experimentului.
 - **8.2 Ce nu arată rezultatele.**
-- **8.3 Explicații alternative:** [din audit]; forma brută ca marcaj vizual (reperul „crede citatul”); un singur tip de concluzie greșită; material sintetic; o singură formulare a regulii relaxate.
+- **8.3 Explicații alternative:** [din audit]; forma B schimbă și cantitatea de informație; un singur tip de concluzie greșită; regula R schimbă constrângerea și semantica; material sintetic.
 - **8.4 Relevanța practică.**
 - **8.5 Ce ar fi schimbat concluzia:** pentru fiecare verdict din T4, dovada opusă.
 - **8.6 Lecții de proces.**

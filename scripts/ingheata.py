@@ -45,8 +45,8 @@ def probleme_inghetare() -> list[str]:
         if C.citeste_json(cale) != G.construieste_set(set_):
             pb.append(f"{cale.name} nu corespunde generatorului")
     for f in C.FAZE:
-        if C.citeste_json(C.cale_plan(f)) != PL.construieste_plan(f):
-            pb.append(f"{C.cale_plan(f).name} nu corespunde generatorului")
+        if C.citeste_json(C.cale_plan(f, generator=True)) != PL.construieste_plan(f):
+            pb.append(f"{C.cale_plan(f, generator=True).name} nu corespunde generatorului")
     rn = C.REZULTATE / "repere_naive.json"
     if not rn.exists() or C.citeste_json(rn) != RN.calculeaza():
         pb.append("rezultate/repere_naive.json lipseste sau e vechi: ruleaza scripts/repere_naive.py")
@@ -65,7 +65,16 @@ def probleme_inghetare() -> list[str]:
     if not V.faza_incheiata("pilot"):
         pb += [f"pilot: {m}" for m in RP.probleme_fisa("pilot")]
         schimbate = RP.texte_schimbate_dupa_pilot()
-        semnale = RP.raport("pilot")["porti"]["validitate"]
+        poarta = RP.poarta_salvata()
+        if poarta is None:
+            pb.append("decizia portilor pilotului nu e salvata (python scripts/raport_pilot.py pilot)")
+            poarta = {}
+        elif poarta.get("oprire"):
+            pb.append("poarta de plafon a decis oprirea experimentului (PROTOCOL 7.2): nu se ingheata")
+        elif poarta.get("decizie_plafon") == "nedeterminata":
+            pb.append("poarta de plafon e nedeterminata (date lipsa in ASGN): decizia autorului in PROTOCOL 12, apoi "
+                      "actualizeaza rezultate/pilot/poarta.json")
+        semnale = poarta.get("semnale_validitate_initiale", [])
         minipilot = C.cale_rulari("minipilot").exists()
         if (schimbate or semnale) and not minipilot:
             pb.append("mini-pilotul e obligatoriu (" + "; ".join(
@@ -103,7 +112,9 @@ def probleme_inghetare() -> list[str]:
         pb.append("lipseste rezultate/simulare_volum.json")
     else:
         p = C.citeste_json(sim).get("plan") or {}
-        if p != SV.plan_simulare(n, p.get("seturi", 0), p.get("b", 0)) or p.get("seturi", 0) < 200:
+        if (p != SV.plan_simulare(n, p.get("seturi", 0), p.get("b", 0), p.get("seturi_decizii", 0),
+                                  p.get("b_decizii", 0))
+                or p.get("seturi", 0) < 200 or p.get("b", 0) < 1000 or p.get("seturi_decizii", 0) < 100):
             pb.append("simularea volumului nu corespunde planului final: ruleaza scripts/simulare_volum.py")
     return pb
 

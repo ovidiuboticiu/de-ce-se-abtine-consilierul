@@ -20,6 +20,7 @@ linia „primit” din registru pastreaza si `cache_read_input_tokens`, `cache_c
 """
 from __future__ import annotations
 
+import http.client
 import json
 import os
 import time
@@ -43,7 +44,8 @@ PRETURI_REVERIFICATE = None
 PRETURI = {
     "claude-sonnet-5-5": {"in": 2.0, "out": 10.0, "cache_citire": 0.10, "cache_scriere": 2.5},
 }
-CODURI_REINCERCARE = (429, 500, 502, 503, 504, 529)
+CODURI_REINCERCARE = (429,) + tuple(range(500, 600))       # Codex I2: 429 si toate 5xx
+TIMEOUT_S = 300
 OPRIRI_ACCEPTATE = ("end_turn", "max_tokens", "refusal")   # max_tokens si refusal = raspunsuri ale modelului
 
 
@@ -117,7 +119,7 @@ class Registru:
 
     def incercare(self, aid: str, nr: int, cod: int | None, corp: str | None) -> None:
         C.adauga_linie(C.cale_apeluri_api(), {"tip": "incercare", "id": aid, "nr": nr, "cod_http": cod,
-                                              "corp": (corp or "")[:5000], "ora_utc": C.acum()})
+                                              "corp": corp or "", "ora_utc": C.acum()})
 
     def primit(self, aid: str, cost: float, **detalii) -> None:
         if aid in self.in_asteptare:
@@ -139,13 +141,18 @@ def sold(faza: str | None = None) -> dict:
             "total": round(cunoscut + rezervat, 6)}
 
 
-def transport_http(corp: dict, antete: dict, timeout: float = 300) -> tuple[int, str]:
+def transport_http(corp: dict, antete: dict, timeout: float = TIMEOUT_S) -> tuple[int, str]:
     cerere = urllib.request.Request(URL, data=json.dumps(corp).encode("utf-8"), headers=antete, method="POST")
     try:
         with urllib.request.urlopen(cerere, timeout=timeout) as r:
             return r.status, r.read().decode("utf-8", "replace")
     except urllib.error.HTTPError as e:
-        return e.code, e.read().decode("utf-8", "replace")
+        try:
+            return e.code, e.read().decode("utf-8", "replace")
+        except (http.client.HTTPException, OSError) as e2:
+            return e.code, f"corpul erorii nu s-a putut citi: {e2!r}"
+    except http.client.HTTPException as e:        # Codex I2: IncompleteRead, RemoteDisconnected etc.
+        raise OSError(f"transport HTTP: {e!r}") from e
 
 
 def cerere(model: str, system: str, mesaje: list[dict]) -> dict:
@@ -179,7 +186,7 @@ class Client:
                 self.garda(0.0)               # rezerva acestui apel e deja in sold; nimic nou nu trece de plafon
             try:
                 cod, text = self.transport(corp, antete)
-            except (urllib.error.URLError, TimeoutError, OSError) as e:
+            except (urllib.error.URLError, TimeoutError, OSError, ValueError) as e:
                 self.registru.incercare(aid, incercare, None, f"conexiune: {e!r}")
                 raise EroareInfrastructura(f"conexiune: {e!r}", "retea")      # cost incert: ramane rezervat
             text = self._fara_cheie(text)
@@ -203,14 +210,20 @@ class Client:
 
 def interpreteaza(r, model: str, durata: float, registru: Registru | None = None, aid: str | None = None) -> dict:
     """Valideaza raspunsul si provenienta; inregistreaza costul. Separata de `apel` ca sa poata fi testata."""
-    corp = json.dumps(r, ensure_ascii=False)[:20000]
+    corp = json.dumps(r, ensure_ascii=False)
     if not isinstance(r, dict):
         raise EroareInfrastructura("raspunsul nu este un obiect JSON (cost incert, rezervat)", "structura", corp)
     u = r.get("usage")
-    if not isinstance(u, dict) or not all(isinstance(u.get(k), int) and not isinstance(u.get(k), bool)
-                                          for k in ("input_tokens", "output_tokens")):
+
+    def contor(k, obligatoriu):
+        v = u.get(k) if isinstance(u, dict) else None
+        if v is None and not obligatoriu:
+            return True
+        return isinstance(v, int) and not isinstance(v, bool) and v >= 0
+    if not isinstance(u, dict) or not all(contor(k, True) for k in ("input_tokens", "output_tokens")) or not all(
+            contor(k, False) for k in ("cache_read_input_tokens", "cache_creation_input_tokens")):
         # Fara contoare nu se cunoaste costul: rezerva apelului ramane in sold (Codex 3).
-        raise EroareInfrastructura("raspuns fara usage.input_tokens/output_tokens (cost incert, rezervat)",
+        raise EroareInfrastructura("raspuns fara contoare de tokeni valide (cost incert, rezervat)",
                                    "structura", corp)
     cost = cost_apel(model, u)
     blocuri = r.get("content") if isinstance(r.get("content"), list) else []
@@ -230,7 +243,10 @@ def interpreteaza(r, model: str, durata: float, registru: Registru | None = None
         raise EroareInfrastructura(f"rationament neasteptat: {rationament} blocuri", "rationament", corp, cost)
     if r.get("stop_reason") not in OPRIRI_ACCEPTATE:
         raise EroareInfrastructura(f"oprire neasteptata: {r.get('stop_reason')!r}", "oprire", corp, cost)
-    text = "".join(b.get("text", "") for b in blocuri if isinstance(b, dict) and b.get("type") == "text")
+    texte = [b.get("text") for b in blocuri if isinstance(b, dict) and b.get("type") == "text"]
+    if any(not isinstance(t, str) for t in texte):                                 # Codex I2: text null
+        raise EroareInfrastructura("bloc de text fara text", "structura", corp, cost)
+    text = "".join(texte)
     return {"raspuns": text, "stop_reason": r.get("stop_reason"), "model": r.get("model"), "id_mesaj": r.get("id"),
             "tokeni_intrare": u.get("input_tokens"), "tokeni_iesire": u.get("output_tokens"),
             "blocuri_rationament": rationament, "cost": round(cost, 6), "durata_s": round(durata, 3)}

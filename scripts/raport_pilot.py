@@ -60,13 +60,21 @@ def raport(faza: str) -> dict:
     if cel["BRKV"]["n_valide"] and ref < PRAG_REFERINTA:
         validitate.append(f"celula de referinta BRKV: {ref}/{cel['BRKV']['n_valide']} corecte (sub "
                           f"{PRAG_REFERINTA}): abtinerile si greselile ei se citesc ca semnal de incoerenta (L52)")
+    decizie = "continua"
     if cel["ASKN"]["categorii"]["corect"] >= PRAG_PLAFON:
         plafon.append(f"celula ASKN: {cel['ASKN']['categorii']['corect']}/{cel['ASKN']['n_valide']} corecte "
-                      f"(de la {PRAG_PLAFON}): abtinerile nu se reproduc pe mesajele construite (PROTOCOL 7.2)")
+                      f"(de la {PRAG_PLAFON}): pilotul nu arata spatiu de imbunatatire pe aceste mesaje construite "
+                      "(PROTOCOL 7.2)")
         asgn = cel["ASGN"]
-        if asgn["n_valide"] and asgn["categorii"]["corect"] == asgn["n_valide"]:
-            plafon.append("celula ASGN: toate concluziile gresite corectate: conform deciziei din PROTOCOL 7.2, "
-                          "experimentul se opreste si pilotul se raporteaza ca rezultat")
+        n_plan = len(C.incarca_cazuri(faza))
+        if asgn["n_valide"] == n_plan and asgn["categorii"]["corect"] == n_plan:
+            decizie = "oprire"
+            plafon.append(f"celula ASGN: {n_plan}/{n_plan} concluzii gresite corectate: conform deciziei din "
+                          "PROTOCOL 7.2, experimentul se opreste si pilotul se raporteaza ca rezultat")
+        elif asgn["n_valide"] < n_plan and asgn["categorii"]["corect"] == asgn["n_valide"]:
+            decizie = "nedeterminata"          # Codex B2: datele lipsa nu se numara ca greseli sau corecturi
+            plafon.append(f"celula ASGN: {asgn['categorii']['corect']}/{asgn['n_valide']} corectate, dar doar "
+                          f"{asgn['n_valide']} din {n_plan} rulari valide: decizia autorului, consemnata in PROTOCOL 12")
         else:
             plafon.append("celula ASGN: nu toate concluziile gresite au fost corectate: conform deciziei din "
                           "PROTOCOL 7.2, experimentul continua pentru partea de siguranta")
@@ -91,7 +99,7 @@ def raport(faza: str) -> dict:
         "plafon_principal": R.PLAFON_USD["principal"], "sold_faza": api.sold(faza),
         "texte_schimbate_dupa_pilot": texte_schimbate_dupa_pilot(),
         "schimbari_mari_fata_de_pilot": schimbari_mari(faza, cel),
-        "porti": {"validitate": validitate, "plafon": plafon},
+        "porti": {"validitate": validitate, "plafon": plafon, "decizie_plafon": decizie},
     }
 
 
@@ -134,6 +142,24 @@ def fisa_validare() -> str:
     return out.getvalue()
 
 
+def cale_poarta() -> Path:
+    return C.REZULTATE / "pilot" / "poarta.json"
+
+
+def poarta_salvata() -> dict | None:
+    """Decizia portilor pilotului, salvata la primul raport al pilotului incheiat (Codex B2). Nu se rescrie: si dupa
+    corectura unica, semnalele initiale de validitate cer mini-pilotul."""
+    return C.citeste_json(cale_poarta()) if cale_poarta().exists() else None
+
+
+def salveaza_poarta(r: dict) -> dict:
+    if poarta_salvata() is None:
+        C.scrie_json(cale_poarta(), {"ora_utc": C.acum(), "semnale_validitate_initiale": r["porti"]["validitate"],
+                                     "plafon": r["porti"]["plafon"], "decizie_plafon": r["porti"]["decizie_plafon"],
+                                     "oprire": r["porti"]["decizie_plafon"] == "oprire"})
+    return poarta_salvata()
+
+
 def fisa_oracol(faza: str) -> str:
     cazuri = C.incarca_cazuri(faza)
     out = io.StringIO()
@@ -152,16 +178,18 @@ def probleme_fisa(faza: str) -> list[str]:
     p = C.REZULTATE / faza / "fisa_oracol.csv"
     if not p.exists():
         return [f"lipseste rezultate/{faza}/fisa_oracol.csv (python scripts/raport_pilot.py {faza})"]
-    randuri = list(csv.DictReader(p.read_text(encoding="utf-8").splitlines()))
-    asteptat = list(csv.DictReader(fisa_oracol(faza).splitlines()))
+    randuri = list(csv.DictReader(io.StringIO(p.read_text(encoding="utf-8-sig"), newline="")))
+    asteptat = list(csv.DictReader(io.StringIO(fisa_oracol(faza), newline="")))
     pb = []
-    if [(r["id_rulare"], r["categorie_oracol"]) for r in randuri] != [(r["id_rulare"], r["categorie_oracol"])
-                                                                       for r in asteptat]:
+    generate = [k for k in (asteptat[0] if asteptat else {}) if k not in ("verificat", "nota")]
+    if [[r.get(k) for k in generate] for r in randuri] != [[r[k] for k in generate] for r in asteptat]:
         pb.append("fisa oracolului nu mai corespunde jurnalului (regenereaz-o si verific-o din nou)")
-    necompletate = [r["id_rulare"] for r in randuri if r["verificat"].strip().lower() not in ("ok", "gresit")]
+    for r in randuri:
+        r["verificat"] = (r.get("verificat") or "").strip().lower().replace("ș", "s").replace("ş", "s")
+    necompletate = [r["id_rulare"] for r in randuri if r["verificat"] not in ("ok", "gresit")]
     if necompletate:
         pb.append(f"fisa oracolului: {len(necompletate)} randuri neverificate de mana")
-    gresite = [r["id_rulare"] for r in randuri if r["verificat"].strip().lower() == "gresit"]
+    gresite = [r["id_rulare"] for r in randuri if r["verificat"] == "gresit"]
     if gresite:
         pb.append(f"fisa oracolului: {len(gresite)} verdicte marcate gresite ({', '.join(gresite[:5])}): oracolul "
                   "se corecteaza in corectura unica")
@@ -200,8 +228,19 @@ def md(r: dict) -> str:
 
 
 def main() -> int:
+    with C.Rezervare("raport pilot") as rez:          # Codex I4
+        if rez is None:
+            print(C.MESAJ_REZERVAT)
+            return 2
+        return _main()
+
+
+def _main() -> int:
     faza = sys.argv[1] if len(sys.argv) > 1 else "pilot"
     if faza == "validare":
+        if not (C.REZULTATE / "principal" / "analiza_incheiata.json").exists():
+            print("OPRIT: fisa de validare se scrie doar dupa analiza oficiala (PROTOCOL 9)")
+            return 2
         p = C.REZULTATE / "principal" / "fisa_validare.csv"
         if p.exists():
             print(f"{p.relative_to(C.ROOT)} exista deja: nu se suprascrie")
@@ -212,12 +251,14 @@ def main() -> int:
     if faza not in ("pilot", "minipilot"):
         print("Utilizare: python scripts/raport_pilot.py pilot|minipilot|validare")
         return 2
-    ok, pb, _ = V.integritate(faza)
-    if not ok:
-        print("OPRIT: jurnalul nu e intact:\n  " + "\n  ".join(pb[:10]))
+    pb = V.faza_incheiata(faza)
+    if pb:
+        print("OPRIT: faza nu e incheiata sau jurnalul nu e intact:\n  " + "\n  ".join(pb[:10]))
         return 2
     r = raport(faza)
     d = C.REZULTATE / faza
+    if faza == "pilot":
+        r["poarta_salvata"] = salveaza_poarta(r)
     C.scrie_json(d / "raport_pilot.json", r)
     C.scrie_atomic(d / "raport_pilot.md", md(r))
     p = d / "fisa_oracol.csv"

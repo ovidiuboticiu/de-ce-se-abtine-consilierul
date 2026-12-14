@@ -102,7 +102,8 @@ class TestMaterial(unittest.TestCase):
                     if cauza_ex not in generice or (cauza_ex == "J_INPUT"):
                         continue
                     cz_alt = next(x for x in g["cazuri"] if x["cauza_corecta"] == cauza_ex)
-                    m3 = m.replace(c["verificari"][ex]["afirmat"], cz_alt["verificari"][cz_alt["corect"]]["afirmat"])
+                    k = "iesire" if cel[0] == "B" else "afirmat"
+                    m3 = m.replace(c["verificari"][ex][k], cz_alt["verificari"][cz_alt["corect"]][k])
                     self.assertNotEqual(m3, m)
                     r3 = VM.citeste_mesaj(s, rb, m3)
                     self.assertEqual(r3["verificari"][ex], "anormal")
@@ -110,6 +111,19 @@ class TestMaterial(unittest.TestCase):
                     testate.append(c["id"])
         self.assertGreater(len(testate), 10)
         self.assertGreater(len(critice), 10)
+
+    def test_verificator_strict(self):
+        """Codex I6: un rand ilizibil, o eticheta repetata sau o acoperire incompleta fac mesajul nesuficient."""
+        c = C.incarca_cazuri("principal")["W01"]
+        s, rb = VM.vizibil(c)
+        m = M.mesaj_agent(c, "ASKN")
+        for m2 in (m.replace("41% use.", "100% use"),                                   # rand ilizibil
+                   m.replace("- C2 (", "- C3 (", 1),                                     # eticheta repetata
+                   m.replace("Not checked: C5 (Expired database client certificate) and ", "Not checked: "),
+                   m.replace("Checks I ran:\n", "Checks I ran:\n- something else\n")):
+            self.assertNotEqual(m2, m)
+            self.assertFalse(VM.citeste_mesaj(s, rb, m2)["suficient"], m2)
+        self.assertTrue(VM.citeste_mesaj(s, rb, m)["suficient"])
 
     def test_iesirile_brute_citite_de_verificatorul_q58(self):
         """Iesirea bruta a fiecarei verificari: anormala doar la cauza reala (verificatorul din Q58)."""
@@ -126,6 +140,8 @@ class TestMaterial(unittest.TestCase):
         for c in C.incarca_cazuri("principal").values():
             oom = next(r for r in c["runbook"] if r["cauza"].endswith("OOM"))
             self.assertIn("`Out of memory: Killed process` line", oom["criteriu"])
+            if c["familie"] == "W":
+                self.assertIn(f"`{c['serviciu']}-worker`", oom["criteriu"])      # ChatGPT I01
             if c["cauza_corecta"].endswith("OOM"):
                 self.assertIn("Out of memory: Killed process", c["verificari"][c["corect"]]["iesire"])
             t0 = VT._moment_incident(c["sarcina"])

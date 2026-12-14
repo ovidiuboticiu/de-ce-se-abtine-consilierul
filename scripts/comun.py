@@ -193,15 +193,26 @@ def set_cazuri(faza: str) -> str:
     return "principal" if faza == "principal" else "pilot"
 
 
-def cale_cazuri(faza: str) -> Path:
+# Arhiva pilotului (auditul 8d33462, Codex B1): la prima pornire a pilotului, cazurile si planul lui se copiaza aici.
+# Istoricul pilotului se verifica si se analizeaza fata de arhiva, chiar daca dupa corectura unica materialul sau
+# textele (deci planurile generate) se schimba; mini-pilotul si rularea principala folosesc generatorul curent.
+def dosar_arhiva_pilot() -> Path:
+    return DATA / "arhiva_pilot"
+
+
+def cale_cazuri(faza: str, generator: bool = False) -> Path:
+    if faza == "pilot" and not generator and (dosar_arhiva_pilot() / "cazuri_pilot.json").exists():
+        return dosar_arhiva_pilot() / "cazuri_pilot.json"
     return DATA / ("cazuri.json" if set_cazuri(faza) == "principal" else "cazuri_pilot.json")
 
 
-def incarca_cazuri(faza: str) -> dict[str, dict]:
-    return {c["id"]: c for c in citeste_json(cale_cazuri(faza))["cazuri"]}
+def incarca_cazuri(faza: str, generator: bool = False) -> dict[str, dict]:
+    return {c["id"]: c for c in citeste_json(cale_cazuri(faza, generator))["cazuri"]}
 
 
-def cale_plan(faza: str) -> Path:
+def cale_plan(faza: str, generator: bool = False) -> Path:
+    if faza == "pilot" and not generator and (dosar_arhiva_pilot() / "plan_pilot.json").exists():
+        return dosar_arhiva_pilot() / "plan_pilot.json"
     return DATA / f"plan_{faza}.json"
 
 

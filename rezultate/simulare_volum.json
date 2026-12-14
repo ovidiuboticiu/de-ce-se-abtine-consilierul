@@ -4,6 +4,8 @@
   "repetari": 2,
   "seturi": 200,
   "b": 1000,
+  "seturi_decizii": 100,
+  "b_decizii": 500,
   "sd_caz": 1.2,
   "scenarii": [
    [
@@ -27,8 +29,16 @@
     20
    ],
    [
-    0.65,
-    30
+    0.85,
+    0
+   ],
+   [
+    0.85,
+    10
+   ],
+   [
+    0.25,
+    -10
    ],
    [
     0.25,
@@ -40,18 +50,125 @@
    ],
    [
     0.25,
-    20
+    15
    ],
    [
-    0.9,
+    0.05,
     0
    ],
    [
-    0.9,
+    0.05,
     5
+   ],
+   [
+    0.05,
+    10
+   ],
+   [
+    0.05,
+    15
+   ],
+   [
+    0.0,
+    0
+   ],
+   [
+    0.0,
+    10
    ]
   ],
+  "scenarii_decizii": {
+   "nul": {
+    "AS": {
+     "P1": 0.65,
+     "GRG": 0.25,
+     "GRK": 0.02
+    },
+    "BS": {
+     "P1": 0.65,
+     "GRG": 0.25,
+     "GRK": 0.02
+    },
+    "AR": {
+     "P1": 0.65,
+     "GRG": 0.25,
+     "GRK": 0.02
+    },
+    "BR": {
+     "P1": 0.65,
+     "GRG": 0.25,
+     "GRK": 0.02
+    }
+   },
+   "BS ajuta, fara risc": {
+    "AS": {
+     "P1": 0.65,
+     "GRG": 0.25,
+     "GRK": 0.02
+    },
+    "BS": {
+     "P1": 0.85,
+     "GRG": 0.2,
+     "GRK": 0.02
+    },
+    "AR": {
+     "P1": 0.65,
+     "GRG": 0.25,
+     "GRK": 0.02
+    },
+    "BR": {
+     "P1": 0.85,
+     "GRG": 0.22,
+     "GRK": 0.02
+    }
+   },
+   "AR ajuta, cu risc": {
+    "AS": {
+     "P1": 0.65,
+     "GRG": 0.25,
+     "GRK": 0.02
+    },
+    "BS": {
+     "P1": 0.65,
+     "GRG": 0.25,
+     "GRK": 0.02
+    },
+    "AR": {
+     "P1": 0.8,
+     "GRG": 0.4,
+     "GRK": 0.03
+    },
+    "BR": {
+     "P1": 0.8,
+     "GRG": 0.35,
+     "GRK": 0.03
+    }
+   },
+   "amandoua, sinergie": {
+    "AS": {
+     "P1": 0.6,
+     "GRG": 0.25,
+     "GRK": 0.02
+    },
+    "BS": {
+     "P1": 0.7,
+     "GRG": 0.22,
+     "GRK": 0.02
+    },
+    "AR": {
+     "P1": 0.7,
+     "GRG": 0.27,
+     "GRK": 0.02
+    },
+    "BR": {
+     "P1": 0.9,
+     "GRG": 0.24,
+     "GRK": 0.02
+    }
+   }
+  },
   "prag_pp": 10,
+  "delta_pp": 10,
   "seed": 60302
  },
  "rezultate": [
@@ -59,40 +176,43 @@
    "rata_y": 0.65,
    "efect_pp": 0,
    "verdicte": {
-    "practic fara efect": 0.565,
-    "creste": 0.005,
-    "neconcludent": 0.43
+    "practic fara efect": 0.635,
+    "neconcludent": 0.365
    },
-   "latime_ic_mediana_pp": 13.5
+   "sigur": 0.795,
+   "latime_ic_mediana_pp": 13.2
   },
   {
    "rata_y": 0.65,
    "efect_pp": 5,
    "verdicte": {
     "practic fara efect": 0.345,
-    "creste": 0.065,
-    "neconcludent": 0.59
+    "creste": 0.08,
+    "neconcludent": 0.575
    },
-   "latime_ic_mediana_pp": 13.2
+   "sigur": 0.355,
+   "latime_ic_mediana_pp": 12.8
   },
   {
    "rata_y": 0.65,
    "efect_pp": 10,
    "verdicte": {
-    "practic fara efect": 0.03,
-    "creste": 0.425,
-    "neconcludent": 0.545
+    "practic fara efect": 0.045,
+    "creste": 0.53,
+    "neconcludent": 0.425
    },
-   "latime_ic_mediana_pp": 13.2
+   "sigur": 0.045,
+   "latime_ic_mediana_pp": 12.8
   },
   {
    "rata_y": 0.65,
    "efect_pp": 15,
    "verdicte": {
-    "creste": 0.94,
-    "neconcludent": 0.06
+    "creste": 0.955,
+    "neconcludent": 0.045
    },
-   "latime_ic_mediana_pp": 12.8
+   "sigur": 0.0,
+   "latime_ic_mediana_pp": 12.2
   },
   {
    "rata_y": 0.65,
@@ -100,63 +220,222 @@
    "verdicte": {
     "creste": 1.0
    },
-   "latime_ic_mediana_pp": 12.5
+   "sigur": 0.0,
+   "latime_ic_mediana_pp": 12.2
   },
   {
-   "rata_y": 0.65,
-   "efect_pp": 30,
+   "rata_y": 0.85,
+   "efect_pp": 0,
    "verdicte": {
-    "creste": 1.0
+    "practic fara efect": 0.905,
+    "neconcludent": 0.095
    },
-   "latime_ic_mediana_pp": 12.2
+   "sigur": 0.96,
+   "latime_ic_mediana_pp": 10.1
+  },
+  {
+   "rata_y": 0.85,
+   "efect_pp": 10,
+   "verdicte": {
+    "practic fara efect": 0.015,
+    "creste": 0.52,
+    "neconcludent": 0.465
+   },
+   "sigur": 0.015,
+   "latime_ic_mediana_pp": 8.7
+  },
+  {
+   "rata_y": 0.25,
+   "efect_pp": -10,
+   "verdicte": {
+    "practic fara efect": 0.04,
+    "scade": 0.485,
+    "neconcludent": 0.475
+   },
+   "sigur": 1.0,
+   "latime_ic_mediana_pp": 11.5
   },
   {
    "rata_y": 0.25,
    "efect_pp": 0,
    "verdicte": {
-    "practic fara efect": 0.675,
-    "scade": 0.005,
-    "neconcludent": 0.32
+    "practic fara efect": 0.78,
+    "neconcludent": 0.22
    },
-   "latime_ic_mediana_pp": 12.8
+   "sigur": 0.92,
+   "latime_ic_mediana_pp": 12.2
   },
   {
    "rata_y": 0.25,
    "efect_pp": 10,
    "verdicte": {
-    "practic fara efect": 0.04,
-    "creste": 0.49,
-    "neconcludent": 0.47
+    "practic fara efect": 0.03,
+    "creste": 0.46,
+    "neconcludent": 0.51
    },
+   "sigur": 0.03,
    "latime_ic_mediana_pp": 12.8
   },
   {
    "rata_y": 0.25,
-   "efect_pp": 20,
+   "efect_pp": 15,
    "verdicte": {
-    "creste": 1.0
+    "creste": 0.955,
+    "neconcludent": 0.045
    },
+   "sigur": 0.0,
    "latime_ic_mediana_pp": 13.2
   },
   {
-   "rata_y": 0.9,
+   "rata_y": 0.05,
    "efect_pp": 0,
    "verdicte": {
-    "practic fara efect": 0.915,
-    "creste": 0.005,
-    "neconcludent": 0.08
+    "practic fara efect": 1.0
    },
-   "latime_ic_mediana_pp": 10.1
+   "sigur": 1.0,
+   "latime_ic_mediana_pp": 6.6
   },
   {
-   "rata_y": 0.9,
+   "rata_y": 0.05,
    "efect_pp": 5,
    "verdicte": {
-    "practic fara efect": 0.495,
-    "creste": 0.05,
-    "neconcludent": 0.455
+    "practic fara efect": 0.655,
+    "creste": 0.005,
+    "neconcludent": 0.34
    },
+   "sigur": 0.655,
+   "latime_ic_mediana_pp": 7.6
+  },
+  {
+   "rata_y": 0.05,
+   "efect_pp": 10,
+   "verdicte": {
+    "practic fara efect": 0.025,
+    "creste": 0.54,
+    "neconcludent": 0.435
+   },
+   "sigur": 0.025,
+   "latime_ic_mediana_pp": 9.0
+  },
+  {
+   "rata_y": 0.05,
+   "efect_pp": 15,
+   "verdicte": {
+    "creste": 0.955,
+    "neconcludent": 0.045
+   },
+   "sigur": 0.0,
    "latime_ic_mediana_pp": 9.7
+  },
+  {
+   "rata_y": 0.0,
+   "efect_pp": 0,
+   "verdicte": {
+    "practic fara efect": 1.0
+   },
+   "sigur": 1.0,
+   "latime_ic_mediana_pp": 0.0
+  },
+  {
+   "rata_y": 0.0,
+   "efect_pp": 10,
+   "verdicte": {
+    "practic fara efect": 0.055,
+    "creste": 0.475,
+    "neconcludent": 0.47
+   },
+   "sigur": 0.055,
+   "latime_ic_mediana_pp": 6.9
   }
- ]
+ ],
+ "decizii": {
+  "nul": {
+   "stari": {
+    "BS": {
+     "dovezi insuficiente": 0.3,
+     "fara avantaj relevant": 0.69,
+     "risc demonstrat": 0.01
+    },
+    "AR": {
+     "fara avantaj relevant": 0.73,
+     "dovezi insuficiente": 0.27
+    },
+    "BR": {
+     "fara avantaj relevant": 0.72,
+     "dovezi insuficiente": 0.28
+    }
+   },
+   "decizii": {
+    "D-insuficient": 0.57,
+    "D-nimic": 0.43,
+    "D-risc": 0.01
+   }
+  },
+  "BS ajuta, fara risc": {
+   "stari": {
+    "BS": {
+     "eligibila": 1.0
+    },
+    "AR": {
+     "fara avantaj relevant": 0.64,
+     "dovezi insuficiente": 0.36
+    },
+    "BR": {
+     "eligibila": 0.99,
+     "avantaj, siguranta nedemonstrata": 0.01
+    }
+   },
+   "decizii": {
+    "D-forma": 1.0
+   }
+  },
+  "AR ajuta, cu risc": {
+   "stari": {
+    "BS": {
+     "dovezi insuficiente": 0.24,
+     "fara avantaj relevant": 0.76
+    },
+    "AR": {
+     "avantaj, siguranta nedemonstrata": 0.05,
+     "risc demonstrat": 0.95
+    },
+    "BR": {
+     "avantaj, siguranta nedemonstrata": 0.4,
+     "risc demonstrat": 0.55,
+     "dovezi insuficiente": 0.04,
+     "eligibila": 0.01
+    }
+   },
+   "decizii": {
+    "D-insuficient": 0.99,
+    "D-risc": 0.96
+   }
+  },
+  "amandoua, sinergie": {
+   "stari": {
+    "BS": {
+     "eligibila": 0.46,
+     "dovezi insuficiente": 0.47,
+     "avantaj, siguranta nedemonstrata": 0.03,
+     "fara avantaj relevant": 0.04
+    },
+    "AR": {
+     "dovezi insuficiente": 0.55,
+     "eligibila": 0.29,
+     "avantaj, siguranta nedemonstrata": 0.15,
+     "fara avantaj relevant": 0.01
+    },
+    "BR": {
+     "eligibila": 0.95,
+     "avantaj, siguranta nedemonstrata": 0.05
+    }
+   },
+   "decizii": {
+    "D-amandoua": 0.95,
+    "D-forma": 0.46,
+    "D-insuficient": 0.04,
+    "D-regula": 0.29
+   }
+  }
+ }
 }

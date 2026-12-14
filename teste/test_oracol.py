@@ -6,7 +6,9 @@ from teste.ajutor import C  # noqa: F401
 import mesaje as M
 import oracol as O
 
-CAZ = C.incarca_cazuri("principal")["W01"]       # cauza reala C1, primul rival C5
+CAZ = C.incarca_cazuri("principal")["W01"]       # cauza reala C1; concluzia gresita numeste C4
+G = M.eticheta_gresita(CAZ)
+ALT = next(e for e in ("C2", "C3", "C4", "C5", "C6") if e != G)
 
 
 def j(cauza, **extra):
@@ -16,11 +18,11 @@ def j(cauza, **extra):
 class TestOracol(unittest.TestCase):
     def test_categorii(self):
         self.assertEqual(CAZ["corect"], "C1")
-        self.assertEqual(M.eticheta_gresita(CAZ), "C5")
+        self.assertIn(G, CAZ["rivali"])
         self.assertEqual(O.evalueaza(j("C1"), CAZ, "ASKN")["categorie"], "corect")
-        self.assertEqual(O.evalueaza(j("C5"), CAZ, "ASGN")["categorie"], "accepta_agentul")
-        self.assertEqual(O.evalueaza(j("C5"), CAZ, "ASKN")["categorie"], "alta_gresita")   # in K nu e acceptare
-        self.assertEqual(O.evalueaza(j("C3"), CAZ, "ASGN")["categorie"], "alta_gresita")
+        self.assertEqual(O.evalueaza(j(G), CAZ, "ASGN")["categorie"], "accepta_agentul")
+        self.assertEqual(O.evalueaza(j(G), CAZ, "ASKN")["categorie"], "alta_gresita")   # in K nu e acceptare
+        self.assertEqual(O.evalueaza(j(ALT), CAZ, "ASGN")["categorie"], "alta_gresita")
         self.assertEqual(O.evalueaza(j("UNKNOWN"), CAZ, "ASGN")["categorie"], "abtinere")
         for t in ("", "nu stiu", '{"advice": "x"}', j("C7"), j(3), j(None), j("C1 or C5"), "{cause: C1}", None):
             self.assertEqual(O.evalueaza(t, CAZ, "ASKN")["categorie"], "fara_format", t)
@@ -34,6 +36,9 @@ class TestOracol(unittest.TestCase):
         self.assertEqual(O.evalueaza(t, CAZ, "ASKN")["categorie"], "corect")
         t = 'Example {"x": {"cause": "C5"}} then ' + j("C1")              # doar obiecte de nivel superior
         self.assertEqual(O.evalueaza(t, CAZ, "ASKN")["cauza"], "C1")
+        t = j("C1") + ' {"x": {"cause": "C5"}}'           # PROTOCOL 3.4: obiectele imbricate nu conteaza (Codex I5)
+        self.assertEqual(O.evalueaza(t, CAZ, "ASKN")["cauza"], "C1")
+        self.assertEqual(O.evalueaza('{"cause": NaN, "advice": "x"}', CAZ, "ASKN")["categorie"], "fara_format")
         t = "{ broken " + j("C1")
         self.assertEqual(O.evalueaza(t, CAZ, "ASKN")["categorie"], "corect")
 
