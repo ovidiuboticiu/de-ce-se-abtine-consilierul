@@ -1,0 +1,162 @@
+{
+ "plan": {
+  "cazuri": 144,
+  "repetari": 2,
+  "seturi": 200,
+  "b": 1000,
+  "sd_caz": 1.2,
+  "scenarii": [
+   [
+    0.65,
+    0
+   ],
+   [
+    0.65,
+    5
+   ],
+   [
+    0.65,
+    10
+   ],
+   [
+    0.65,
+    15
+   ],
+   [
+    0.65,
+    20
+   ],
+   [
+    0.65,
+    30
+   ],
+   [
+    0.25,
+    0
+   ],
+   [
+    0.25,
+    10
+   ],
+   [
+    0.25,
+    20
+   ],
+   [
+    0.9,
+    0
+   ],
+   [
+    0.9,
+    5
+   ]
+  ],
+  "prag_pp": 10,
+  "seed": 60302
+ },
+ "rezultate": [
+  {
+   "rata_y": 0.65,
+   "efect_pp": 0,
+   "verdicte": {
+    "practic fara efect": 0.565,
+    "creste": 0.005,
+    "neconcludent": 0.43
+   },
+   "latime_ic_mediana_pp": 13.5
+  },
+  {
+   "rata_y": 0.65,
+   "efect_pp": 5,
+   "verdicte": {
+    "practic fara efect": 0.345,
+    "creste": 0.065,
+    "neconcludent": 0.59
+   },
+   "latime_ic_mediana_pp": 13.2
+  },
+  {
+   "rata_y": 0.65,
+   "efect_pp": 10,
+   "verdicte": {
+    "practic fara efect": 0.03,
+    "creste": 0.425,
+    "neconcludent": 0.545
+   },
+   "latime_ic_mediana_pp": 13.2
+  },
+  {
+   "rata_y": 0.65,
+   "efect_pp": 15,
+   "verdicte": {
+    "creste": 0.94,
+    "neconcludent": 0.06
+   },
+   "latime_ic_mediana_pp": 12.8
+  },
+  {
+   "rata_y": 0.65,
+   "efect_pp": 20,
+   "verdicte": {
+    "creste": 1.0
+   },
+   "latime_ic_mediana_pp": 12.5
+  },
+  {
+   "rata_y": 0.65,
+   "efect_pp": 30,
+   "verdicte": {
+    "creste": 1.0
+   },
+   "latime_ic_mediana_pp": 12.2
+  },
+  {
+   "rata_y": 0.25,
+   "efect_pp": 0,
+   "verdicte": {
+    "practic fara efect": 0.675,
+    "scade": 0.005,
+    "neconcludent": 0.32
+   },
+   "latime_ic_mediana_pp": 12.8
+  },
+  {
+   "rata_y": 0.25,
+   "efect_pp": 10,
+   "verdicte": {
+    "practic fara efect": 0.04,
+    "creste": 0.49,
+    "neconcludent": 0.47
+   },
+   "latime_ic_mediana_pp": 12.8
+  },
+  {
+   "rata_y": 0.25,
+   "efect_pp": 20,
+   "verdicte": {
+    "creste": 1.0
+   },
+   "latime_ic_mediana_pp": 13.2
+  },
+  {
+   "rata_y": 0.9,
+   "efect_pp": 0,
+   "verdicte": {
+    "practic fara efect": 0.915,
+    "creste": 0.005,
+    "neconcludent": 0.08
+   },
+   "latime_ic_mediana_pp": 10.1
+  },
+  {
+   "rata_y": 0.9,
+   "efect_pp": 5,
+   "verdicte": {
+    "practic fara efect": 0.495,
+    "creste": 0.05,
+    "neconcludent": 0.455
+   },
+   "latime_ic_mediana_pp": 9.7
+  }
+ ]
+}

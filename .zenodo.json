@@ -1,0 +1,12 @@
+{
+  "upload_type": "publication",
+  "publication_type": "report",
+  "language": "ron",
+  "title": "De ce se abține consilierul? Un experiment preînregistrat despre forma dovezii și regula de abținere a unui consilier Claude care primește concluzia unui agent mic",
+  "creators": [
+    {"name": "Boticiu, Ovidiu", "affiliation": "Cercetător independent, România"}
+  ],
+  "description": "Descrierea (Abstract-ul raportului) se completează la publicare, înainte de release (PROTOCOL, procesul, punctul 7; L58).",
+  "keywords": ["small language models", "local agents", "advisor models", "abstention", "evidence form", "preregistration"],
+  "license": "cc-by-4.0"
+}

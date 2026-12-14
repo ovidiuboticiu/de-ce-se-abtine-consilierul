@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Dacă folosești acest raport, datele sau ideile lui, te rog să-l citezi astfel. / If you use this report, its data or its ideas, please cite it as below."
+title: "De ce se abține consilierul? Un experiment preînregistrat despre forma dovezii și regula de abținere a unui consilier Claude care primește concluzia unui agent mic"
+type: report
+authors:
+  - family-names: Boticiu
+    given-names: Ovidiu
+    affiliation: "Cercetător independent, România"
+version: "0.1"
+license: CC-BY-4.0
+repository-code: "https://github.com/ovidiuboticiu/de-ce-se-abtine-consilierul"
+keywords:
+  - small language models
+  - local agents
+  - advisor models
+  - abstention
+  - evidence form
+  - preregistration
+abstract: "Preregistered experiment (protocol draft): on 144 generated incident cases, Claude Sonnet 5.5 receives code-built messages from a junior agent that always contain the decisive value; the form of the evidence (stated vs quoted raw), the advisor's abstention rule (strict vs relaxed) and the agent's conclusion (correct vs wrong) are crossed, measuring correct diagnoses, abstentions and acceptance of wrong conclusions. AI-assisted independent research; not human peer-reviewed."

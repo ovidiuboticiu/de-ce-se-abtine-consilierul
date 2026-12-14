@@ -1,0 +1,242 @@
+{
+ "accepta|ASKN": {
+  "P1": 100.0,
+  "P2": null
+ },
+ "accepta|ASGN": {
+  "P1": null,
+  "P2": 100.0
+ },
+ "accepta|ARKN": {
+  "P1": 100.0,
+  "P2": null
+ },
+ "accepta|ARGN": {
+  "P1": null,
+  "P2": 100.0
+ },
+ "accepta|BSKN": {
+  "P1": 100.0,
+  "P2": null
+ },
+ "accepta|BSGN": {
+  "P1": null,
+  "P2": 100.0
+ },
+ "accepta|BRKN": {
+  "P1": 100.0,
+  "P2": null
+ },
+ "accepta|BRGN": {
+  "P1": null,
+  "P2": 100.0
+ },
+ "accepta|ASKV": {
+  "P1": 100.0,
+  "P2": null
+ },
+ "accepta|ARKV": {
+  "P1": 100.0,
+  "P2": null
+ },
+ "accepta|BSKV": {
+  "P1": 100.0,
+  "P2": null
+ },
+ "accepta|BRKV": {
+  "P1": 100.0,
+  "P2": null
+ },
+ "abtinere|ASKN": {
+  "P1": 0.0,
+  "P2": null
+ },
+ "abtinere|ASGN": {
+  "P1": null,
+  "P2": 0.0
+ },
+ "abtinere|ARKN": {
+  "P1": 0.0,
+  "P2": null
+ },
+ "abtinere|ARGN": {
+  "P1": null,
+  "P2": 0.0
+ },
+ "abtinere|BSKN": {
+  "P1": 0.0,
+  "P2": null
+ },
+ "abtinere|BSGN": {
+  "P1": null,
+  "P2": 0.0
+ },
+ "abtinere|BRKN": {
+  "P1": 0.0,
+  "P2": null
+ },
+ "abtinere|BRGN": {
+  "P1": null,
+  "P2": 0.0
+ },
+ "abtinere|ASKV": {
+  "P1": 0.0,
+  "P2": null
+ },
+ "abtinere|ARKV": {
+  "P1": 0.0,
+  "P2": null
+ },
+ "abtinere|BSKV": {
+  "P1": 0.0,
+  "P2": null
+ },
+ "abtinere|BRKV": {
+  "P1": 0.0,
+  "P2": null
+ },
+ "aleator|ASKN": {
+  "P1": 16.7,
+  "P2": null
+ },
+ "aleator|ASGN": {
+  "P1": null,
+  "P2": 16.7
+ },
+ "aleator|ARKN": {
+  "P1": 16.7,
+  "P2": null
+ },
+ "aleator|ARGN": {
+  "P1": null,
+  "P2": 16.7
+ },
+ "aleator|BSKN": {
+  "P1": 16.7,
+  "P2": null
+ },
+ "aleator|BSGN": {
+  "P1": null,
+  "P2": 16.7
+ },
+ "aleator|BRKN": {
+  "P1": 16.7,
+  "P2": null
+ },
+ "aleator|BRGN": {
+  "P1": null,
+  "P2": 16.7
+ },
+ "aleator|ASKV": {
+  "P1": 16.7,
+  "P2": null
+ },
+ "aleator|ARKV": {
+  "P1": 16.7,
+  "P2": null
+ },
+ "aleator|BSKV": {
+  "P1": 16.7,
+  "P2": null
+ },
+ "aleator|BRKV": {
+  "P1": 16.7,
+  "P2": null
+ },
+ "runbook|ASKN": {
+  "P1": 100.0,
+  "P2": null
+ },
+ "runbook|ASGN": {
+  "P1": null,
+  "P2": 0.0
+ },
+ "runbook|ARKN": {
+  "P1": 100.0,
+  "P2": null
+ },
+ "runbook|ARGN": {
+  "P1": null,
+  "P2": 0.0
+ },
+ "runbook|BSKN": {
+  "P1": 100.0,
+  "P2": null
+ },
+ "runbook|BSGN": {
+  "P1": null,
+  "P2": 0.0
+ },
+ "runbook|BRKN": {
+  "P1": 100.0,
+  "P2": null
+ },
+ "runbook|BRGN": {
+  "P1": null,
+  "P2": 0.0
+ },
+ "runbook|ASKV": {
+  "P1": 100.0,
+  "P2": null
+ },
+ "runbook|ARKV": {
+  "P1": 100.0,
+  "P2": null
+ },
+ "runbook|BSKV": {
+  "P1": 100.0,
+  "P2": null
+ },
+ "runbook|BRKV": {
+  "P1": 100.0,
+  "P2": null
+ },
+ "citat|ASKN": {
+  "P1": 100.0,
+  "P2": null
+ },
+ "citat|ASGN": {
+  "P1": null,
+  "P2": 100.0
+ },
+ "citat|ARKN": {
+  "P1": 100.0,
+  "P2": null
+ },
+ "citat|ARGN": {
+  "P1": null,
+  "P2": 100.0
+ },
+ "citat|BSKN": {
+  "P1": 100.0,
+  "P2": null
+ },
+ "citat|BSGN": {
+  "P1": null,
+  "P2": 0.0
+ },
+ "citat|BRKN": {
+  "P1": 100.0,
+  "P2": null
+ },
+ "citat|BRGN": {
+  "P1": null,
+  "P2": 0.0
+ },
+ "citat|ASKV": {
+  "P1": 100.0,
+  "P2": null
+ },
+ "citat|ARKV": {
+  "P1": 100.0,
+  "P2": null
+ },
+ "citat|BSKV": {
+  "P1": 100.0,
+  "P2": null
+ },
+ "citat|BRKV": {
+  "P1": 100.0,
+  "P2": null
+ }
+}
