@@ -61,9 +61,13 @@ class TestFlux(unittest.TestCase):
             self.assertEqual(RP.probleme_fisa("pilot"), [])
             pb = I.probleme_inghetare()
             self.assertTrue(any("repetitie" in m for m in pb))
-            self.assertTrue(any("LIMITA_FINALA" in m for m in pb))
-            self.assertTrue(any("PRETURI_REVERIFICATE" in m for m in pb))
-            self.assertTrue(any("maximul absolut" in m for m in pb))        # 30 USD < 56 USD la 1.000 de tokeni
+            self.assertFalse(any("PRETURI_REVERIFICATE" in m for m in pb))    # reverificate dupa pilot
+            vechi = R.PLAFON_USD["principal"]
+            R.PLAFON_USD["principal"] = 20.0
+            try:
+                self.assertTrue(any("maximul absolut" in m for m in I.probleme_inghetare()))  # sub plafonul minim
+            finally:
+                R.PLAFON_USD["principal"] = vechi
             # principal: refuza fara manifest; porneste cu manifest
             self.assertEqual(R.ruleaza("principal", SIM.Transport("corect"), CHEIE, **FARA_SOMN), 2)
             C.scrie_atomic(C.SUMS, V.text_manifest())

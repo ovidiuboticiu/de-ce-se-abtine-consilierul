@@ -35,12 +35,13 @@ VERSIUNE_API = "2023-06-01"
 PARAMETRI_MODEL = {
     "claude-sonnet-5-5": {"thinking": {"type": "between_tools"}, "output_config": {"effort": "medium"}},
 }
-# Limita provizorie la pilot (L22); cea finala se fixeaza dupa pilot (cel putin dublul celui mai lung raspuns).
-MAX_TOKENS = {"claude-sonnet-5-5": 1000}
-LIMITA_FINALA = False
+# Limita finala, fixata dupa pilot (L22): cel mai lung raspuns din pilot a avut 244 de tokeni (PW6-ASKV-r1), deci
+# cel putin 488; 500 (provizoriu la pilot: 1.000). Corectura unica, aprobata de autor pe 14 dec. 2026.
+MAX_TOKENS = {"claude-sonnet-5-5": 500}
+LIMITA_FINALA = True
 # Preturi verificate pe 9 dec. 2026 (Q58); se reverifica inainte de inghetare (USD pe milion de tokeni), iar
 # PRETURI_REVERIFICATE se trece pe data verificarii (inghetarea refuza fara ea).
-PRETURI_REVERIFICATE = None
+PRETURI_REVERIFICATE = "2026-12-14"     # platform.claude.com/docs/en/about-claude/pricing: 2 / 10 / cache 0,10 si 2,50
 PRETURI = {
     "claude-sonnet-5-5": {"in": 2.0, "out": 10.0, "cache_citire": 0.10, "cache_scriere": 2.5},
 }

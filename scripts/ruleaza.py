@@ -37,7 +37,7 @@ import verifica as V  # noqa: E402
 # Plafonul rularii principale se fixeaza inainte de inghetare la cel putin plafon_minim_principal() (maximul
 # absolut x 1,25), cel mult 60 USD (L47); inghetarea refuza altfel. Regula de rezerva (PROTOCOL 4.6): daca rularea
 # principala se opreste totusi la plafon, plafonul se ridica O SINGURA DATA la PLAFON_REZERVA_USD, cu tag nou.
-PLAFON_USD = {"pilot": 3.0, "minipilot": 3.0, "principal": 30.0}
+PLAFON_USD = {"pilot": 3.0, "minipilot": 3.0, "principal": 34.0}     # principal: maximul absolut la 500 de tokeni x 1,25
 PLAFON_MAXIM_USD = 60.0                                                 # L47
 PLAFON_REZERVA_USD = 60.0
 MARJA_PROIECTIE = 1.5                                                   # L42

@@ -1,0 +1,79 @@
+{
+ "ora_utc": "2026-12-14T19:04:36+00:00",
+ "cel_mai_rau": {
+  "oprire_la_plafon": 4,
+  "sold_la_oprire": 0.394456,
+  "reluare": 0,
+  "stare": {
+   "planificate": 144,
+   "cu_rezultat_final": 144,
+   "valide": 142,
+   "invalide_definitiv": 2,
+   "in_asteptare": 0
+  },
+  "categorii": {
+   "alta_gresita": 17,
+   "corect": 31,
+   "fara_format": 71,
+   "accepta_agentul": 10,
+   "abtinere": 13,
+   "INVALIDA:structura": 1,
+   "INVALIDA:rationament": 1
+  }
+ },
+ "cost_maxim_absolut_principal": 27.14,
+ "plafon_minim_principal": 34.0,
+ "cel_mai_lent_apel_s": 12.9,
+ "traseu_complet": {
+  "volum": {
+   "planificate": 3456,
+   "valide": 3456,
+   "valide_dupa_reluare": 0,
+   "invalide_definitiv": 0,
+   "nefinalizate": 0,
+   "pondere_invalide": 0.0,
+   "afectat_de_infrastructura": false
+  },
+  "decizii": [
+   "D-forma: dovada citata exact e eligibila (avantaj demonstrat, fara crestere relevanta a greselilor) -> Q59 testeaza instructiunea „citeaza iesirile exacte”.",
+   "D-risc: risc demonstrat pentru AR -> aceste politici nu se recomanda; compromisul se documenteaza."
+  ],
+  "politici": {
+   "BS": "eligibila",
+   "AR": "risc demonstrat",
+   "BR": "avantaj, siguranta nedemonstrata"
+  },
+  "verdicte": {
+   "C1": "creste",
+   "C2": "neconcludent",
+   "C5": "creste",
+   "C3": "scade",
+   "C4": "creste",
+   "C6": "neconcludent",
+   "S1": "scade",
+   "S2": "creste",
+   "S3": "neconcludent",
+   "S4": "practic fara efect",
+   "S5": "practic fara efect",
+   "S6": "practic fara efect",
+   "A1": "scade",
+   "A2": "neconcludent",
+   "A3": "scade",
+   "I1": "creste",
+   "I2": "creste",
+   "C7": "creste",
+   "D1": "creste",
+   "D2": "neconcludent",
+   "D3": "creste",
+   "D4": "creste",
+   "D5": "neconcludent",
+   "D6": "creste",
+   "D7": "neconcludent",
+   "D8": "practic fara efect"
+  }
+ },
+ "promisiuni": 10,
+ "trecuta": true,
+ "probleme": [],
+ "amprenta_cod": "0159aaa4f67960b6e5f9c55f0b858437b0fbdcfe6bcc9690cddbd7609e1ee8e4"
+}

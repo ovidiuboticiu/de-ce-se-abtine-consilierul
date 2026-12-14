@@ -1,6 +1,6 @@
 # Protocol — De ce se abține consilierul? (Q60)
 
-**Stare:** proiect, după auditul pre-execuție (corecturile aplicate într-o singură rundă), înainte de pilot.
+**Stare:** înghețat, tag `v1.0-inghetat` (manifestul în `scripts/SHA256SUMS`).
 
 Experimentul Q60 din `triere-cercetare`, continuarea lui Q58 ([`ce-trimite-modelul-mic`](https://github.com/ovidiuboticiu/ce-trimite-modelul-mic), DOI [10.5281/zenodo.25166753](https://doi.org/10.5281/zenodo.25166753)). Protocolul urmează `standarde/protocol_model.md`. Regulile tehnice pentru cod sunt în `standarde/cerinte_cod.md` și se verifică prin teste automate (`teste/`), deci nu se repetă aici. Până la înghețare, acest document este un proiect de preînregistrare.
 
@@ -221,7 +221,7 @@ Ce înseamnă pentru măsură:
 ### 4.2 Repetările și limita de tokeni
 
 - **2 repetări** pe celulă în rularea principală (fiecare mesaj trimis de 2 ori), 1 la pilot și mini-pilot.
-- **Limita de tokeni:** 1.000, provizorie la pilot (răspunsurile Q58 aveau ~150 de tokeni). Cea finală se fixează după pilot, la cel puțin dublul celui mai lung răspuns observat (L22), iar `api.LIMITA_FINALA` se trece pe `True`; înghețarea refuză altfel. Orice limită schimbată se propagă în rezerva de cost, proiecție și timpul de așteptare (L51).
+- **Limita de tokeni:** 1.000, provizorie la pilot (răspunsurile Q58 aveau ~150 de tokeni); **finală: 500**, după pilot (cel mai lung răspuns: 244 de tokeni, `PW6-ASKV-r1`). Cea finală se fixează după pilot, la cel puțin dublul celui mai lung răspuns observat (L22), iar `api.LIMITA_FINALA` se trece pe `True`; înghețarea refuză altfel. Orice limită schimbată se propagă în rezerva de cost, proiecție și timpul de așteptare (L51).
 - **Timpul de așteptare pe apel:** 300 s; repetiția generală verifică că cel mai lent apel posibil (limita × cea mai mică viteză din pilot) încape.
 
 ### 4.3 Ordinea, sesiunile și reluarea
@@ -455,6 +455,7 @@ Nu e planificată. O replicare cu alt consilier (de exemplu Opus 5.5 sau un mode
 - 14 dec. 2026: volumul, **144 de cazuri × 2 repetări** (cele 72 Q58 + 72 noi), după simularea volumului.
 - 14 dec. 2026 (cerințele tehnice Q60): codul API din Q58 refolosit; registrul cu câmpurile de cache și `batch`; fără caching gândit în design; Batch API doar dacă volumul depășea bugetul la preț normal (nu e cazul, 4.6).
 - 14 dec. 2026: decizia la poarta de plafon a pilotului (7.2).
+- 14 dec. 2026, după pilot (`rezultate/pilot/raport_pilot.md`: 144 de rulări valide, nicio problemă de validitate, poarta de plafon nedeclanșată, ASKN 9/12): corectura unică, doar valori permise de 7.3: limita de tokeni 500, plafonul rulării principale 34 USD (costul maxim absolut ~27 USD × 1,25), prețurile reverificate (2 / 10 USD pe milion de tokeni, cache 0,10 / 2,50). Niciun text văzut de model nu s-a schimbat și pilotul n-a avut semnale de validitate, deci mini-pilotul nu e necesar (7.4). Fișa oracolului a pilotului a fost citită rând cu rând de Claude și aprobată de autor.
 - 14 dec. 2026, la trierea auditului pe `8d33462` (`raport/triere_audit_8d33462.md`): în forma B se citează toate verificările raportate; concluzia are același text în K și G; marja de siguranță δ = 10 pp (non-inferioritate pe toate diagnosticele greșite, la G și la K); intervale nominale, fără corecție pentru comparații multiple; toate celelalte constatări acceptate (integral sau parțial, cu motivul în fișierul trierii) și aplicate într-o singură rundă.
 - 14 dec. 2026: plafonul rulării principale calculat din costul maxim absolut × 1,25 (cel mult 60 USD) și regula de rezervă (ridicare unică la 60 USD dacă rularea se oprește la plafon), după experiența unor rulări oprite cu credite încă disponibile (4.6).
 
