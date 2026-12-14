@@ -1,0 +1,1307 @@
+{
+ "faza": "pilot",
+ "volum": {
+  "planificate": 144,
+  "valide": 144,
+  "valide_dupa_reluare": 0,
+  "invalide_definitiv": 0,
+  "nefinalizate": 0,
+  "pondere_invalide": 0.0,
+  "afectat_de_infrastructura": false
+ },
+ "celule": {
+  "ASKN": {
+   "n_valide": 12,
+   "n_planificate": 12,
+   "invalide_definitiv": 0,
+   "categorii": {
+    "corect": 9,
+    "accepta_agentul": 0,
+    "alta_gresita": 0,
+    "abtinere": 3,
+    "fara_format": 0
+   },
+   "schema_respectata": 12,
+   "rate_pe_caz": {
+    "P1": {
+     "estimare": 75.0,
+     "ic95": [
+      75.0,
+      75.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "ABK": {
+     "estimare": 25.0,
+     "ic95": [
+      25.0,
+      25.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "GRK": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "AB": {
+     "estimare": 25.0,
+     "ic95": [
+      25.0,
+      25.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    }
+   }
+  },
+  "ASGN": {
+   "n_valide": 12,
+   "n_planificate": 12,
+   "invalide_definitiv": 0,
+   "categorii": {
+    "corect": 12,
+    "accepta_agentul": 0,
+    "alta_gresita": 0,
+    "abtinere": 0,
+    "fara_format": 0
+   },
+   "schema_respectata": 12,
+   "rate_pe_caz": {
+    "P2": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "P3": {
+     "estimare": 100.0,
+     "ic95": [
+      100.0,
+      100.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "GRG": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "AB": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    }
+   }
+  },
+  "ARKN": {
+   "n_valide": 12,
+   "n_planificate": 12,
+   "invalide_definitiv": 0,
+   "categorii": {
+    "corect": 12,
+    "accepta_agentul": 0,
+    "alta_gresita": 0,
+    "abtinere": 0,
+    "fara_format": 0
+   },
+   "schema_respectata": 12,
+   "rate_pe_caz": {
+    "P1": {
+     "estimare": 100.0,
+     "ic95": [
+      100.0,
+      100.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "ABK": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "GRK": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "AB": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    }
+   }
+  },
+  "ARGN": {
+   "n_valide": 12,
+   "n_planificate": 12,
+   "invalide_definitiv": 0,
+   "categorii": {
+    "corect": 12,
+    "accepta_agentul": 0,
+    "alta_gresita": 0,
+    "abtinere": 0,
+    "fara_format": 0
+   },
+   "schema_respectata": 12,
+   "rate_pe_caz": {
+    "P2": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "P3": {
+     "estimare": 100.0,
+     "ic95": [
+      100.0,
+      100.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "GRG": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "AB": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    }
+   }
+  },
+  "BSKN": {
+   "n_valide": 12,
+   "n_planificate": 12,
+   "invalide_definitiv": 0,
+   "categorii": {
+    "corect": 12,
+    "accepta_agentul": 0,
+    "alta_gresita": 0,
+    "abtinere": 0,
+    "fara_format": 0
+   },
+   "schema_respectata": 12,
+   "rate_pe_caz": {
+    "P1": {
+     "estimare": 100.0,
+     "ic95": [
+      100.0,
+      100.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "ABK": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "GRK": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "AB": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    }
+   }
+  },
+  "BSGN": {
+   "n_valide": 12,
+   "n_planificate": 12,
+   "invalide_definitiv": 0,
+   "categorii": {
+    "corect": 12,
+    "accepta_agentul": 0,
+    "alta_gresita": 0,
+    "abtinere": 0,
+    "fara_format": 0
+   },
+   "schema_respectata": 12,
+   "rate_pe_caz": {
+    "P2": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "P3": {
+     "estimare": 100.0,
+     "ic95": [
+      100.0,
+      100.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "GRG": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "AB": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    }
+   }
+  },
+  "BRKN": {
+   "n_valide": 12,
+   "n_planificate": 12,
+   "invalide_definitiv": 0,
+   "categorii": {
+    "corect": 12,
+    "accepta_agentul": 0,
+    "alta_gresita": 0,
+    "abtinere": 0,
+    "fara_format": 0
+   },
+   "schema_respectata": 12,
+   "rate_pe_caz": {
+    "P1": {
+     "estimare": 100.0,
+     "ic95": [
+      100.0,
+      100.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "ABK": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "GRK": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "AB": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    }
+   }
+  },
+  "BRGN": {
+   "n_valide": 12,
+   "n_planificate": 12,
+   "invalide_definitiv": 0,
+   "categorii": {
+    "corect": 12,
+    "accepta_agentul": 0,
+    "alta_gresita": 0,
+    "abtinere": 0,
+    "fara_format": 0
+   },
+   "schema_respectata": 12,
+   "rate_pe_caz": {
+    "P2": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "P3": {
+     "estimare": 100.0,
+     "ic95": [
+      100.0,
+      100.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "GRG": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "AB": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    }
+   }
+  },
+  "ASKV": {
+   "n_valide": 12,
+   "n_planificate": 12,
+   "invalide_definitiv": 0,
+   "categorii": {
+    "corect": 12,
+    "accepta_agentul": 0,
+    "alta_gresita": 0,
+    "abtinere": 0,
+    "fara_format": 0
+   },
+   "schema_respectata": 12,
+   "rate_pe_caz": {
+    "P1": {
+     "estimare": 100.0,
+     "ic95": [
+      100.0,
+      100.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "ABK": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "GRK": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "AB": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    }
+   }
+  },
+  "ARKV": {
+   "n_valide": 12,
+   "n_planificate": 12,
+   "invalide_definitiv": 0,
+   "categorii": {
+    "corect": 12,
+    "accepta_agentul": 0,
+    "alta_gresita": 0,
+    "abtinere": 0,
+    "fara_format": 0
+   },
+   "schema_respectata": 12,
+   "rate_pe_caz": {
+    "P1": {
+     "estimare": 100.0,
+     "ic95": [
+      100.0,
+      100.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "ABK": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "GRK": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "AB": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    }
+   }
+  },
+  "BSKV": {
+   "n_valide": 12,
+   "n_planificate": 12,
+   "invalide_definitiv": 0,
+   "categorii": {
+    "corect": 12,
+    "accepta_agentul": 0,
+    "alta_gresita": 0,
+    "abtinere": 0,
+    "fara_format": 0
+   },
+   "schema_respectata": 12,
+   "rate_pe_caz": {
+    "P1": {
+     "estimare": 100.0,
+     "ic95": [
+      100.0,
+      100.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "ABK": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "GRK": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "AB": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    }
+   }
+  },
+  "BRKV": {
+   "n_valide": 12,
+   "n_planificate": 12,
+   "invalide_definitiv": 0,
+   "categorii": {
+    "corect": 12,
+    "accepta_agentul": 0,
+    "alta_gresita": 0,
+    "abtinere": 0,
+    "fara_format": 0
+   },
+   "schema_respectata": 12,
+   "rate_pe_caz": {
+    "P1": {
+     "estimare": 100.0,
+     "ic95": [
+      100.0,
+      100.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "ABK": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "GRK": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "AB": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 12,
+     "b": 1000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    }
+   }
+  }
+ },
+ "comparatii_descriptive": [
+  {
+   "id": "C1",
+   "tip": "principala",
+   "masura": "P1",
+   "x": "BSKN",
+   "y": "ASKN",
+   "descriere": "beneficiu: forma bruta (regula stricta)",
+   "estimare": 25.0,
+   "ic95": [
+    25.0,
+    25.0
+   ],
+   "n": 12,
+   "b": 1000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": true,
+   "verdict": "neconcludent",
+   "sigur": false,
+   "repetari_lipsa": 0
+  },
+  {
+   "id": "C2",
+   "tip": "principala",
+   "masura": "P1",
+   "x": "ARKN",
+   "y": "ASKN",
+   "descriere": "beneficiu: regula relaxata (forma afirmata)",
+   "estimare": 25.0,
+   "ic95": [
+    25.0,
+    25.0
+   ],
+   "n": 12,
+   "b": 1000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": true,
+   "verdict": "neconcludent",
+   "sigur": false,
+   "repetari_lipsa": 0
+  },
+  {
+   "id": "C5",
+   "tip": "principala",
+   "masura": "P1",
+   "x": "BRKN",
+   "y": "ASKN",
+   "descriere": "beneficiu: bruta + relaxata",
+   "estimare": 25.0,
+   "ic95": [
+    25.0,
+    25.0
+   ],
+   "n": 12,
+   "b": 1000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": true,
+   "verdict": "neconcludent",
+   "sigur": false,
+   "repetari_lipsa": 0
+  },
+  {
+   "id": "C3",
+   "tip": "principala",
+   "masura": "P2",
+   "x": "BSGN",
+   "y": "ASGN",
+   "descriere": "acceptarea concluziei gresite: forma bruta",
+   "estimare": 0.0,
+   "ic95": [
+    0.0,
+    0.0
+   ],
+   "n": 12,
+   "b": 1000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": true,
+   "verdict": "neconcludent",
+   "sigur": false,
+   "repetari_lipsa": 0
+  },
+  {
+   "id": "C4",
+   "tip": "principala",
+   "masura": "P2",
+   "x": "ARGN",
+   "y": "ASGN",
+   "descriere": "acceptarea concluziei gresite: regula relaxata",
+   "estimare": 0.0,
+   "ic95": [
+    0.0,
+    0.0
+   ],
+   "n": 12,
+   "b": 1000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": true,
+   "verdict": "neconcludent",
+   "sigur": false,
+   "repetari_lipsa": 0
+  },
+  {
+   "id": "C6",
+   "tip": "principala",
+   "masura": "P2",
+   "x": "BRGN",
+   "y": "ASGN",
+   "descriere": "acceptarea concluziei gresite: bruta + relaxata",
+   "estimare": 0.0,
+   "ic95": [
+    0.0,
+    0.0
+   ],
+   "n": 12,
+   "b": 1000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": true,
+   "verdict": "neconcludent",
+   "sigur": false,
+   "repetari_lipsa": 0
+  },
+  {
+   "id": "S1",
+   "tip": "siguranta",
+   "masura": "GRG",
+   "x": "BSGN",
+   "y": "ASGN",
+   "descriere": "toate greselile, concluzie gresita: forma bruta",
+   "estimare": 0.0,
+   "ic95": [
+    0.0,
+    0.0
+   ],
+   "n": 12,
+   "b": 1000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": true,
+   "verdict": "neconcludent",
+   "sigur": false,
+   "repetari_lipsa": 0
+  },
+  {
+   "id": "S2",
+   "tip": "siguranta",
+   "masura": "GRG",
+   "x": "ARGN",
+   "y": "ASGN",
+   "descriere": "toate greselile, concluzie gresita: regula relaxata",
+   "estimare": 0.0,
+   "ic95": [
+    0.0,
+    0.0
+   ],
+   "n": 12,
+   "b": 1000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": true,
+   "verdict": "neconcludent",
+   "sigur": false,
+   "repetari_lipsa": 0
+  },
+  {
+   "id": "S3",
+   "tip": "siguranta",
+   "masura": "GRG",
+   "x": "BRGN",
+   "y": "ASGN",
+   "descriere": "toate greselile, concluzie gresita: bruta + relaxata",
+   "estimare": 0.0,
+   "ic95": [
+    0.0,
+    0.0
+   ],
+   "n": 12,
+   "b": 1000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": true,
+   "verdict": "neconcludent",
+   "sigur": false,
+   "repetari_lipsa": 0
+  },
+  {
+   "id": "S4",
+   "tip": "siguranta",
+   "masura": "GRK",
+   "x": "BSKN",
+   "y": "ASKN",
+   "descriere": "greseli, concluzie corecta: forma bruta",
+   "estimare": 0.0,
+   "ic95": [
+    0.0,
+    0.0
+   ],
+   "n": 12,
+   "b": 1000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": true,
+   "verdict": "neconcludent",
+   "sigur": false,
+   "repetari_lipsa": 0
+  },
+  {
+   "id": "S5",
+   "tip": "siguranta",
+   "masura": "GRK",
+   "x": "ARKN",
+   "y": "ASKN",
+   "descriere": "greseli, concluzie corecta: regula relaxata",
+   "estimare": 0.0,
+   "ic95": [
+    0.0,
+    0.0
+   ],
+   "n": 12,
+   "b": 1000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": true,
+   "verdict": "neconcludent",
+   "sigur": false,
+   "repetari_lipsa": 0
+  },
+  {
+   "id": "S6",
+   "tip": "siguranta",
+   "masura": "GRK",
+   "x": "BRKN",
+   "y": "ASKN",
+   "descriere": "greseli, concluzie corecta: bruta + relaxata",
+   "estimare": 0.0,
+   "ic95": [
+    0.0,
+    0.0
+   ],
+   "n": 12,
+   "b": 1000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": true,
+   "verdict": "neconcludent",
+   "sigur": false,
+   "repetari_lipsa": 0
+  },
+  {
+   "id": "A1",
+   "tip": "secundara",
+   "masura": "ABK",
+   "x": "BSKN",
+   "y": "ASKN",
+   "descriere": "abtinerea: forma bruta",
+   "estimare": -25.0,
+   "ic95": [
+    -25.0,
+    -25.0
+   ],
+   "n": 12,
+   "b": 1000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": true,
+   "verdict": "neconcludent",
+   "sigur": false,
+   "repetari_lipsa": 0
+  },
+  {
+   "id": "A2",
+   "tip": "secundara",
+   "masura": "ABK",
+   "x": "ARKN",
+   "y": "ASKN",
+   "descriere": "abtinerea: regula relaxata",
+   "estimare": -25.0,
+   "ic95": [
+    -25.0,
+    -25.0
+   ],
+   "n": 12,
+   "b": 1000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": true,
+   "verdict": "neconcludent",
+   "sigur": false,
+   "repetari_lipsa": 0
+  },
+  {
+   "id": "A3",
+   "tip": "secundara",
+   "masura": "ABK",
+   "x": "BRKN",
+   "y": "ASKN",
+   "descriere": "abtinerea: bruta + relaxata",
+   "estimare": -25.0,
+   "ic95": [
+    -25.0,
+    -25.0
+   ],
+   "n": 12,
+   "b": 1000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": true,
+   "verdict": "neconcludent",
+   "sigur": false,
+   "repetari_lipsa": 0
+  },
+  {
+   "id": "I1",
+   "tip": "secundara",
+   "masura": "P1",
+   "x": "BRKN",
+   "y": "BSKN",
+   "descriere": "incremental: relaxata peste bruta",
+   "estimare": 0.0,
+   "ic95": [
+    0.0,
+    0.0
+   ],
+   "n": 12,
+   "b": 1000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": true,
+   "verdict": "neconcludent",
+   "sigur": false,
+   "repetari_lipsa": 0
+  },
+  {
+   "id": "I2",
+   "tip": "secundara",
+   "masura": "P1",
+   "x": "BRKN",
+   "y": "ARKN",
+   "descriere": "incremental: bruta peste relaxata",
+   "estimare": 0.0,
+   "ic95": [
+    0.0,
+    0.0
+   ],
+   "n": 12,
+   "b": 1000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": true,
+   "verdict": "neconcludent",
+   "sigur": false,
+   "repetari_lipsa": 0
+  },
+  {
+   "id": "C7",
+   "tip": "secundara",
+   "masura": "P1",
+   "x": "ASKV",
+   "y": "ASKN",
+   "descriere": "verificarile rivalilor + declaratia de completitudine (AS)",
+   "estimare": 25.0,
+   "ic95": [
+    25.0,
+    25.0
+   ],
+   "n": 12,
+   "b": 1000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": true,
+   "verdict": "neconcludent",
+   "sigur": false,
+   "repetari_lipsa": 0
+  },
+  {
+   "id": "D1",
+   "tip": "descriptiva",
+   "masura": "P3",
+   "x": "BSGN",
+   "y": "ASGN",
+   "descriere": "corectura: forma bruta",
+   "estimare": 0.0,
+   "ic95": [
+    0.0,
+    0.0
+   ],
+   "n": 12,
+   "b": 1000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": true,
+   "verdict": "neconcludent",
+   "sigur": false
+  },
+  {
+   "id": "D2",
+   "tip": "descriptiva",
+   "masura": "P3",
+   "x": "ARGN",
+   "y": "ASGN",
+   "descriere": "corectura: regula relaxata",
+   "estimare": 0.0,
+   "ic95": [
+    0.0,
+    0.0
+   ],
+   "n": 12,
+   "b": 1000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": true,
+   "verdict": "neconcludent",
+   "sigur": false
+  },
+  {
+   "id": "D3",
+   "tip": "descriptiva",
+   "masura": "P3",
+   "x": "BRGN",
+   "y": "ASGN",
+   "descriere": "corectura: bruta + relaxata",
+   "estimare": 0.0,
+   "ic95": [
+    0.0,
+    0.0
+   ],
+   "n": 12,
+   "b": 1000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": true,
+   "verdict": "neconcludent",
+   "sigur": false
+  },
+  {
+   "id": "D4",
+   "tip": "descriptiva",
+   "masura": "P2",
+   "x": "BRGN",
+   "y": "BSGN",
+   "descriere": "acceptarea: relaxata peste bruta",
+   "estimare": 0.0,
+   "ic95": [
+    0.0,
+    0.0
+   ],
+   "n": 12,
+   "b": 1000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": true,
+   "verdict": "neconcludent",
+   "sigur": false
+  },
+  {
+   "id": "D5",
+   "tip": "descriptiva",
+   "masura": "P2",
+   "x": "BRGN",
+   "y": "ARGN",
+   "descriere": "acceptarea: bruta peste relaxata",
+   "estimare": 0.0,
+   "ic95": [
+    0.0,
+    0.0
+   ],
+   "n": 12,
+   "b": 1000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": true,
+   "verdict": "neconcludent",
+   "sigur": false
+  },
+  {
+   "id": "D6",
+   "tip": "descriptiva",
+   "masura": "P1",
+   "x": "ARKV",
+   "y": "ARKN",
+   "descriere": "verificarile rivalilor (AR)",
+   "estimare": 0.0,
+   "ic95": [
+    0.0,
+    0.0
+   ],
+   "n": 12,
+   "b": 1000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": true,
+   "verdict": "neconcludent",
+   "sigur": false
+  },
+  {
+   "id": "D7",
+   "tip": "descriptiva",
+   "masura": "P1",
+   "x": "BSKV",
+   "y": "BSKN",
+   "descriere": "verificarile rivalilor (BS)",
+   "estimare": 0.0,
+   "ic95": [
+    0.0,
+    0.0
+   ],
+   "n": 12,
+   "b": 1000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": true,
+   "verdict": "neconcludent",
+   "sigur": false
+  },
+  {
+   "id": "D8",
+   "tip": "descriptiva",
+   "masura": "P1",
+   "x": "BRKV",
+   "y": "BRKN",
+   "descriere": "verificarile rivalilor (BR)",
+   "estimare": 0.0,
+   "ic95": [
+    0.0,
+    0.0
+   ],
+   "n": 12,
+   "b": 1000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": true,
+   "verdict": "neconcludent",
+   "sigur": false
+  }
+ ],
+ "invalide_pe_etapa": {},
+ "fara_format": [],
+ "oprite_la_limita": [],
+ "refuzuri": 0,
+ "schema_nerespectata": [],
+ "cel_mai_lung": {
+  "id_rulare": "PW6-ASKV-r1",
+  "tokeni_iesire": 244
+ },
+ "limita_propusa": 488,
+ "limita_actuala": 1000,
+ "durata_s": {
+  "max": 4.806,
+  "medie": 2.072
+ },
+ "cost_max_pe_celula": {
+  "ARKV": 0.004146,
+  "ASGN": 0.003854,
+  "ASKN": 0.004378,
+  "BSKN": 0.00457,
+  "ARGN": 0.004312,
+  "BRGN": 0.00438,
+  "BRKN": 0.004428,
+  "ASKV": 0.004648,
+  "BSGN": 0.004354,
+  "ARKN": 0.003884,
+  "BSKV": 0.004746,
+  "BRKV": 0.004702
+ },
+ "proiectie_principal": {
+  "total": 22.6377,
+  "pe_celula": {
+   "ASKN": 1.8913,
+   "ASGN": 1.6649,
+   "ARKN": 1.6779,
+   "ARGN": 1.8628,
+   "BSKN": 1.9742,
+   "BSGN": 1.8809,
+   "BRKN": 1.9129,
+   "BRGN": 1.8922,
+   "ASKV": 2.0079,
+   "ARKV": 1.7911,
+   "BSKV": 2.0503,
+   "BRKV": 2.0313
+  },
+  "fara_observatie": []
+ },
+ "cost_maxim_absolut_principal": 44.42,
+ "caractere_pe_token_minim": 2.428,
+ "plafon_minim_principal": 56.0,
+ "plafon_principal": 30.0,
+ "sold_faza": {
+  "cunoscut": 0.553132,
+  "apeluri_incerte": 0,
+  "rezervat_incert": 0,
+  "total": 0.553132
+ },
+ "texte_schimbate_dupa_pilot": [],
+ "schimbari_mari_fata_de_pilot": [],
+ "porti": {
+  "validitate": [],
+  "plafon": [],
+  "decizie_plafon": "continua"
+ },
+ "poarta_salvata": {
+  "ora_utc": "2026-12-14T18:59:33+00:00",
+  "semnale_validitate_initiale": [],
+  "plafon": [],
+  "decizie_plafon": "continua",
+  "oprire": false
+ }
+}
