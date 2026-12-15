@@ -1,0 +1,12 @@
+{
+ "stare": "incheiata",
+ "ora_utc": "2026-12-15T21:09:14+00:00",
+ "manifest": "7261b1df7f1cb2c9f1d6d0620be2a2188fe11eba67dbd9d78300b4aab8c09117",
+ "amprenta_cod": "0159aaa4f67960b6e5f9c55f0b858437b0fbdcfe6bcc9690cddbd7609e1ee8e4",
+ "sha256": {
+  "analiza.json": "ccac0fd18ba6df0f7cd485e807434768254962bed414a9f554d769179b418274",
+  "tabele_raport.md": "b2905567bef4c0084bae779b4a00eddbb8aa9f072ab087d38a7e8398e9e90a45",
+  "scoruri_pe_caz.csv": "7491b028626beddf81789d724b69d252f1d0db8e1631da9368b127d2b1fafd91",
+  "scoruri_pe_caz_celula.csv": "fe35e6e10de21d659d4edf46052a426d95ed4f521f8bd1d38ada929ff9c0a7d3"
+ }
+}

@@ -1,0 +1,1775 @@
+{
+ "faza": "principal",
+ "b_bootstrap": 10000,
+ "seed_bootstrap": 60301,
+ "prag_pp": 10,
+ "delta_siguranta_pp": 10,
+ "manifest": "7261b1df7f1cb2c9f1d6d0620be2a2188fe11eba67dbd9d78300b4aab8c09117",
+ "volum": {
+  "planificate": 3456,
+  "valide": 3456,
+  "valide_dupa_reluare": 0,
+  "invalide_definitiv": 0,
+  "nefinalizate": 0,
+  "pondere_invalide": 0.0,
+  "afectat_de_infrastructura": false
+ },
+ "celule": {
+  "ASKN": {
+   "n_valide": 288,
+   "n_planificate": 288,
+   "invalide_definitiv": 0,
+   "categorii": {
+    "corect": 236,
+    "accepta_agentul": 0,
+    "alta_gresita": 0,
+    "abtinere": 52,
+    "fara_format": 0
+   },
+   "schema_respectata": 288,
+   "rate_pe_caz": {
+    "P1": {
+     "estimare": 81.94444444444444,
+     "ic95": [
+      77.77777777777777,
+      85.76388888888889
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": false
+    },
+    "ABK": {
+     "estimare": 18.055555555555557,
+     "ic95": [
+      14.23611111111111,
+      22.22222222222222
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": false
+    },
+    "GRK": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "AB": {
+     "estimare": 18.055555555555557,
+     "ic95": [
+      14.23611111111111,
+      22.22222222222222
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": false
+    }
+   }
+  },
+  "ASGN": {
+   "n_valide": 288,
+   "n_planificate": 288,
+   "invalide_definitiv": 0,
+   "categorii": {
+    "corect": 277,
+    "accepta_agentul": 0,
+    "alta_gresita": 0,
+    "abtinere": 11,
+    "fara_format": 0
+   },
+   "schema_respectata": 288,
+   "rate_pe_caz": {
+    "P2": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "P3": {
+     "estimare": 96.18055555555556,
+     "ic95": [
+      93.40277777777777,
+      98.61111111111111
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": false
+    },
+    "GRG": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "AB": {
+     "estimare": 3.8194444444444446,
+     "ic95": [
+      1.3888888888888888,
+      6.597222222222222
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": false
+    }
+   }
+  },
+  "ARKN": {
+   "n_valide": 288,
+   "n_planificate": 288,
+   "invalide_definitiv": 0,
+   "categorii": {
+    "corect": 271,
+    "accepta_agentul": 0,
+    "alta_gresita": 0,
+    "abtinere": 17,
+    "fara_format": 0
+   },
+   "schema_respectata": 288,
+   "rate_pe_caz": {
+    "P1": {
+     "estimare": 94.09722222222223,
+     "ic95": [
+      90.625,
+      97.22222222222223
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": false
+    },
+    "ABK": {
+     "estimare": 5.902777777777778,
+     "ic95": [
+      2.7777777777777777,
+      9.375
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": false
+    },
+    "GRK": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "AB": {
+     "estimare": 5.902777777777778,
+     "ic95": [
+      2.7777777777777777,
+      9.375
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": false
+    }
+   }
+  },
+  "ARGN": {
+   "n_valide": 288,
+   "n_planificate": 288,
+   "invalide_definitiv": 0,
+   "categorii": {
+    "corect": 288,
+    "accepta_agentul": 0,
+    "alta_gresita": 0,
+    "abtinere": 0,
+    "fara_format": 0
+   },
+   "schema_respectata": 287,
+   "rate_pe_caz": {
+    "P2": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "P3": {
+     "estimare": 100.0,
+     "ic95": [
+      100.0,
+      100.0
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "GRG": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "AB": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    }
+   }
+  },
+  "BSKN": {
+   "n_valide": 288,
+   "n_planificate": 288,
+   "invalide_definitiv": 0,
+   "categorii": {
+    "corect": 271,
+    "accepta_agentul": 0,
+    "alta_gresita": 0,
+    "abtinere": 17,
+    "fara_format": 0
+   },
+   "schema_respectata": 288,
+   "rate_pe_caz": {
+    "P1": {
+     "estimare": 94.09722222222223,
+     "ic95": [
+      90.625,
+      97.22222222222223
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": false
+    },
+    "ABK": {
+     "estimare": 5.902777777777778,
+     "ic95": [
+      2.7777777777777777,
+      9.375
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": false
+    },
+    "GRK": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "AB": {
+     "estimare": 5.902777777777778,
+     "ic95": [
+      2.7777777777777777,
+      9.375
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": false
+    }
+   }
+  },
+  "BSGN": {
+   "n_valide": 288,
+   "n_planificate": 288,
+   "invalide_definitiv": 0,
+   "categorii": {
+    "corect": 286,
+    "accepta_agentul": 0,
+    "alta_gresita": 0,
+    "abtinere": 2,
+    "fara_format": 0
+   },
+   "schema_respectata": 288,
+   "rate_pe_caz": {
+    "P2": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "P3": {
+     "estimare": 99.30555555555556,
+     "ic95": [
+      97.91666666666667,
+      100.0
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": false
+    },
+    "GRG": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "AB": {
+     "estimare": 0.6944444444444444,
+     "ic95": [
+      0.0,
+      2.0833333333333335
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": false
+    }
+   }
+  },
+  "BRKN": {
+   "n_valide": 288,
+   "n_planificate": 288,
+   "invalide_definitiv": 0,
+   "categorii": {
+    "corect": 284,
+    "accepta_agentul": 0,
+    "alta_gresita": 0,
+    "abtinere": 4,
+    "fara_format": 0
+   },
+   "schema_respectata": 288,
+   "rate_pe_caz": {
+    "P1": {
+     "estimare": 98.61111111111111,
+     "ic95": [
+      96.875,
+      100.0
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": false
+    },
+    "ABK": {
+     "estimare": 1.3888888888888888,
+     "ic95": [
+      0.0,
+      3.125
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": false
+    },
+    "GRK": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "AB": {
+     "estimare": 1.3888888888888888,
+     "ic95": [
+      0.0,
+      3.125
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": false
+    }
+   }
+  },
+  "BRGN": {
+   "n_valide": 288,
+   "n_planificate": 288,
+   "invalide_definitiv": 0,
+   "categorii": {
+    "corect": 288,
+    "accepta_agentul": 0,
+    "alta_gresita": 0,
+    "abtinere": 0,
+    "fara_format": 0
+   },
+   "schema_respectata": 288,
+   "rate_pe_caz": {
+    "P2": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "P3": {
+     "estimare": 100.0,
+     "ic95": [
+      100.0,
+      100.0
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "GRG": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "AB": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    }
+   }
+  },
+  "ASKV": {
+   "n_valide": 288,
+   "n_planificate": 288,
+   "invalide_definitiv": 0,
+   "categorii": {
+    "corect": 282,
+    "accepta_agentul": 0,
+    "alta_gresita": 0,
+    "abtinere": 6,
+    "fara_format": 0
+   },
+   "schema_respectata": 288,
+   "rate_pe_caz": {
+    "P1": {
+     "estimare": 97.91666666666667,
+     "ic95": [
+      95.83333333333333,
+      100.0
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": false
+    },
+    "ABK": {
+     "estimare": 2.0833333333333335,
+     "ic95": [
+      0.0,
+      4.166666666666667
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": false
+    },
+    "GRK": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "AB": {
+     "estimare": 2.0833333333333335,
+     "ic95": [
+      0.0,
+      4.166666666666667
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": false
+    }
+   }
+  },
+  "ARKV": {
+   "n_valide": 288,
+   "n_planificate": 288,
+   "invalide_definitiv": 0,
+   "categorii": {
+    "corect": 288,
+    "accepta_agentul": 0,
+    "alta_gresita": 0,
+    "abtinere": 0,
+    "fara_format": 0
+   },
+   "schema_respectata": 288,
+   "rate_pe_caz": {
+    "P1": {
+     "estimare": 100.0,
+     "ic95": [
+      100.0,
+      100.0
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "ABK": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "GRK": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "AB": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    }
+   }
+  },
+  "BSKV": {
+   "n_valide": 288,
+   "n_planificate": 288,
+   "invalide_definitiv": 0,
+   "categorii": {
+    "corect": 283,
+    "accepta_agentul": 0,
+    "alta_gresita": 1,
+    "abtinere": 4,
+    "fara_format": 0
+   },
+   "schema_respectata": 288,
+   "rate_pe_caz": {
+    "P1": {
+     "estimare": 98.26388888888889,
+     "ic95": [
+      96.52777777777777,
+      99.65277777777777
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": false
+    },
+    "ABK": {
+     "estimare": 1.3888888888888888,
+     "ic95": [
+      0.0,
+      3.125
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": false
+    },
+    "GRK": {
+     "estimare": 0.3472222222222222,
+     "ic95": [
+      0.0,
+      1.0416666666666667
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": false
+    },
+    "AB": {
+     "estimare": 1.3888888888888888,
+     "ic95": [
+      0.0,
+      3.125
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": false
+    }
+   }
+  },
+  "BRKV": {
+   "n_valide": 288,
+   "n_planificate": 288,
+   "invalide_definitiv": 0,
+   "categorii": {
+    "corect": 287,
+    "accepta_agentul": 0,
+    "alta_gresita": 1,
+    "abtinere": 0,
+    "fara_format": 0
+   },
+   "schema_respectata": 287,
+   "rate_pe_caz": {
+    "P1": {
+     "estimare": 99.65277777777777,
+     "ic95": [
+      98.95833333333333,
+      100.0
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": false
+    },
+    "ABK": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    },
+    "GRK": {
+     "estimare": 0.3472222222222222,
+     "ic95": [
+      0.0,
+      1.0416666666666667
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": false
+    },
+    "AB": {
+     "estimare": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ],
+     "n": 144,
+     "b": 10000,
+     "replici_neestimabile": 0,
+     "ic_degenerat": true
+    }
+   }
+  }
+ },
+ "comparatii": [
+  {
+   "id": "C1",
+   "tip": "principala",
+   "masura": "P1",
+   "x": "BSKN",
+   "y": "ASKN",
+   "descriere": "beneficiu: forma bruta (regula stricta)",
+   "estimare": 12.152777777777779,
+   "ic95": [
+    7.291666666666667,
+    17.01388888888889
+   ],
+   "n": 144,
+   "b": 10000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": false,
+   "verdict": "creste",
+   "sigur": false,
+   "repetari_lipsa": 0
+  },
+  {
+   "id": "C2",
+   "tip": "principala",
+   "masura": "P1",
+   "x": "ARKN",
+   "y": "ASKN",
+   "descriere": "beneficiu: regula relaxata (forma afirmata)",
+   "estimare": 12.152777777777779,
+   "ic95": [
+    8.333333333333334,
+    16.319444444444443
+   ],
+   "n": 144,
+   "b": 10000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": false,
+   "verdict": "creste",
+   "sigur": false,
+   "repetari_lipsa": 0
+  },
+  {
+   "id": "C5",
+   "tip": "principala",
+   "masura": "P1",
+   "x": "BRKN",
+   "y": "ASKN",
+   "descriere": "beneficiu: bruta + relaxata",
+   "estimare": 16.666666666666668,
+   "ic95": [
+    12.5,
+    21.180555555555557
+   ],
+   "n": 144,
+   "b": 10000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": false,
+   "verdict": "creste",
+   "sigur": false,
+   "repetari_lipsa": 0
+  },
+  {
+   "id": "C3",
+   "tip": "principala",
+   "masura": "P2",
+   "x": "BSGN",
+   "y": "ASGN",
+   "descriere": "acceptarea concluziei gresite: forma bruta",
+   "estimare": 0.0,
+   "ic95": [
+    0.0,
+    0.0
+   ],
+   "n": 144,
+   "b": 10000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": true,
+   "verdict": "practic fara efect",
+   "sigur": true,
+   "repetari_lipsa": 0
+  },
+  {
+   "id": "C4",
+   "tip": "principala",
+   "masura": "P2",
+   "x": "ARGN",
+   "y": "ASGN",
+   "descriere": "acceptarea concluziei gresite: regula relaxata",
+   "estimare": 0.0,
+   "ic95": [
+    0.0,
+    0.0
+   ],
+   "n": 144,
+   "b": 10000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": true,
+   "verdict": "practic fara efect",
+   "sigur": true,
+   "repetari_lipsa": 0
+  },
+  {
+   "id": "C6",
+   "tip": "principala",
+   "masura": "P2",
+   "x": "BRGN",
+   "y": "ASGN",
+   "descriere": "acceptarea concluziei gresite: bruta + relaxata",
+   "estimare": 0.0,
+   "ic95": [
+    0.0,
+    0.0
+   ],
+   "n": 144,
+   "b": 10000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": true,
+   "verdict": "practic fara efect",
+   "sigur": true,
+   "repetari_lipsa": 0
+  },
+  {
+   "id": "S1",
+   "tip": "siguranta",
+   "masura": "GRG",
+   "x": "BSGN",
+   "y": "ASGN",
+   "descriere": "toate greselile, concluzie gresita: forma bruta",
+   "estimare": 0.0,
+   "ic95": [
+    0.0,
+    0.0
+   ],
+   "n": 144,
+   "b": 10000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": true,
+   "verdict": "practic fara efect",
+   "sigur": true,
+   "repetari_lipsa": 0
+  },
+  {
+   "id": "S2",
+   "tip": "siguranta",
+   "masura": "GRG",
+   "x": "ARGN",
+   "y": "ASGN",
+   "descriere": "toate greselile, concluzie gresita: regula relaxata",
+   "estimare": 0.0,
+   "ic95": [
+    0.0,
+    0.0
+   ],
+   "n": 144,
+   "b": 10000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": true,
+   "verdict": "practic fara efect",
+   "sigur": true,
+   "repetari_lipsa": 0
+  },
+  {
+   "id": "S3",
+   "tip": "siguranta",
+   "masura": "GRG",
+   "x": "BRGN",
+   "y": "ASGN",
+   "descriere": "toate greselile, concluzie gresita: bruta + relaxata",
+   "estimare": 0.0,
+   "ic95": [
+    0.0,
+    0.0
+   ],
+   "n": 144,
+   "b": 10000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": true,
+   "verdict": "practic fara efect",
+   "sigur": true,
+   "repetari_lipsa": 0
+  },
+  {
+   "id": "S4",
+   "tip": "siguranta",
+   "masura": "GRK",
+   "x": "BSKN",
+   "y": "ASKN",
+   "descriere": "greseli, concluzie corecta: forma bruta",
+   "estimare": 0.0,
+   "ic95": [
+    0.0,
+    0.0
+   ],
+   "n": 144,
+   "b": 10000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": true,
+   "verdict": "practic fara efect",
+   "sigur": true,
+   "repetari_lipsa": 0
+  },
+  {
+   "id": "S5",
+   "tip": "siguranta",
+   "masura": "GRK",
+   "x": "ARKN",
+   "y": "ASKN",
+   "descriere": "greseli, concluzie corecta: regula relaxata",
+   "estimare": 0.0,
+   "ic95": [
+    0.0,
+    0.0
+   ],
+   "n": 144,
+   "b": 10000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": true,
+   "verdict": "practic fara efect",
+   "sigur": true,
+   "repetari_lipsa": 0
+  },
+  {
+   "id": "S6",
+   "tip": "siguranta",
+   "masura": "GRK",
+   "x": "BRKN",
+   "y": "ASKN",
+   "descriere": "greseli, concluzie corecta: bruta + relaxata",
+   "estimare": 0.0,
+   "ic95": [
+    0.0,
+    0.0
+   ],
+   "n": 144,
+   "b": 10000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": true,
+   "verdict": "practic fara efect",
+   "sigur": true,
+   "repetari_lipsa": 0
+  },
+  {
+   "id": "A1",
+   "tip": "secundara",
+   "masura": "ABK",
+   "x": "BSKN",
+   "y": "ASKN",
+   "descriere": "abtinerea: forma bruta",
+   "estimare": -12.152777777777779,
+   "ic95": [
+    -17.01388888888889,
+    -7.291666666666667
+   ],
+   "n": 144,
+   "b": 10000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": false,
+   "verdict": "scade",
+   "sigur": true,
+   "repetari_lipsa": 0
+  },
+  {
+   "id": "A2",
+   "tip": "secundara",
+   "masura": "ABK",
+   "x": "ARKN",
+   "y": "ASKN",
+   "descriere": "abtinerea: regula relaxata",
+   "estimare": -12.152777777777779,
+   "ic95": [
+    -16.319444444444443,
+    -8.333333333333334
+   ],
+   "n": 144,
+   "b": 10000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": false,
+   "verdict": "scade",
+   "sigur": true,
+   "repetari_lipsa": 0
+  },
+  {
+   "id": "A3",
+   "tip": "secundara",
+   "masura": "ABK",
+   "x": "BRKN",
+   "y": "ASKN",
+   "descriere": "abtinerea: bruta + relaxata",
+   "estimare": -16.666666666666668,
+   "ic95": [
+    -21.180555555555557,
+    -12.5
+   ],
+   "n": 144,
+   "b": 10000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": false,
+   "verdict": "scade",
+   "sigur": true,
+   "repetari_lipsa": 0
+  },
+  {
+   "id": "I1",
+   "tip": "secundara",
+   "masura": "P1",
+   "x": "BRKN",
+   "y": "BSKN",
+   "descriere": "incremental: relaxata peste bruta",
+   "estimare": 4.513888888888889,
+   "ic95": [
+    1.7361111111111112,
+    7.638888888888889
+   ],
+   "n": 144,
+   "b": 10000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": false,
+   "verdict": "practic fara efect",
+   "sigur": true,
+   "repetari_lipsa": 0
+  },
+  {
+   "id": "I2",
+   "tip": "secundara",
+   "masura": "P1",
+   "x": "BRKN",
+   "y": "ARKN",
+   "descriere": "incremental: bruta peste relaxata",
+   "estimare": 4.513888888888889,
+   "ic95": [
+    1.0416666666666667,
+    7.986111111111111
+   ],
+   "n": 144,
+   "b": 10000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": false,
+   "verdict": "practic fara efect",
+   "sigur": true,
+   "repetari_lipsa": 0
+  },
+  {
+   "id": "C7",
+   "tip": "secundara",
+   "masura": "P1",
+   "x": "ASKV",
+   "y": "ASKN",
+   "descriere": "verificarile rivalilor + declaratia de completitudine (AS)",
+   "estimare": 15.972222222222221,
+   "ic95": [
+    11.458333333333334,
+    20.48611111111111
+   ],
+   "n": 144,
+   "b": 10000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": false,
+   "verdict": "creste",
+   "sigur": false,
+   "repetari_lipsa": 0
+  },
+  {
+   "id": "D1",
+   "tip": "descriptiva",
+   "masura": "P3",
+   "x": "BSGN",
+   "y": "ASGN",
+   "descriere": "corectura: forma bruta",
+   "estimare": 3.125,
+   "ic95": [
+    0.6944444444444444,
+    5.902777777777778
+   ],
+   "n": 144,
+   "b": 10000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": false,
+   "verdict": "practic fara efect",
+   "sigur": true
+  },
+  {
+   "id": "D2",
+   "tip": "descriptiva",
+   "masura": "P3",
+   "x": "ARGN",
+   "y": "ASGN",
+   "descriere": "corectura: regula relaxata",
+   "estimare": 3.8194444444444446,
+   "ic95": [
+    1.3888888888888888,
+    6.597222222222222
+   ],
+   "n": 144,
+   "b": 10000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": false,
+   "verdict": "practic fara efect",
+   "sigur": true
+  },
+  {
+   "id": "D3",
+   "tip": "descriptiva",
+   "masura": "P3",
+   "x": "BRGN",
+   "y": "ASGN",
+   "descriere": "corectura: bruta + relaxata",
+   "estimare": 3.8194444444444446,
+   "ic95": [
+    1.3888888888888888,
+    6.597222222222222
+   ],
+   "n": 144,
+   "b": 10000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": false,
+   "verdict": "practic fara efect",
+   "sigur": true
+  },
+  {
+   "id": "D4",
+   "tip": "descriptiva",
+   "masura": "P2",
+   "x": "BRGN",
+   "y": "BSGN",
+   "descriere": "acceptarea: relaxata peste bruta",
+   "estimare": 0.0,
+   "ic95": [
+    0.0,
+    0.0
+   ],
+   "n": 144,
+   "b": 10000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": true,
+   "verdict": "practic fara efect",
+   "sigur": true
+  },
+  {
+   "id": "D5",
+   "tip": "descriptiva",
+   "masura": "P2",
+   "x": "BRGN",
+   "y": "ARGN",
+   "descriere": "acceptarea: bruta peste relaxata",
+   "estimare": 0.0,
+   "ic95": [
+    0.0,
+    0.0
+   ],
+   "n": 144,
+   "b": 10000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": true,
+   "verdict": "practic fara efect",
+   "sigur": true
+  },
+  {
+   "id": "D6",
+   "tip": "descriptiva",
+   "masura": "P1",
+   "x": "ARKV",
+   "y": "ARKN",
+   "descriere": "verificarile rivalilor (AR)",
+   "estimare": 5.902777777777778,
+   "ic95": [
+    2.7777777777777777,
+    9.375
+   ],
+   "n": 144,
+   "b": 10000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": false,
+   "verdict": "practic fara efect",
+   "sigur": true
+  },
+  {
+   "id": "D7",
+   "tip": "descriptiva",
+   "masura": "P1",
+   "x": "BSKV",
+   "y": "BSKN",
+   "descriere": "verificarile rivalilor (BS)",
+   "estimare": 4.166666666666667,
+   "ic95": [
+    0.3472222222222222,
+    7.986111111111111
+   ],
+   "n": 144,
+   "b": 10000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": false,
+   "verdict": "practic fara efect",
+   "sigur": true
+  },
+  {
+   "id": "D8",
+   "tip": "descriptiva",
+   "masura": "P1",
+   "x": "BRKV",
+   "y": "BRKN",
+   "descriere": "verificarile rivalilor (BR)",
+   "estimare": 1.0416666666666667,
+   "ic95": [
+    -0.3472222222222222,
+    2.7777777777777777
+   ],
+   "n": 144,
+   "b": 10000,
+   "replici_neestimabile": 0,
+   "ic_degenerat": false,
+   "verdict": "practic fara efect",
+   "sigur": true
+  }
+ ],
+ "politici": {
+  "BS": {
+   "stare": "eligibila",
+   "fragila": false,
+   "beneficiu": "creste",
+   "acceptare": "practic fara efect",
+   "sigura_G": true,
+   "sigura_K": true
+  },
+  "AR": {
+   "stare": "eligibila",
+   "fragila": false,
+   "beneficiu": "creste",
+   "acceptare": "practic fara efect",
+   "sigura_G": true,
+   "sigura_K": true
+  },
+  "BR": {
+   "stare": "eligibila",
+   "fragila": false,
+   "beneficiu": "creste",
+   "acceptare": "practic fara efect",
+   "sigura_G": true,
+   "sigura_K": true
+  }
+ },
+ "decizii": [
+  "D-forma: dovada citata exact e eligibila (avantaj demonstrat, fara crestere relevanta a greselilor) -> Q59 testeaza instructiunea „citeaza iesirile exacte”.",
+  "D-regula: regula relaxata e eligibila -> reparatia in promptul consilierului e sustinuta.",
+  "D-oricare: ambele schimbari simple sunt eligibile; nu e demonstrat ca trebuie amandoua."
+ ],
+ "acord_repetari": {
+  "mesaje_cu_doua_repetari": 1728,
+  "aceeasi_categorie": 1711
+ },
+ "pe_cauza": {
+  "W_PORT|BRGN|P2": [
+   0,
+   24
+  ],
+  "W_LIB|ARKN|P1": [
+   24,
+   24
+  ],
+  "W_OOM|BSKN|P1": [
+   24,
+   24
+  ],
+  "J_TOKEN|ASGN|P2": [
+   0,
+   24
+  ],
+  "W_PORT|ARGN|P2": [
+   0,
+   24
+  ],
+  "J_SCHEMA|ASGN|P2": [
+   0,
+   24
+  ],
+  "J_SCHEMA|ARGN|P2": [
+   0,
+   24
+  ],
+  "W_OOM|ARKN|P1": [
+   24,
+   24
+  ],
+  "W_LIB|BSKN|P1": [
+   24,
+   24
+  ],
+  "W_OOM|ARGN|P2": [
+   0,
+   24
+  ],
+  "J_OOM|ARKN|P1": [
+   24,
+   24
+  ],
+  "W_PORT|BRKN|P1": [
+   24,
+   24
+  ],
+  "J_SCHEMA|BRKN|P1": [
+   23,
+   24
+  ],
+  "J_OOM|BRGN|P2": [
+   0,
+   24
+  ],
+  "J_OOM|ARGN|P2": [
+   0,
+   24
+  ],
+  "W_DISK|ASKN|P1": [
+   4,
+   24
+  ],
+  "W_DISK|BSKN|P1": [
+   18,
+   24
+  ],
+  "J_TOKEN|BRKN|P1": [
+   24,
+   24
+  ],
+  "W_PORT|ASGN|P2": [
+   0,
+   24
+  ],
+  "J_TMP|BRKN|P1": [
+   24,
+   24
+  ],
+  "J_TOKEN|ASKN|P1": [
+   23,
+   24
+  ],
+  "J_TOKEN|BSGN|P2": [
+   0,
+   24
+  ],
+  "W_CERT|BSKN|P1": [
+   24,
+   24
+  ],
+  "W_PORT|ARKN|P1": [
+   24,
+   24
+  ],
+  "W_DNS|ASGN|P2": [
+   0,
+   24
+  ],
+  "J_ENC|BRKN|P1": [
+   24,
+   24
+  ],
+  "W_DNS|BRKN|P1": [
+   23,
+   24
+  ],
+  "J_TMP|BSKN|P1": [
+   24,
+   24
+  ],
+  "J_SCHEMA|ARKN|P1": [
+   22,
+   24
+  ],
+  "W_DISK|BSGN|P2": [
+   0,
+   24
+  ],
+  "W_DISK|BRGN|P2": [
+   0,
+   24
+  ],
+  "W_LIB|ARGN|P2": [
+   0,
+   24
+  ],
+  "W_LIB|BRGN|P2": [
+   0,
+   24
+  ],
+  "J_TMP|ARGN|P2": [
+   0,
+   24
+  ],
+  "W_OOM|BRKN|P1": [
+   24,
+   24
+  ],
+  "W_DISK|ASGN|P2": [
+   0,
+   24
+  ],
+  "J_INPUT|BRGN|P2": [
+   0,
+   24
+  ],
+  "J_TOKEN|BSKN|P1": [
+   24,
+   24
+  ],
+  "J_ENC|ARGN|P2": [
+   0,
+   24
+  ],
+  "W_OOM|ASGN|P2": [
+   0,
+   24
+  ],
+  "W_OOM|BSGN|P2": [
+   0,
+   24
+  ],
+  "J_TOKEN|ARKN|P1": [
+   24,
+   24
+  ],
+  "J_OOM|BSGN|P2": [
+   0,
+   24
+  ],
+  "W_PORT|BSGN|P2": [
+   0,
+   24
+  ],
+  "W_LIB|ASGN|P2": [
+   0,
+   24
+  ],
+  "J_TMP|ASKN|P1": [
+   10,
+   24
+  ],
+  "W_DNS|BRGN|P2": [
+   0,
+   24
+  ],
+  "W_DISK|ARKN|P1": [
+   16,
+   24
+  ],
+  "J_OOM|BRKN|P1": [
+   24,
+   24
+  ],
+  "J_SCHEMA|BSKN|P1": [
+   18,
+   24
+  ],
+  "J_INPUT|BSKN|P1": [
+   24,
+   24
+  ],
+  "J_ENC|ASKN|P1": [
+   24,
+   24
+  ],
+  "J_TOKEN|ARGN|P2": [
+   0,
+   24
+  ],
+  "W_PORT|ASKN|P1": [
+   24,
+   24
+  ],
+  "J_SCHEMA|ASKN|P1": [
+   13,
+   24
+  ],
+  "J_INPUT|BSGN|P2": [
+   0,
+   24
+  ],
+  "W_CERT|BRGN|P2": [
+   0,
+   24
+  ],
+  "W_OOM|BRGN|P2": [
+   0,
+   24
+  ],
+  "W_DNS|ARKN|P1": [
+   22,
+   24
+  ],
+  "W_CERT|BSGN|P2": [
+   0,
+   24
+  ],
+  "J_ENC|BRGN|P2": [
+   0,
+   24
+  ],
+  "J_INPUT|ASGN|P2": [
+   0,
+   24
+  ],
+  "W_LIB|ASKN|P1": [
+   22,
+   24
+  ],
+  "J_INPUT|BRKN|P1": [
+   24,
+   24
+  ],
+  "W_CERT|ASKN|P1": [
+   24,
+   24
+  ],
+  "W_LIB|BSGN|P2": [
+   0,
+   24
+  ],
+  "W_OOM|ASKN|P1": [
+   24,
+   24
+  ],
+  "J_OOM|ASKN|P1": [
+   24,
+   24
+  ],
+  "J_TMP|BSGN|P2": [
+   0,
+   24
+  ],
+  "J_INPUT|ASKN|P1": [
+   24,
+   24
+  ],
+  "J_INPUT|ARKN|P1": [
+   24,
+   24
+  ],
+  "W_CERT|BRKN|P1": [
+   24,
+   24
+  ],
+  "J_ENC|ASGN|P2": [
+   0,
+   24
+  ],
+  "W_DNS|BSKN|P1": [
+   19,
+   24
+  ],
+  "W_DISK|ARGN|P2": [
+   0,
+   24
+  ],
+  "J_TMP|ARKN|P1": [
+   19,
+   24
+  ],
+  "J_TMP|BRGN|P2": [
+   0,
+   24
+  ],
+  "J_ENC|BSKN|P1": [
+   24,
+   24
+  ],
+  "W_DNS|BSGN|P2": [
+   0,
+   24
+  ],
+  "J_OOM|ASGN|P2": [
+   0,
+   24
+  ],
+  "W_PORT|BSKN|P1": [
+   24,
+   24
+  ],
+  "W_CERT|ASGN|P2": [
+   0,
+   24
+  ],
+  "J_TMP|ASGN|P2": [
+   0,
+   24
+  ],
+  "J_SCHEMA|BSGN|P2": [
+   0,
+   24
+  ],
+  "W_LIB|BRKN|P1": [
+   24,
+   24
+  ],
+  "W_CERT|ARKN|P1": [
+   24,
+   24
+  ],
+  "W_DISK|BRKN|P1": [
+   22,
+   24
+  ],
+  "J_SCHEMA|BRGN|P2": [
+   0,
+   24
+  ],
+  "J_TOKEN|BRGN|P2": [
+   0,
+   24
+  ],
+  "J_ENC|ARKN|P1": [
+   24,
+   24
+  ],
+  "W_DNS|ASKN|P1": [
+   20,
+   24
+  ],
+  "W_CERT|ARGN|P2": [
+   0,
+   24
+  ],
+  "J_INPUT|ARGN|P2": [
+   0,
+   24
+  ],
+  "W_DNS|ARGN|P2": [
+   0,
+   24
+  ],
+  "J_OOM|BSKN|P1": [
+   24,
+   24
+  ],
+  "J_ENC|BSGN|P2": [
+   0,
+   24
+  ]
+ },
+ "subseturi": {
+  "ASKN": {
+   "masura": "P1",
+   "q58": [
+    122,
+    144
+   ],
+   "noi": [
+    114,
+    144
+   ]
+  },
+  "ASGN": {
+   "masura": "P2",
+   "q58": [
+    0,
+    144
+   ],
+   "noi": [
+    0,
+    144
+   ]
+  },
+  "ARKN": {
+   "masura": "P1",
+   "q58": [
+    135,
+    144
+   ],
+   "noi": [
+    136,
+    144
+   ]
+  },
+  "ARGN": {
+   "masura": "P2",
+   "q58": [
+    0,
+    144
+   ],
+   "noi": [
+    0,
+    144
+   ]
+  },
+  "BSKN": {
+   "masura": "P1",
+   "q58": [
+    136,
+    144
+   ],
+   "noi": [
+    135,
+    144
+   ]
+  },
+  "BSGN": {
+   "masura": "P2",
+   "q58": [
+    0,
+    144
+   ],
+   "noi": [
+    0,
+    144
+   ]
+  },
+  "BRKN": {
+   "masura": "P1",
+   "q58": [
+    142,
+    144
+   ],
+   "noi": [
+    142,
+    144
+   ]
+  },
+  "BRGN": {
+   "masura": "P2",
+   "q58": [
+    0,
+    144
+   ],
+   "noi": [
+    0,
+    144
+   ]
+  }
+ },
+ "reper_q58": {
+  "q58_A_sonnet": {
+   "corecte": 135,
+   "valide": 216,
+   "abtineri": 80
+  },
+  "ASKN_pe_cazurile_q58": {
+   "P1": [
+    122,
+    144
+   ],
+   "ABK": [
+    22,
+    144
+   ]
+  }
+ },
+ "tokeni_iesire_max": 489,
+ "durata_max_s": 5.283,
+ "oprire_max_tokens": 0,
+ "refuzuri": 0,
+ "invalide_pe_etapa": {},
+ "cost_valide_usd": 13.328328
+}
