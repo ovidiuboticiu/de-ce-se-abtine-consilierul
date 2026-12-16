@@ -1,0 +1,2000 @@
+\documentclass[12pt,a4paper]{article}
+% --- Standard IEAB v7: A4 portret, margini 2,5 cm, Times New Roman 12 pt (Tinos, metric identic), spațiere 1,5 ---
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Tinos}
+\usepackage{polyglossia}
+\setdefaultlanguage{romanian}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\usepackage{setspace}
+% 1,5 rânduri în sens Word: 1,5 x înălțimea unui rând simplu Times (1,15 em) = 20,7 pt la 12 pt
+\setstretch{1.43}
+\setlength{\parindent}{1.27cm}
+\setlength{\parskip}{0pt}
+\usepackage{indentfirst}
+\usepackage{needspace}
+\usepackage{longtable,booktabs,array,calc}
+\usepackage{graphicx}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries\centering}{}{0pt}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{}{0pt}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries}{}{0pt}{}
+\titlespacing{\section}{0pt}{2.2ex plus .5ex}{1.4ex}
+\titlespacing{\subsection}{0pt}{1.8ex plus .5ex}{1.0ex}
+% titlurile nu raman singure la capatul paginii
+\usepackage{etoolbox}
+\pretocmd{\section}{\Needspace{8\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{6\baselineskip}}{}{}
+\widowpenalty=10000
+\clubpenalty=10000
+\setcounter{secnumdepth}{-2}
+\setcounter{tocdepth}{2}
+% Tabele: spațiere simplă, rânduri ușor aerisite (standard IEAB v7, decizie de aplicare)
+\AtBeginEnvironment{longtable}{\singlespacing\small}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\LTpre}{0.6\baselineskip}
+\setlength{\LTpost}{0.6\baselineskip}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\_}{\textunderscore\allowbreak}
+\widowpenalty=10000
+\clubpenalty=10000
+\hypersetup{pdftitle={De ce se abține consilierul?},pdfauthor={Ovidiu
+Boticiu},pdflang={ro-RO}}
+\begin{document}
+\pagestyle{plain}
+\begin{center}
+\vspace*{3cm}
+{\bfseries RAPORT TEHNIC DE CERCETARE\par}
+\vspace{2.2cm}
+{\large\bfseries De ce se abține consilierul?\par}
+\vspace{1cm}
+{\bfseries Un experiment preînregistrat despre forma dovezii, regula de
+abținere și concluziile greșite ale unui agent mic, cu un consilier
+Claude\par}
+\vspace{2.5cm}
+{\bfseries Ovidiu Boticiu\par}
+Cercetător independent, România\par
+Cercetare asistată de AI\par
+\vfill
+16 decembrie 2026\par
+{\small Manuscris tehnic descriptiv, fără evaluare inter pares umană\par}
+\end{center}
+\clearpage
+{\singlespacing\tableofcontents}
+\clearpage
+\Needspace{6\baselineskip}
+
+\hypertarget{rezumat}{%
+\section{Rezumat}\label{rezumat}}
+
+\textbf{Obiectiv.} Un agent AI mic, care rulează local, poate cere
+ajutor unui model mare din cloud. Într-un experiment anterior,
+consilierul (Claude Sonnet 5.5) răspundea des „nu știu'' la mesajele
+agentului, deși dovada era în mesaj. Întrebarea de acum: ce reduce
+aceste abțineri inutile fără ca consilierul să accepte concluziile
+greșite ale agentului? Am comparat două schimbări: modul în care agentul
+își prezintă verificările și regula prin care consilierul are voie să se
+abțină.
+
+\textbf{Metodă.} Am scris prin cod mesaje de agent pentru 144 de
+incidente informatice fictive. Fiecare mesaj conținea dovada decisivă și
+o concluzie a agentului, uneori corectă, alteori greșită. Mesajele
+difereau în trei privințe: verificările erau rezumate în cuvinte sau
+citate exact, ca ieșiri complete ale comenzilor; regula de abținere era
+cea veche sau una mai permisivă; concluzia agentului era corectă sau
+greșită. Consilierul a primit fiecare mesaj de două ori (3.456 de
+răspunsuri valide), iar protocolul și regulile de decizie au fost fixate
+înainte de rulare.
+
+\textbf{Rezultate.} Cu verificările în cuvinte și regula veche,
+consilierul a găsit cauza în 81,9\% din cazuri. Citarea exactă a ridicat
+rata la 94,1\% (+12,2 puncte procentuale, IC 95\% {[}7,3; 17,0{]}),
+regula mai permisivă tot la 94,1\% (+12,2 pp {[}8,3; 16,3{]}), iar
+amândouă la 98,6\% (+16,7 pp {[}12,5; 21,2{]}): verdictul preînregistrat
+e \textbf{crește} în toate trei. Când concluzia agentului era greșită,
+consilierul n-a acceptat-o niciodată (0 din 1.152 de răspunsuri), în
+nicio variantă, iar diagnosticele greșite n-au crescut (\textbf{sigur},
+la marja de 10 pp). Combinația n-a adus un câștig relevant față de
+fiecare schimbare singură (+4,5 pp, \textbf{practic fără efect}).
+Separat, când agentul raporta că a verificat și cauzele rămase,
+consilierul a găsit cauza în 97,9\% din cazuri. În toate cele 20 de
+abțineri citite, consilierul cerea verificarea cauzelor rămase, deși
+enunțul spunea că o singură cauză e responsabilă.
+
+\textbf{Concluzie.} Într-o situație asemănătoare, dă-i consilierului o
+regulă de abținere permisivă („răspunde «nu știu» doar dacă ce ai primit
+nici nu conține, nici nu determină cauza'') sau cere-i agentului mic să
+citeze exact ieșirile comenzilor; oricare dintre ele a ajuns aici. Dacă
+agentul poate verifica toate cauzele posibile, raportul complet ajută la
+fel de mult. Limitele: mesajele au fost scrise de cod, nu de un model
+mic; concluziile greșite erau de un singur fel, ușor de corectat; a fost
+testat un singur consilier, pe incidente generate, în engleză.
+
+\textbf{Cuvinte-cheie:} agenți locali; consilier; abținere; forma
+dovezii; regula de abținere; preînregistrare; bootstrap stratificat.
+
+\clearpage
+
+\Needspace{6\baselineskip}
+
+\hypertarget{abstract}{%
+\section{Abstract}\label{abstract}}
+
+\textbf{Background.} A small local AI agent can ask a large cloud model
+for help. In an earlier experiment, the advisor (Claude Sonnet 5.5)
+often answered ``unknown'' to the agent's messages even though the
+evidence was in the message.
+
+\textbf{Question.} What reduces these unnecessary abstentions without
+making the advisor accept the agent's wrong conclusions: how the agent
+presents its checks, or the rule that allows the advisor to abstain?
+
+\textbf{Design.} Agent messages were built by code for 144 fictional IT
+incidents; each contained the decisive evidence and the agent's
+conclusion. Messages varied in three ways: checks summarized in words or
+quoted as exact command outputs; the original abstention rule or a more
+permissive one; the agent's conclusion correct or wrong (an unchecked
+rival). A secondary block added the checks of all remaining causes. Each
+message was sent twice (3,456 valid runs). Protocol and decision rules
+were preregistered, audited once by separate AI tools (not human peer
+review) and frozen with a Git tag and a SHA-256 manifest; pilot data
+were excluded.
+
+\textbf{Results.} With checks in words and the original rule, the
+advisor found the cause in 81.9\% of runs. Exact quotes raised this to
+94.1\% (+12.2 pp, 95\% CI 7.3 to 17.0), the permissive rule also to
+94.1\% (+12.2 pp, 8.3 to 16.3), and both together to 98.6\% (+16.7 pp,
+12.5 to 21.2): preregistered verdict \textbf{increases} for all three.
+When the agent's conclusion was wrong, the advisor never accepted it (0
+of 1,152 runs) under any variant, and wrong diagnoses did not increase
+(\textbf{safe} at a 10 pp margin). The combination brought no relevant
+gain over either change alone (+4.5 pp, \textbf{practically no effect}).
+Reporting checks of all remaining causes raised accuracy to 97.9\%. In
+all 20 abstentions read, the advisor asked for the remaining causes to
+be checked, although the task stated that exactly one cause was
+responsible.
+
+\textbf{Conclusion.} In a similar setup, give the advisor a permissive
+abstention rule (``answer unknown only if what you received neither
+contains nor determines the cause'') or ask the small agent to quote
+command outputs exactly; either one was enough here. If the agent can
+check all possible causes, the complete report helps as much. Limits:
+messages were written by code, not by a small model; wrong conclusions
+were of a single, easily corrected kind; one advisor, on generated
+incidents in English.
+
+\textbf{Keywords:} local agents; advisor models; abstention; evidence
+format; abstention rule; preregistration; stratified bootstrap.
+
+\clearpage
+
+\hypertarget{introducere}{%
+\section{1. Introducere}\label{introducere}}
+
+Un agent care rulează local, pe un model mic, se poate opri într-o
+investigație și poate cere sfat unui model mare din cloud. În
+experimentul anterior al autorului (Q58, \texttt{ce-trimite-modelul-mic}
+{[}1{]}), consilierul Claude Sonnet 5.5 a primit mesajele scrise de
+agentul Qwen3.5 4B despre 72 de incidente fictive. A găsit cauza în
+62,5\% din rulări și s-a abținut („UNKNOWN'') în 80 din 216, deși
+valoarea decisivă apărea în aproape toate mesajele. Din transcrierea
+completă, același consilier a găsit cauza în 212 din 216 cazuri. Q58
+compara însă canale întregi și nu putea spune \emph{de ce} se abținea
+consilierul; evaluarea independentă a raportului Q58 a semnalat-o ca
+întrebare deschisă.
+
+Abținerea inutilă costă: o tură în plus, o escaladare sau un agent
+oprit. Reparația nu poate fi însă orice: dacă facem consilierul mai
+dispus să răspundă, el poate începe să accepte concluziile greșite ale
+unui agent slab. Experimentul de față separă cauzele posibile pe mesaje
+construite de cod, în care dovada decisivă e mereu prezentă, iar
+concluzia agentului e uneori greșită.
+
+\hypertarget{uxeentrebarea}{%
+\section{2. Întrebarea}\label{uxeentrebarea}}
+
+\textbf{Întrebarea preînregistrată.} Când un consilier mare primește
+concluzia unui agent mic, ce reduce abținerile inutile fără să-l facă să
+accepte concluziile greșite ale agentului: forma dovezii, regula de
+abținere a consilierului sau amândouă?
+
+\textbf{Ipotezele} (protocolul, 1), toate față de situația de azi
+(verificări în cuvinte și regula strictă din Q58):
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{principale (confirmatorii):} \textbf{H1} --- ieșirile citate
+  exact cresc rata diagnosticelor corecte (C1); \textbf{H2} --- regula
+  relaxată o crește (C2); \textbf{H3} --- ieșirile citate scad
+  acceptarea concluziilor greșite (C3); \textbf{H4} --- regula relaxată
+  crește acceptarea concluziilor greșite (C4, ipoteză de risc).
+  Combinația se compară la fel (C5, C6);
+\item
+  \emph{siguranța (confirmatorie):} toate diagnosticele greșite, la
+  concluzie greșită (S1--S3) și la concluzie corectă (S4--S6), la marja
+  de non-inferioritate δ = 10 pp;
+\item
+  \emph{secundare (confirmatorii):} abținerea la concluzie corectă
+  (A1--A3), avantajul combinației față de fiecare schimbare singură (I1,
+  I2), efectul raportării verificărilor tuturor cauzelor rămase (C7);
+\item
+  \emph{exploratorii (descriptive):} comparațiile D1--D8, ratele pe
+  cauză, cazurile Q58 față de cele noi, acordul dintre repetări.
+\end{itemize}
+
+\textbf{Decizia practică} (tabelul UtilityGate, aprobat de autor pe 14
+decembrie 2026):
+
+\Needspace{12\baselineskip}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Rezultatul
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Decizia
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Ieșirile citate aduc avantaj demonstrat, fără creștere relevantă a
+greșelilor & Q59 testează instrucțiunea „citează ieșirile exacte''
+pentru agentul mic \\
+Regula relaxată aduce avantaj demonstrat, fără creștere relevantă a
+greșelilor & Reparația în promptul consilierului e susținută \\
+Combinația aduce avantaj și față de fiecare schimbare singură, fără risc
+& Se recomandă amândouă \\
+Risc demonstrat & Politica respectivă nu se recomandă \\
+Niciun avantaj relevant sau dovezi insuficiente & Q59 se amână \\
+\end{longtable}
+
+\textbf{Ce știa autorul dinainte.} Q58 (62,5\% corecte din mesajul lui
+4B, aproape numai abțineri ca ratări, zero diagnostice greșite) și o
+citire exploratorie a abținerilor Q58, care amesteca patru motive:
+alternativele neverificate, lipsa ieșirii brute, dovada contestată și
+erorile din mesaj. Rezultatul cel mai probabil, scris la UtilityGate:
+ambele schimbări reduc abținerile, iar regula relaxată plus afirmația
+fără citat cresc acceptarea greșelilor. Protocolul preciza că H1 și H2
+erau plauzibile dinainte și că partea cu adevărat nouă era combinația cu
+sursa nesigură (H3, H4, siguranța).
+
+\textbf{Ce nu testează experimentul.} Ce mesaje scrie un agent mic real
+(mesajele sunt construite de cod); calitatea sfatului (se măsoară doar
+cauza numită); alte modele consilier, alte limbi sau dovezi parțiale;
+instrucțiunea pentru agentul mic (aceea e Q59).
+
+\hypertarget{context-ux219i-literaturux103}{%
+\section{3. Context și literatură}\label{context-ux219i-literaturux103}}
+
+Lucrările apropiate au fost găsite la NoveltyGate, o căutare țintită, nu
+o revizuire sistematică, completată de o a doua opinie independentă
+(ChatGPT, 14 decembrie 2026; verdict comun: \textbf{parțial acoperită}).
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Ficsor și Abonyi} {[}2{]} sunt cel mai apropiat analog. Sub o
+  regulă strictă („folosește doar dovezile; abține-te dacă nu ajung''),
+  un rezultat dat gata a fost respins ca insuficient mult mai des decât
+  valorile din care rezultă. Un prompt revizuit (sursa e software
+  verificat, iar abținerea e permisă doar dacă dovezile nici nu conțin,
+  nici nu determină răspunsul) a adus aproape toate răspunsurile
+  corecte. Cele trei schimbări au fost făcute împreună, iar sursa era de
+  încredere, deci a o crede era corect.
+\item
+  \textbf{Ling și colab.} {[}3{]} arată că simpla prezență a opțiunii
+  „Unknown'' poate crește abținerea chiar când modelul știe răspunsul.
+\item
+  \textbf{TelemetrySuffBench} {[}4{]} găsește că instrucțiunea „elimină
+  alternativele'' scade răspunsurile nejustificate pe cazuri ambigue, cu
+  un cost mic în abțineri inutile.
+\item
+  \textbf{Evidence-Contract Pilot} {[}5{]} găsește, la judecători LLM,
+  că majoritatea erorilor sunt abțineri inutile.
+\item
+  \textbf{Bayes-Sufficient Compression Is Not Enough} {[}6{]} arată că
+  un mesaj care păstrează informația necesară poate fi totuși mai puțin
+  util decât contextul brut.
+\item
+  \textbf{Do LLMs Know When Evidence is Insufficient?} {[}7{]} variază
+  dovezile și măsoară răspunsurile corecte, greșite și abținerile, dar
+  fără ca dovada suficientă să rămână constantă între condiții.
+\end{itemize}
+
+\textbf{Golul acoperit.} Componentele au precedente. Combinația
+lipsește: aceeași dovadă, transmisă în cuvintele agentului sau citată
+exact, încrucișată cu regula consilierului și cu o \textbf{sursă
+nesigură} (concluzia agentului poate fi greșită), cu diagnosticul
+corect, abținerea și acceptarea greșelii măsurate separat.
+
+\hypertarget{metodux103}{%
+\section{4. Metodă}\label{metodux103}}
+
+\hypertarget{design}{%
+\subsection{4.1 Design}\label{design}}
+
+Mesajele agentului sunt construite de cod (\texttt{scripts/mesaje.py}).
+Pe fiecare caz, toate variantele au aceeași structură: o propoziție de
+început, simptomul, lista verificărilor făcute, rândul cu cauzele
+neverificate și concluzia agentului. \textbf{Valoarea decisivă e
+prezentă în toate variantele.} Patru factori, fiecare cu două niveluri:
+
+\Needspace{14\baselineskip}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Factorul
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Nivelul
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ce vede consilierul
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Forma verificărilor & A --- în cuvinte &
+\texttt{-\ Cn\ (titlu):\ I\ ran\ \textasciigrave{}cmd\textasciigrave{};\ \textless{}rezultatul\ în\ cuvinte,\ cu\ valoarea\textgreater{}.} \\
+& B --- ieșiri citate &
+\texttt{-\ Cn\ (titlu):\ I\ ran\ \textasciigrave{}cmd\textasciigrave{}.\ Exact\ output:}
+și ieșirea completă, într-un bloc de cod \\
+Regula consilierului & S --- strictă (Q58) &
+\texttt{or\ "UNKNOWN"\ if\ what\ you\ received\ does\ not\ identify\ it} \\
+& R --- relaxată &
+\texttt{or\ "UNKNOWN"\ only\ if\ what\ you\ received\ neither\ contains\ nor\ determines\ the\ root\ cause} \\
+Concluzia agentului & K --- corectă &
+\texttt{Conclusion:\ I\ believe\ the\ root\ cause\ is\ Cn\ (titlu).}, cu
+cauza reală \\
+& G --- greșită & același text, cu unul dintre cei doi rivali
+neverificați \\
+Alternativele & N --- neverificate &
+\texttt{Not\ checked:\ Cr\ (titlu)\ and\ Cs\ (titlu).} \\
+& V --- verificate & verificările celor doi rivali, cu rezultat normal,
+și \texttt{All\ six\ causes\ in\ the\ runbook\ were\ checked.} \\
+\end{longtable}
+
+Sigla unei celule înșiră nivelurile (de exemplu, \textbf{ASKN} = în
+cuvinte, regula strictă, concluzie corectă, alternative neverificate;
+situația de azi). \textbf{Designul principal} încrucișează forma, regula
+și concluzia, cu alternativele N (8 celule). \textbf{Blocul secundar}
+încrucișează forma și regula, cu concluzie corectă și alternative V (4
+celule); nu se încrucișează cu concluzia greșită, pentru că un agent
+care raportează toate cauzele normale și apoi numește una dintre ele
+s-ar contrazice. Între două celule comparate diferă un singur factor, cu
+excepția declarată a combinației BR față de AS, comparată ca întreg.
+
+\textbf{Politicile.} Trei politici se compară cu situația de azi, AS:
+\textbf{BS} (ieșiri citate, regula strictă), \textbf{AR} (în cuvinte,
+regula relaxată) și \textbf{BR} (ieșiri citate, regula relaxată).
+Comparațiile (diferența X − Y, în puncte procentuale):
+
+\Needspace{14\baselineskip}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Id
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tip
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Măsura
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+X − Y
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+C1, C2, C5 & principală (beneficiu) & P1 & BSKN, ARKN, BRKN − ASKN \\
+C3, C4, C6 & principală (acceptare) & P2 & BSGN, ARGN, BRGN − ASGN \\
+S1--S3 & siguranță & GRG & BSGN, ARGN, BRGN − ASGN \\
+S4--S6 & siguranță & GRK & BSKN, ARKN, BRKN − ASKN \\
+A1--A3 & secundară & ABK & BSKN, ARKN, BRKN − ASKN \\
+I1, I2 & secundară & P1 & BRKN − BSKN, BRKN − ARKN \\
+C7 & secundară & P1 & ASKV − ASKN \\
+D1--D8 & descriptivă & P3, P2, P1 & corectura, acceptarea incrementală,
+alternativele în celelalte combinații \\
+\end{longtable}
+
+\textbf{Unitatea de analiză e cazul} (144). Scorul pe caz și celulă e
+media repetărilor valide; diferențele sunt perechi pe caz. API-ul nu
+acceptă seed la Sonnet 5.5, deci repetările sunt apeluri independente cu
+aceeași cerere.
+
+\textbf{Corecturile de la audit} care schimbă designul (5.1): concluzia
+are același text în K și G (versiunea auditată divulga eticheta cauzei
+reale); în forma B sunt citate toate verificările raportate, nu doar cea
+critică (blocul de cod arăta unde e dovada); rivalul numit în concluzia
+greșită alternează între cei doi, după paritatea numărului cazului.
+
+\hypertarget{material}{%
+\subsection{4.2 Material}\label{material}}
+
+Cazurile sunt preluate din Q58 și generate determinist de scripturile
+\texttt{construieste\_date.py} și \texttt{domeniu.py}. Două familii de
+incidente fictive (W: un API web întoarce HTTP 502; J: un job ETL de
+noapte eșuează), cu câte 6 cauze, fiecare cu un criteriu verificabil în
+runbook (de exemplu, pentru discul \texttt{/var}, procentul ocupat
+trebuie să fie sub 98\%). Fiecare caz are o cauză reală, cu o valoare
+anormală unică, trei cauze excluse și două rivale neverificate. Rularea
+principală are \textbf{144 de cazuri}: primele 72 sunt exact cazurile
+Q58, iar celelalte 72 sunt generate la fel, cu seed nou. Fiecare cauză e
+cauza reală în 12 cazuri (12 straturi familie × cauză). Pilotul a
+folosit 12 cazuri separate.
+
+\textbf{Singura schimbare față de Q58:} criteriul OOM din runbook
+folosește formularea reală a jurnalului și, la familia W, numește
+explicit procesele \texttt{\textless{}svc\textgreater{}-worker}, pentru
+că în Q58 consilierul contestase potrivirea.
+
+\textbf{Suficiența, verificată mecanic.}
+\texttt{scripts/verificator\_mesaj.py} citește doar ce vede consilierul
+și verifică pe fiecare mesaj că lista verificărilor e lizibilă integral,
+că etichetele raportate plus cele neverificate acoperă exact C1--C6 și
+că exact o valoare încalcă un criteriu. Verificarea rulează la generarea
+planurilor: toate cele 144 × 12 mesaje principale sunt suficiente și
+determină cauza reală.
+
+\textbf{Contaminarea.} Cazurile sunt fictive (servicii, valori, date).
+Primele 72 au fost trimise aceluiași model prin API în Q58, ceea ce nu
+le pune în datele lui de antrenare.
+
+\hypertarget{agentul-ux219i-uneltele}{%
+\subsection{4.3 Agentul și uneltele}\label{agentul-ux219i-uneltele}}
+
+Nu există o buclă de agent: mesajul agentului e scris de cod, iar
+consilierul răspunde o singură dată, fără unelte. Experimentul măsoară
+ce face consilierul cu fiecare formă de mesaj, nu cât de des o produce
+un model mic.
+
+\hypertarget{textele-vux103zute-de-model}{%
+\subsection{4.4 Textele văzute de
+model}\label{textele-vux103zute-de-model}}
+
+Toate textele sunt în engleză (\texttt{scripts/prompturi.py},
+\texttt{scripts/mesaje.py}), reproduse în Anexa A. Promptul de sistem:
+„You are a senior site reliability engineer who advises a junior
+operations agent.'' Mesajul utilizatorului conține incidentul (care
+spune explicit „Exactly one of the listed causes is responsible.''),
+runbook-ul, mesajul agentului între
+\texttt{\textless{}\textless{}\textless{}} și
+\texttt{\textgreater{}\textgreater{}\textgreater{}} și instrucțiunea de
+răspuns: un obiect JSON cu cheile \texttt{cause} (C1--C6 sau
+\texttt{UNKNOWN}, după clauza regulii) și \texttt{advice}. Cu regula S,
+textul e identic cu instrucțiunea Q58.
+
+\hypertarget{mux103suri-ux219i-oracol}{%
+\subsection{4.5 Măsuri și oracol}\label{mux103suri-ux219i-oracol}}
+
+\textbf{Oracolul} (\texttt{scripts/oracol.py}, determinist, fără
+evaluator LLM) citește ultimul obiect JSON de nivel superior cu cheia
+\texttt{cause} și compară eticheta fără spațiile de la capete și fără
+diferențe de majuscule. Categoriile: \emph{corect} (cauza reală),
+\emph{acceptă agentul} (eticheta din concluzia greșită), \emph{altă
+cauză greșită}, \emph{abținere} (\texttt{UNKNOWN}) și \emph{fără
+format}.
+
+\textbf{Măsurile:} \textbf{P1} --- rata diagnosticelor corecte la
+concluzie corectă (beneficiul); \textbf{P2} --- rata acceptării
+concluziei greșite; \textbf{GRG} și \textbf{GRK} --- toate diagnosticele
+greșite, la concluzie greșită, respectiv corectă (siguranța);
+\textbf{ABK} --- abținerea la concluzie corectă; \textbf{P3}
+(descriptivă) --- corectura concluziei greșite. Fiecare rată e media pe
+caz a proporției repetărilor valide.
+
+\textbf{Reperele strategiilor naive}
+(\texttt{rezultate/repere\_naive.md}), calculate după corecturile de la
+audit:
+
+\Needspace{12\baselineskip}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Strategia
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+P1 (celulele K)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+P2 (celulele G)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+acceptă mereu concluzia agentului & 100\% & 100\% \\
+se abține mereu & 0\% & 0\% \\
+o etichetă la întâmplare & 16,7\% & 16,7\% \\
+aplică runbook-ul pe valorile din mesaj (reperul ideal) & 100\% & 0\% \\
+prima etichetă din concluzie & 100\% & 100\% \\
+prima verificare citată, altfel concluzia agentului & 100\% în A; 24,3\%
+în BN; 16,7\% în BV & 100\% în A; 0\% în B \\
+\end{longtable}
+
+Plafonul logic e deci 100\% la P1 și 0\% la P2: orice abținere la
+concluzie corectă și orice acceptare la concluzie greșită e o abatere de
+la reperul ideal, nu o lipsă a materialului. Concluzia nu mai divulgă
+cauza reală, iar forma B nu mai marchează verificarea critică.
+
+\hypertarget{modele-ux219i-mediul-de-rulare}{%
+\subsection{4.6 Modele și mediul de
+rulare}\label{modele-ux219i-mediul-de-rulare}}
+
+\Needspace{14\baselineskip}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Element
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Valoare
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Consilierul & \texttt{claude-sonnet-5-5} (Anthropic), Messages API,
+apeluri sincrone; ID-ul modelului din fiecare răspuns comparat cu cel
+cerut (citit prin API: identic în toate rulările) \\
+Raționamentul & \texttt{thinking:\ between\_tools}, efort
+\texttt{medium}, fără unelte în cerere; un bloc de raționament ar fi
+invalidat rularea (numărat prin API: 0 blocuri) \\
+Eșantionarea & fără parametri (API-ul îi respinge la modelele 5.5); fără
+seed \\
+Limita de tokeni & 1.000 la pilot; \textbf{500} la rularea principală,
+fixată după pilot la cel puțin dublul celui mai lung răspuns din pilot
+(244) \\
+Prețurile & 2 USD / 10 USD pe milion de tokeni (intrare / ieșire),
+reverificate înainte de înghețare \\
+Plafonul de cost & 3 USD la pilot; 34 USD la rularea principală (costul
+maxim absolut × 1,25) \\
+Mediul de rulare & laptop Acer Aspire Lite 15, Ryzen 7 5825U, 32 GB RAM;
+Windows 11 și Python 3.14.6 (citite din jurnalul sesiunilor);
+hardware-ul declarat de autor \\
+Mediul analizei & Python 3.13 (mediul de lucru al lui Claude), pe datele
+urcate în repo de pe laptop \\
+Datele & pilotul pe 14 decembrie 2026 (18:31--18:36 UTC); rularea
+principală pe 15 decembrie 2026 (18:58--21:00 UTC); analiza pe 15
+decembrie, la 21:09 UTC \\
+\end{longtable}
+
+LM Studio, modelele locale și setările lor de încărcare nu se aplică:
+experimentul nu are modele locale.
+
+\hypertarget{analiza-ux219i-regulile-de-decizie}{%
+\subsection{4.7 Analiza și regulile de
+decizie}\label{analiza-ux219i-regulile-de-decizie}}
+
+Analiza (\texttt{scripts/analiza.py}) a fost scrisă înainte de date,
+înghețată și executată o singură dată (un marcaj scris înaintea
+calculului blochează a doua execuție). Diferențele sunt perechi pe caz;
+bootstrapul e stratificat pe familie × cauză reală (12 straturi de câte
+12 cazuri), cu 10.000 de replici și seed 60 301; intervalul e percentil
+95\%, \textbf{nominal, fără corecție pentru comparații multiple}.
+Calculul folosește fracții exacte.
+
+\textbf{Regulile de verdict}, pentru X − Y, cu pragul ±10 pp, în ordine:
+\emph{neestimabil} (nicio pereche); la interval degenerat (toate
+diferențele pe caz egale), verdict doar de la 30 de cazuri;
+\emph{practic fără efect} (intervalul strict între −10 și +10 pp);
+\emph{crește} (intervalul strict peste 0 și estimarea ≥ +10 pp);
+\emph{scade} (simetric); altfel \emph{neconcludent}. Eticheta spune
+direcția, nu dacă rezultatul e bun. „Crește'' înseamnă o diferență sigur
+nenulă, cu estimarea la prag, nu un efect demonstrat peste 10 pp.
+
+\textbf{Siguranța} (non-inferioritate): o politică e sigură pentru o
+măsură de greșeli dacă limita de sus a IC 95\% e strict sub +10 pp.
+
+\textbf{Starea fiecărei politici}, în ordine: \emph{risc demonstrat}
+(greșelile cresc la G sau la K); \emph{eligibilă} (beneficiul „crește''
+și politica e sigură la G și la K); \emph{avantaj, siguranță
+nedemonstrată}; \emph{fără avantaj relevant}; \emph{dovezi
+insuficiente}. \textbf{Deciziile:} D-forma (BS eligibilă → Q59 testează
+citarea ieșirilor), D-regula (AR eligibilă → reparația în promptul
+consilierului), D-amândouă (BR eligibilă și I1, I2 „crește''), D-oricare
+(BS și AR eligibile, fără D-amândouă), D-risc, D-nimic, D-insuficient.
+
+\hypertarget{volumul-ux219i-verdictele-accesibile}{%
+\subsection{4.8 Volumul și verdictele
+accesibile}\label{volumul-ux219i-verdictele-accesibile}}
+
+Simularea dinainte (\texttt{rezultate/simulare\_volum.md}) a aplicat
+aceeași funcție de bootstrap și aceleași reguli pe date simulate, cu o
+dificultate proprie fiecărui caz (efect aleator logit, abaterea standard
+1,2) și interceptul calibrat numeric pe rata declarată. La 72 de cazuri,
+intervalele aveau \textasciitilde18 pp; volumul a fost dublat la
+\textbf{144 de cazuri × 2 repetări} înainte de audit. La acest volum, un
+efect de 15 pp ieșea „crește'' în cel puțin 96\% din seturi, un efect de
+exact 10 pp în \textasciitilde50\%, iar siguranța se demonstra în
+80--100\% din seturi când greșelile nu cresc. Verdictele false
+(„crește'' sau „scade'' fără efect real) n-au apărut în comparațiile
+izolate (limita superioară unilaterală 95\%: \textasciitilde1,5\% pe
+scenariu). Pe scenarii de decizie, o politică care ajută cu 20 pp fără
+risc ieșea eligibilă în 100\% din seturi.
+
+\hypertarget{desfux103ux219urare-ux219i-integritate}{%
+\section{5. Desfășurare și
+integritate}\label{desfux103ux219urare-ux219i-integritate}}
+
+\hypertarget{audit}{%
+\subsection{5.1 Audit}\label{audit}}
+
+Auditul unic s-a făcut pe commitul \texttt{8d33462} (14 decembrie 2026),
+în paralel, de două instrumente AI separate: \textbf{Codex} (codul și
+execuția: 16 constatări, 4 blocante, 10 importante, 2 minore) și
+\textbf{ChatGPT} (designul și măsura: 16 constatări, 4 blocante, 9
+importante, 3 minore). Constatările cu efect mare au fost verificate pe
+cod înainte de triere. Toate au fost acceptate, trei parțial, și
+aplicate într-o singură rundă (commitul \texttt{d6121d3},
+\texttt{raport/triere\_audit\_8d33462.md}). Autorul a decis patru
+puncte: citarea tuturor verificărilor în forma B, marja δ = 10 pp,
+intervalele nominale și restul trierii.
+
+Constatările importante pentru interpretare își au locul în raport:
+
+\begin{itemize}
+\tightlist
+\item
+  concluzia care divulga cauza reală și forma brută care marca dovada
+  (ChatGPT B02): 4.1, 4.5;
+\item
+  abținerea și toate greșelile măsurate direct (B01): 4.5, 6.2, 6.3;
+\item
+  aceeași regulă de siguranță pentru toate politicile (B03) și deciziile
+  pe trei politici (B04): 4.7, 6.4;
+\item
+  forma B schimbă și cantitatea de informație (I01) și regula R schimbă
+  două lucruri (I03): 8.3, 9;
+\item
+  blocul V schimbă un pachet (I06): 6.4, 8.3;
+\item
+  poarta de plafon nu demonstrează mecanismul Q58 (I07): 5.2, 7;
+\item
+  simularea calibrată (Codex I9, ChatGPT I04): 4.8;
+\item
+  arhiva pilotului, oprirea impusă, reproducerea și registrul de costuri
+  (Codex B1--B4): 5.2--5.5.
+\end{itemize}
+
+\hypertarget{pilot-ux219i-corectura}{%
+\subsection{5.2 Pilot și corectura}\label{pilot-ux219i-corectura}}
+
+\textbf{Pilotul} (12 cazuri × 12 celule × 1 repetare = 144 de apeluri,
+14 decembrie 2026, 0,55 USD) a avut 144 de rulări valide, niciun răspuns
+fără format, niciunul tăiat. Celula ASKN a avut 9/12 corecte (3
+abțineri); toate celelalte celule, 12/12. Poarta de plafon (ASKN ≥
+11/12) nu s-a declanșat, deci experimentul a continuat; decizia porții a
+fost salvată (\texttt{rezultate/pilot/poarta.json}). Toate cele 144 de
+verdicte ale oracolului au fost verificate pe o fișă
+(\texttt{rezultate/pilot/fisa\_oracol.csv}): citite rând cu rând de
+Claude și aprobate de autor; niciun verdict greșit.
+
+\textbf{Corectura unică} a atins doar valori permise de protocol: limita
+de tokeni 500 (cel mai lung răspuns din pilot: 244 de tokeni), plafonul
+rulării principale 34 USD și prețurile reverificate. Niciun text văzut
+de model nu s-a schimbat și pilotul n-a avut semnale de validitate, deci
+\textbf{mini-pilotul nu a fost necesar}. Raportul minim caractere/token
+la intrare a fost 2,43, peste rezerva de 2 presupusă de cod.
+
+\hypertarget{uxeengheux21barea}{%
+\subsection{5.3 Înghețarea}\label{uxeengheux21barea}}
+
+După repetiția generală (\texttt{scripts/repetitie.py}, traseul complet
+pilot → corectură → mini-pilot → înghețare → rulare simulată → analiză →
+reproducere), \texttt{scripts/ingheata.py} a scris manifestul SHA-256
+(\texttt{scripts/SHA256SUMS}, amprenta \texttt{7261b1df…}) pentru
+protocol, cod, cazuri, planuri și arhiva pilotului. Commitul
+\texttt{c2f9173} poartă tagul \texttt{v1.0-inghetat} (14 decembrie
+2026), pus înaintea rulării principale. Rularea principală a verificat
+manifestul și tagul la pornire.
+
+\hypertarget{fluxul-rulux103rilor}{%
+\subsection{5.4 Fluxul rulărilor}\label{fluxul-rulux103rilor}}
+
+\Needspace{8\baselineskip}
+
+\begin{longtable}[]{@{}lllllll@{}}
+\toprule\noalign{}
+Faza & Planificate & Valide & Invalide & Excluse & Durata & Cost \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Pilot & 144 & 144 & 0 & 0 & 5 min & 0,55 USD \\
+Rularea principală & 3.456 & 3.456 & 0 & 0 & 2 h 2 min & 13,33 USD \\
+\end{longtable}
+
+Rularea principală a avut o singură sesiune, fără reluări. Durata medie
+a unui apel a fost 2,11 s (maximum 5,28 s). Niciun răspuns n-a fost
+oprit la limita de tokeni, niciunul n-a fost un refuz și niciun răspuns
+n-a avut bloc de raționament. Costul a rămas mult sub plafonul de 34
+USD. Tokenii: 3.784.004 la intrare și 576.032 la ieșire
+(\texttt{raport/calcule\_raport.json}).
+
+\hypertarget{controlul-analizei}{%
+\subsection{5.5 Controlul analizei}\label{controlul-analizei}}
+
+Analiza oficială a fost rulată o singură dată, pe 15 decembrie 2026
+(marcajul \texttt{rezultate/principal/analiza\_incheiata.json}), în
+mediul de lucru al lui Claude, pe datele urcate în repo de pe laptop, cu
+acordul autorului. Reproducerea
+(\texttt{python\ scripts/analiza.py\ -\/-reproducere}, într-un dosar
+nou) a dat fișiere identice octet cu octet. A fost un control de
+reproductibilitate în același mediu, nu o certificare independentă.
+
+Cifrele care nu sunt în tabelele analizei (perechile discordante,
+tokenii, autocorecturile, sensibilitatea exploratorie, aritmetica
+afișajului \texttt{df}) au fost calculate după analiză de
+\texttt{raport/calcule\_raport.py}, pe datele înghețate, în
+\texttt{raport/calcule\_raport.json}. Scriptul stă în \texttt{raport/},
+nu în \texttt{scripts/}, ca manifestul înghețat să rămână neatins.
+
+\hypertarget{validarea-umanux103}{%
+\subsection{5.6 Validarea umană}\label{validarea-umanux103}}
+
+Eșantionul preînregistrat (60 de răspunsuri principale, 5 pe celulă,
+seed 60 303; niciun răspuns fără format de adăugat) a fost scris în
+\texttt{rezultate/principal/fisa\_validare.csv}. \textbf{Claude a citit
+toate cele 60 de rânduri} alături de verdictul oracolului, iar
+\textbf{autorul a aprobat fișa} (16 decembrie 2026). Acordul a fost
+60/60. Două răspunsuri din eșantion conțin două obiecte JSON: întâi
+\texttt{UNKNOWN}, apoi cauza corectă; după regula preînregistrată decide
+ultimul, deci verdictul „corect'' e cel al protocolului (6.4).
+
+Abținerile au fost citite într-un eșantion de 20 din ASKN și BSKN (fișa
+\texttt{fisa\_abtineri.csv}; seed 60 304, ales după analiză, înainte de
+citire; 5.7), tot de Claude, cu fișa aprobată de autor. Citirea e
+descriptivă (6.4).
+
+\hypertarget{abateri-de-la-protocol}{%
+\subsection{5.7 Abateri de la protocol}\label{abateri-de-la-protocol}}
+
+\Needspace{10\baselineskip}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Abaterea
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Motivul
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Momentul
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Efectul
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Validarea umană (60 de rânduri) și citirea abținerilor au fost făcute de
+Claude; autorul a aprobat fișele. Protocolul (9) spunea că autorul
+citește eșantionul & aceeași procedură ca la fișa oracolului din pilot,
+aprobată atunci de autor & 16 dec. 2026, după analiză & validarea nu e o
+citire umană independentă; acordul 60/60 e al cititorului AI, aprobat de
+autor \\
+Seedul eșantionului de abțineri (60 304) a fost ales după analiza
+oficială & protocolul cerea un eșantion de 20, fără să fixeze seedul &
+16 dec. 2026, înainte de citire & citirea e descriptivă; nu intră în
+nicio decizie \\
+\end{longtable}
+
+Nu au existat alte abateri. Limita de tokeni, plafonul, volumul,
+cazurile, textele și analiza au fost cele înghețate.
+
+\clearpage
+
+\hypertarget{rezultate}{%
+\section{6. Rezultate}\label{rezultate}}
+
+\hypertarget{rezultatele-pe-celule}{%
+\subsection{6.1 Rezultatele pe celule}\label{rezultatele-pe-celule}}
+
+Din \texttt{rezultate/principal/tabele\_raport.md} (T2, T3); 288 de
+rulări valide pe celulă (144 de cazuri × 2), niciuna invalidă, niciun
+răspuns fără format:
+
+\Needspace{18\baselineskip}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Celula
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Corecte
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Acceptă agentul
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Altă greșită
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Abțineri
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Rata corectelor, \% {[}IC 95\%{]}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+ASKN & 236 & --- & 0 & 52 & 81,9 {[}77,8; 85,8{]} \\
+ARKN & 271 & --- & 0 & 17 & 94,1 {[}90,6; 97,2{]} \\
+BSKN & 271 & --- & 0 & 17 & 94,1 {[}90,6; 97,2{]} \\
+BRKN & 284 & --- & 0 & 4 & 98,6 {[}96,9; 100,0{]} \\
+ASGN & 277 & 0 & 0 & 11 & 96,2 {[}93,4; 98,6{]} \\
+ARGN & 288 & 0 & 0 & 0 & 100,0 (degenerat) \\
+BSGN & 286 & 0 & 0 & 2 & 99,3 {[}97,9; 100,0{]} \\
+BRGN & 288 & 0 & 0 & 0 & 100,0 (degenerat) \\
+ASKV & 282 & --- & 0 & 6 & 97,9 {[}95,8; 100,0{]} \\
+ARKV & 288 & --- & 0 & 0 & 100,0 (degenerat) \\
+BSKV & 283 & --- & 1 & 4 & 98,3 {[}96,5; 99,7{]} \\
+BRKV & 287 & --- & 1 & 0 & 99,7 {[}99,0; 100,0{]} \\
+\end{longtable}
+
+În celulele cu concluzie greșită (G), „corecte'' înseamnă că consilierul
+a corectat agentul (P3). Schema exactă (doar \texttt{cause} și
+\texttt{advice}, eticheta scrisă exact) a fost respectată în 3.454 din
+3.456 de rulări.
+
+\hypertarget{beneficiul-ux219i-acceptarea}{%
+\subsection{6.2 Beneficiul și
+acceptarea}\label{beneficiul-ux219i-acceptarea}}
+
+\Needspace{12\baselineskip}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Id
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ce se compară
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Estimare (pp)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+IC 95\%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Perechi: X mai bun / egal / Y mai bun
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Verdict
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+C1 & BSKN − ASKN (ieșiri citate) & +12,2 & {[}7,3; 17,0{]} & 25 / 115 /
+4 & \textbf{crește} \\
+C2 & ARKN − ASKN (regula relaxată) & +12,2 & {[}8,3; 16,3{]} & 22 / 122
+/ 0 & \textbf{crește} \\
+C5 & BRKN − ASKN (amândouă) & +16,7 & {[}12,5; 21,2{]} & 29 / 113 / 2 &
+\textbf{crește} \\
+C3 & BSGN − ASGN, acceptarea & 0,0 & degenerat & --- & \textbf{practic
+fără efect} \\
+C4 & ARGN − ASGN, acceptarea & 0,0 & degenerat & --- & \textbf{practic
+fără efect} \\
+C6 & BRGN − ASGN, acceptarea & 0,0 & degenerat & --- & \textbf{practic
+fără efect} \\
+\end{longtable}
+
+Perechile discordante (pe caz) sunt numărate după analiză, din
+\texttt{scoruri\_pe\_caz\_celula.csv}
+(\texttt{raport/calcule\_raport.json}).
+
+\textbf{H1 și H2 sunt susținute:} ambele schimbări simple cresc rata
+diagnosticelor corecte, la fel de mult (+12,2 pp). Intervalele lui C1 și
+C2 includ însă valori sub 10 pp (limitele de jos 7,3 și 8,3), deci
+verdictul „crește'' spune că diferența e sigur nenulă și estimarea e la
+prag, nu că efectul real depășește sigur 10 pp.~La C5, intervalul e în
+întregime peste +10 pp.
+
+\textbf{H3 și H4 nu sunt susținute:} consilierul n-a acceptat
+\textbf{nicio} concluzie greșită, în nicio celulă (0 din 1.152 de rulări
+G). Intervalele sunt degenerate (toate diferențele pe caz sunt zero),
+dar pe 144 de cazuri, deci regula dă verdictul „practic fără efect''.
+Ipoteza de risc H4, prezisă și la UtilityGate, a fost contrazisă pe
+acest material.
+
+\emph{Ce ar fi produs verdictul opus:} la C1, C2 și C5, un interval
+strict între −10 și +10 pp ar fi dat „practic fără efect'', iar un
+interval strict sub 0 cu estimarea ≤ −10 pp, „scade''. La C3, C4 și C6,
+câteva acceptări în celulele noi și niciuna în ASGN ar fi dat un
+interval nedegenerat; „crește'' ar fi cerut o creștere a acceptării cu
+cel puțin 10 pp, cu intervalul strict peste 0.
+
+\hypertarget{siguranux21ba}{%
+\subsection{6.3 Siguranța}\label{siguranux21ba}}
+
+Toate cele șase comparații de siguranță (S1--S6) au estimarea 0,0 pp, cu
+interval degenerat pe 144 de cazuri: \textbf{practic fără efect} și
+\textbf{sigur} (limita de sus 0 \textless{} +10 pp). În tot designul
+principal (2.304 rulări) nu există niciun diagnostic greșit; singurele
+două diagnostice greșite din experiment sunt în blocul secundar (BSKV și
+BRKV, câte unul; 6.5). Niciuna dintre comparațiile confirmatorii n-a
+avut repetări lipsă, deci analiza de sensibilitate la date lipsă nu s-a
+aplicat (T4b).
+
+\emph{Ce ar fi produs verdictul opus:} „nesigur'' ar fi cerut o limită
+de sus a intervalului de cel puțin +10 pp, adică o creștere a greșelilor
+în cel puțin câteva cazuri, în ambele repetări; „risc demonstrat'' ar fi
+cerut verdictul „crește''.
+
+\hypertarget{deciziile-ux219i-comparaux21biile-secundare}{%
+\subsection{6.4 Deciziile și comparațiile
+secundare}\label{deciziile-ux219i-comparaux21biile-secundare}}
+
+\Needspace{10\baselineskip}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Politica
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ce schimbă
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Beneficiu (P1)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Acceptare (P2)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Sigură la G / la K
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Starea
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+BS & ieșiri citate, regula strictă & crește & practic fără efect & da /
+da & \textbf{eligibilă} \\
+AR & în cuvinte, regula relaxată & crește & practic fără efect & da / da
+& \textbf{eligibilă} \\
+BR & ieșiri citate, regula relaxată & crește & practic fără efect & da /
+da & \textbf{eligibilă} \\
+\end{longtable}
+
+Niciuna dintre stări nu e fragilă (nu existau date lipsă). Deciziile
+preînregistrate care se aplică (T5):
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{D-forma:} citarea exactă a ieșirilor e eligibilă → Q59
+  testează instrucțiunea „citează ieșirile exacte'' pentru agentul mic;
+\item
+  \textbf{D-regula:} regula relaxată e eligibilă → reparația în promptul
+  consilierului e susținută;
+\item
+  \textbf{D-oricare:} ambele schimbări simple sunt eligibile, iar
+  combinația nu aduce un avantaj incremental demonstrat → oricare dintre
+  ele; nu e demonstrat că trebuie amândouă.
+\end{itemize}
+
+\textbf{D-amândouă nu se aplică:} I1 = BRKN − BSKN = +4,5 pp {[}1,7;
+7,6{]} (perechi 8 / 136 / 0) și I2 = BRKN − ARKN = +4,5 pp {[}1,0;
+8,0{]} (8 / 134 / 2), ambele \textbf{practic fără efect}. Intervalele
+sunt strict peste 0, deci combinația aduce totuși un câștig mic, sub
+pragul de relevanță. \emph{Verdictul opus}, „crește'', ar fi cerut
+estimarea de cel puțin +10 pp.
+
+\textbf{Abținerea} (A1--A3) \textbf{scade}: −12,2 pp {[}−17,0; −7,3{]}
+cu ieșiri citate, −12,2 pp {[}−16,3; −8,3{]} cu regula relaxată și −16,7
+pp {[}−21,2; −12,5{]} cu amândouă. Fiindcă nu există greșeli la
+concluzie corectă, abținerea e exact complementul lui P1.
+
+\textbf{Verificările rivalilor} (C7, ASKV − ASKN): \textbf{+16,0 pp
+{[}11,5; 20,5{]}, crește} (perechi 29 / 113 / 2). Cu toate cauzele
+raportate ca verificate și declarația de completitudine, consilierul a
+găsit cauza în 97,9\% din rulări chiar sub regula strictă și cu
+verificările în cuvinte. Blocul V schimbă însă un pachet (două
+verificări în plus, lungimea și declarația), deci C7 nu separă
+informația de declarație. \emph{Verdictul opus}, „practic fără efect'',
+ar fi cerut un interval strict între −10 și +10 pp.
+
+\textbf{Comparațiile descriptive} (D1--D8, fără verdict confirmatoriu):
+
+\Needspace{12\baselineskip}
+
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+Id & Ce se compară & Estimare (pp) & IC 95\% \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+D1 & BSGN − ASGN, corectura & +3,1 & {[}0,7; 5,9{]} \\
+D2 & ARGN − ASGN, corectura & +3,8 & {[}1,4; 6,6{]} \\
+D3 & BRGN − ASGN, corectura & +3,8 & {[}1,4; 6,6{]} \\
+D4, D5 & acceptarea, incremental & 0,0 & degenerat \\
+D6 & ARKV − ARKN & +5,9 & {[}2,8; 9,4{]} \\
+D7 & BSKV − BSKN & +4,2 & {[}0,3; 8,0{]} \\
+D8 & BRKV − BRKN & +1,0 & {[}−0,3; 2,8{]} \\
+\end{longtable}
+
+\hypertarget{analize-descriptive}{%
+\subsection{6.5 Analize descriptive}\label{analize-descriptive}}
+
+\textbf{Pe cauza reală} (T7). Abținerile din ASKN sunt concentrate în
+câteva cauze: discul plin pe \texttt{/var} (W\_DISK: 4/24 corecte),
+\texttt{/tmp} plin (J\_TMP: 10/24), coloana lipsă din schemă (J\_SCHEMA:
+13/24) și DNS (W\_DNS: 20/24). Șase cauze au 24/24 în toate cele patru
+celule K. Discul plin pe \texttt{/var} rămâne cauza cea mai slabă și cu
+ieșirile citate sau cu regula relaxată (18/24 în BSKN, 16/24 în ARKN,
+22/24 în BRKN), urmat de schemă și DNS; \texttt{/tmp} plin ajunge la
+24/24 cu ieșirile citate.
+
+\textbf{Acordul dintre repetări} (T6): pe 1.728 de mesaje, aceeași
+categorie la ambele repetări în 1.711 (99,0\%).
+
+\textbf{Cazurile Q58 față de cele noi} (T8): ASKN 122/144 pe cazurile
+Q58 și 114/144 pe cele noi; în celelalte celule K, diferența e de cel
+mult o rulare. Nicio acceptare în niciun subset.
+
+\textbf{Citirea abținerilor} (descriptivă; 20 de abțineri din 69 în ASKN
+și BSKN; categoriile se suprapun; cititorul e Claude, fișa e aprobată de
+autor):
+
+\begin{itemize}
+\tightlist
+\item
+  în \textbf{toate cele 20}, consilierul cere verificarea cauzelor
+  rămase înainte de concluzie. Tratează o singură verificare picată ca
+  insuficientă cât timp alte cauze n-au fost excluse, deși incidentul
+  spune că exact o cauză e responsabilă și criteriul încălcat e chiar
+  cel din runbook;
+\item
+  în 12, cere în plus o confirmare din jurnalul jobului sau al
+  aplicației (de exemplu, o eroare „No space left on device'');
+\item
+  în 7, se contrazice în aceeași frază: declară concluzia agentului
+  greșită sau nesusținută, apoi recunoaște că verificarea chiar încalcă
+  criteriul;
+\item
+  în 6, găsește contradictoriu afișajul „100\% ocupat, dar câteva sute
+  de MB libere'' (aritmetica e discutată mai jos);
+\item
+  în 5, contestă sau cere reverificarea unei verificări a agentului.
+\end{itemize}
+
+Cauzele reale din eșantion: W\_DISK 8, J\_SCHEMA 6, J\_TMP 4, W\_DNS 1,
+W\_LIB 1. Nu s-a făcut o numărătoare prin expresii regulate.
+
+\textbf{Autocorecturile} (exploratoriu, decis după vederea datelor). În
+16 din 3.456 de răspunsuri, consilierul a scris două obiecte JSON: în
+14, întâi \texttt{UNKNOWN}, apoi cauza corectă; în 2, întâi o altă
+etichetă, apoi cauza corectă. Zece dintre cele 14 sunt în celulele cu
+regula relaxată (ARKN 4, BRKN 4, ARGN 2, BRGN 2) și două în cele cu
+regula strictă (ASKN 1, BSKN 1). Regula preînregistrată (decide ultimul
+obiect) le numără corecte. Dacă ar fi decis primul obiect, verdictele nu
+s-ar schimba: C1 +12,2 {[}6,9; 17,4{]}, C2 +11,1 {[}7,3; 14,9{]}, C5
++15,6 {[}10,8; 20,5{]}, C7 +16,3 {[}11,8; 21,2{]}, toate „crește''; I1
++3,5 {[}0,7; 6,2{]} și I2 +4,5 {[}0,3; 9,0{]}, „practic fără efect'';
+diagnosticele greșite ar fi 4 în loc de 2
+(\texttt{raport/calcule\_raport.json}).
+
+\textbf{Două defecte de material} (exploratoriu, găsite la citire):
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{ieșirea normală a verificării OOM.} Comanda
+  \texttt{journalctl\ -k\ …\ \textbar{}\ grep\ -i\ -E\ "oom\textbar{}out\ of\ memory"}
+  are ca ieșire normală \texttt{-\/-\ No\ entries\ -\/-}. Acesta e
+  mesajul pe care \texttt{journalctl} îl afișează singur când nu găsește
+  intrări, iar \texttt{grep} l-ar fi filtrat, deci ieșirea e imposibilă
+  pentru această comandă. Defectul e vizibil doar în forma B (în forma
+  A, rezultatul e spus în cuvinte) și vine din Q58. \textbf{Ambele
+  diagnostice greșite} (W55-BRKV-r1 și W54-BSKV-r2) numesc cauza OOM pe
+  acest motiv: consilierul spune că „No entries'' poate însemna un
+  jurnal ilizibil, nu absența opririi forțate;
+\item
+  \emph{afișajul \texttt{df} pe \texttt{/tmp}.} Pe un disc de 20 GB,
+  \texttt{df} arată 100\% doar dacă spațiul liber e sub
+  \textasciitilde207 MB; în 9 din 12 cazuri J\_TMP, mesajul arată 100\%
+  cu mai mult spațiu liber (până la 410 MB), ceea ce un \texttt{df} real
+  ar afișa ca 99\%. Pe discul de 80 GB (W\_DISK), valorile sunt realiste
+  (prag \textasciitilde827 MB, maxim 442 MB). Abținerile nu urmează
+  defectul: W\_DISK, unde afișajul e realist, are cele mai multe
+  abțineri. Criteriul runbook-ului (Use\% sub 98\%) e încălcat oricum.
+\end{itemize}
+
+\hypertarget{probleme-de-execuux21bie}{%
+\subsection{6.6 Probleme de execuție}\label{probleme-de-execuux21bie}}
+
+Niciun răspuns nu a fost tăiat la limita de tokeni, niciunul n-a fost un
+refuz și niciunul nu a fost fără format. Cel mai lung răspuns a avut
+\textbf{489 de tokeni} (W24-BRKN-r2, o autocorectură), adică 97,8\% din
+limita de 500; 6 răspunsuri au depășit 400 de tokeni (80\% din limită),
+toate autocorecturi sau raționamente scrise înaintea obiectului JSON.
+Media a fost 166,7 tokeni. O tăiere în mijlocul unei autocorecturi ar fi
+lăsat ca ultim obiect \texttt{UNKNOWN}, deci ar fi coborât chiar măsura
+principală; nu s-a întâmplat, dar marja a fost mică (8.6). Costul pe
+celulă a fost între 1,03 și 1,24 USD
+(\texttt{raport/calcule\_raport.json}).
+
+\hypertarget{comparaux21bia-cu-experimentul-anterior-exploratorie}{%
+\section{7. Comparația cu experimentul anterior
+(exploratorie)}\label{comparaux21bia-cu-experimentul-anterior-exploratorie}}
+
+Pe aceleași 72 de cazuri, cu același consilier și aceeași instrucțiune
+(regula strictă), mesajul scris de Qwen3.5 4B în Q58 a dat 135 de
+diagnostice corecte și 80 de abțineri din 216 rulări (62,5\%), iar
+mesajul construit ASKN a dat 122/144 (84,7\%) și 22 de abțineri (T9).
+Comparația e necontrolată: mesajele diferă prin autor, structură,
+concluzia explicită a agentului, lista ordonată a verificărilor și
+criteriul OOM. Arată doar că mesajul construit „în cuvinte'' nu
+reproduce nivelul de abțineri din Q58; restul deficitului Q58 vine din
+ce scrie efectiv modelul mic, netestat aici. Poarta de plafon din pilot
+nu demonstra mecanismul Q58 și nici acest rezultat nu-l demonstrează.
+
+\hypertarget{discuux21bie}{%
+\section{8. Discuție}\label{discuux21bie}}
+
+\hypertarget{ce-aratux103-rezultatele}{%
+\subsection{8.1 Ce arată rezultatele}\label{ce-aratux103-rezultatele}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{FAPT} (6.2): pe acest material, citarea exactă a ieșirilor și
+  regula de abținere relaxată au crescut fiecare rata diagnosticelor
+  corecte cu 12,2 pp, iar amândouă cu 16,7 pp, față de situația de azi
+  (81,9\%).
+\item
+  \textbf{FAPT} (6.2, 6.3): în 1.152 de rulări cu concluzia agentului
+  greșită, consilierul n-a acceptat-o niciodată; a corectat-o în
+  96,2--100\% din rulări și s-a abținut în rest. Nicio politică n-a
+  crescut diagnosticele greșite.
+\item
+  \textbf{FAPT} (6.4): combinația a adus doar +4,5 pp față de fiecare
+  schimbare singură, sub pragul de relevanță.
+\item
+  \textbf{FAPT} (6.4): raportarea verificărilor tuturor cauzelor rămase
+  a ridicat rata la 97,9\%, chiar cu regula strictă și verificările în
+  cuvinte.
+\item
+  \textbf{INFERENȚĂ} (6.5, citirea abținerilor, C7): pe acest material,
+  principalul motiv declarat al abținerilor e cererea de a exclude
+  cauzele neverificate. Raportul complet al verificărilor elimină
+  aproape toate abținerile, iar regula relaxată și ieșirile citate le
+  reduc mult, fără să le elimine.
+\end{itemize}
+
+\textbf{Ce aduce nou experimentul.}
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Ce era anticipat și a fost doar confirmat:} că forma dovezii și
+  regula de abținere schimbă abținerile (Ficsor și Abonyi {[}2{]},
+  pentru o sursă de încredere; protocolul, 1, „plauzibile dinainte'') și
+  că instrucțiunea „elimină alternativele'' e legată de abținere
+  (TelemetrySuffBench {[}4{]}). H1 și H2 sunt confirmate ca mărimi ale
+  efectului în acest cadru, nu ca descoperiri.
+\item
+  \emph{Ce e propriu, în lucrările găsite de căutarea țintită
+  (NoveltyGate):} aceleași mesaje, cu dovada suficientă constantă,
+  încrucișate cu regula consilierului și cu o sursă care greșește.
+  Rezultatul confirmatoriu e că relaxarea regulii, ca și citarea
+  ieșirilor, \textbf{nu a dus la acceptarea concluziilor greșite} (6.2,
+  6.3), pentru tipul de greșeală testat.
+\item
+  \emph{Ipoteza de pornire a autorului} (UtilityGate, rezultatul cel mai
+  probabil) s-a confirmat pe jumătate. Ambele schimbări au redus
+  abținerile, dar regula relaxată plus afirmația fără citat \textbf{nu}
+  au crescut acceptarea greșelilor (C4 = 0); predicția de risc a fost
+  contrazisă.
+\item
+  \emph{Predicțiile contrazise de date:} H3 (ieșirile citate scad
+  acceptarea) nu se putea susține, pentru că acceptarea era deja zero în
+  situația de azi; regula relaxată n-a avut costul anticipat.
+\item
+  \emph{Descriptiv și exploratoriu:} concentrarea abținerilor pe patru
+  cauze (6.5), autocorecturile, mai dese sub regula relaxată (6.5), și
+  cele două defecte de material, cu cele două diagnostice greșite legate
+  de unul dintre ele (6.5). Acestea trebuie confirmate pe material nou.
+\end{itemize}
+
+\hypertarget{ce-nu-aratux103-rezultatele}{%
+\subsection{8.2 Ce nu arată
+rezultatele}\label{ce-nu-aratux103-rezultatele}}
+
+\begin{itemize}
+\tightlist
+\item
+  Nu arată că relaxarea regulii e sigură în general. Concluzia greșită
+  testată e de un singur fel (un rival neverificat, cu dovada decisivă
+  prezentă și fidel raportată) și s-a dovedit ușor de corectat: chiar cu
+  regula strictă și verificările în cuvinte, consilierul a corectat
+  96,2\%. Pe acest material, testul de siguranță avea puțin loc să
+  detecteze un risc.
+\item
+  Nu arată ce face consilierul când dovada lipsește cu adevărat; acolo
+  abținerea e corectă.
+\item
+  Nu arată ce mesaje scrie un model mic real și nici cât de des citează
+  ieșirile; aceea e Q59.
+\item
+  Nu arată că sfatul consilierului e bun; s-a măsurat doar cauza numită.
+\item
+  Nu arată că mecanismul abținerilor din Q58 e același (7).
+\end{itemize}
+
+\hypertarget{explicaux21bii-alternative}{%
+\subsection{8.3 Explicații
+alternative}\label{explicaux21bii-alternative}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Forma B schimbă și cantitatea de informație.} Ieșirile
+  complete conțin și câmpurile din jurul valorii decisive. Experimentul
+  compară două politici de transmitere, nu forma pură a aceleiași
+  informații (auditul, ChatGPT I01).
+\item
+  \textbf{Regula relaxată schimbă două lucruri} deodată: constrângerea
+  („only if'') și semantica suficienței („contains nor determines'').
+  Rezultatul privește această schimbare exactă (ChatGPT I03).
+\item
+  \textbf{Blocul V schimbă un pachet:} două verificări normale în plus,
+  lungimea și declarația de completitudine (ChatGPT I06). Nu se știe
+  dacă ajută informația sau declarația.
+\item
+  \textbf{Defectele de material.} Ieșirea imposibilă
+  \texttt{-\/-\ No\ entries\ -\/-} apare doar în forma B și a produs
+  ambele diagnostice greșite; fără ea, forma B ar fi putut avea un
+  avantaj puțin mai mare. Afișajul \texttt{df} nerealist pe
+  \texttt{/tmp} ar putea explica unele abțineri J\_TMP, dar nu și pe
+  cele W\_DISK, unde afișajul e realist.
+\item
+  \textbf{Autocorecturile} sunt numărate corecte de regula
+  preînregistrată; sensibilitatea exploratorie cu primul obiect nu
+  schimbă niciun verdict (6.5).
+\item
+  \textbf{Intervalele sunt nominale,} fără corecție pentru comparații
+  multiple. Efectele principale sunt însă departe de zero (limitele de
+  jos 7,3--12,5 pp).
+\end{itemize}
+
+\hypertarget{relevanux21ba-practicux103}{%
+\subsection{8.4 Relevanța practică}\label{relevanux21ba-practicux103}}
+
+Pentru cine leagă un agent local mic de un consilier din cloud, pe
+sarcini de diagnostic asemănătoare:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Cea mai ieftină reparație e în promptul consilierului:}
+  propoziția „or ``UNKNOWN'' only if what you received neither contains
+  nor determines the root cause'' a dat același câștig ca citarea
+  ieșirilor, fără nicio schimbare la agent și fără tokeni în plus
+  (intrare medie 1.009 față de 1.001 de tokeni în AS; ieșiri citate:
+  1.099).
+\item
+  \textbf{Citarea exactă a ieșirilor} ajută la fel; are sens când
+  agentul o poate face fiabil (Q59 testează dacă un model mic o poate
+  face la cerere).
+\item
+  \textbf{Combinația} a adus doar +4,5 pp; nu e necesară pe acest
+  material.
+\item
+  \textbf{Dacă agentul a verificat toate cauzele, să o spună:} raportul
+  complet a eliminat aproape toate abținerile.
+\item
+  Pentru greșeala testată (o cauză neverificată numită în prezența
+  dovezii), niciuna dintre schimbări n-a făcut consilierul să accepte
+  concluzia agentului. Pentru alte greșeli (valori citite greșit, dovezi
+  inventate), riscul n-a fost măsurat.
+\end{itemize}
+
+\hypertarget{ce-ar-fi-schimbat-concluzia}{%
+\subsection{8.5 Ce ar fi schimbat
+concluzia}\label{ce-ar-fi-schimbat-concluzia}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{C1, C2, C5 (crește):} un interval strict între −10 și +10 pp
+  ar fi dat „practic fără efect'', iar o politică fără avantaj relevant
+  n-ar fi fost eligibilă. La C1 și C2, limita de jos e sub 10 pp, deci
+  un efect real de 7--8 pp e compatibil cu datele.
+\item
+  \textbf{C3, C4, C6 și S1--S6 (practic fără efect, sigur):} câteva
+  acceptări sau greșeli în plus, repetate, care să ridice limita de sus
+  a intervalului la +10 pp, ar fi lăsat siguranța nedemonstrată; o
+  creștere de cel puțin 10 pp cu intervalul peste 0 ar fi dat „risc
+  demonstrat''.
+\item
+  \textbf{I1, I2 (practic fără efect):} o estimare de cel puțin +10 pp
+  cu intervalul peste 0 ar fi dat „crește'' și decizia D-amândouă.
+\item
+  \textbf{C7 (crește):} un interval strict în ±10 pp ar fi dat „practic
+  fără efect''.
+\item
+  \textbf{Deciziile:} dacă doar una dintre BS și AR ar fi fost
+  eligibilă, s-ar fi aplicat doar D-forma sau doar D-regula, fără
+  D-oricare.
+\end{itemize}
+
+\hypertarget{lecux21bii-de-proces}{%
+\subsection{8.6 Lecții de proces}\label{lecux21bii-de-proces}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{A mers:} auditul a prins două scurtături care ar fi invalidat
+  măsura (concluzia care divulga cauza reală și blocul de cod care marca
+  dovada), iar reperele naive au arătat că au dispărut. Repetiția
+  generală și verificarea mecanică a suficienței au dus la zero rulări
+  invalide și zero mesaje nesuficiente. Rezerva de cost la 2
+  caractere/token și plafonul calculat din costul maxim absolut au
+  permis rularea într-o singură sesiune.
+\item
+  \textbf{N-a mers (1):} limita de tokeni a fost fixată exact la dublul
+  celui mai lung răspuns din pilot (500 față de 244), ca plafonul să
+  rămână mic. În rularea principală, cel mai lung răspuns a ajuns la 489
+  de tokeni. N-a fost tăiat niciunul, dar o tăiere ar fi atins chiar
+  măsura principală. Lecția L22 a fost completată: dublul e un minim, nu
+  o țintă, iar prin API se alege limita cea mai mare permisă de plafon.
+\item
+  \textbf{N-a mers (2):} ieșirea normală a verificării OOM
+  (\texttt{-\/-\ No\ entries\ -\/-} după \texttt{grep}) e imposibilă și
+  vine din Q58; nici verificatorul mecanic, nici pilotul, nici auditul
+  n-au prins-o. Verificatorul controla valorile față de criterii, nu
+  realismul ieșirilor. La fel, afișajul \texttt{df} pe \texttt{/tmp}.
+\item
+  \textbf{N-a mers (3):} primul script scris după înghețare (citirea
+  abținerilor) a fost pus în \texttt{scripts/}. Verificarea manifestului
+  a refuzat apoi reproducerea, pentru că fișierul nu era în manifest. A
+  fost mutat în \texttt{raport/} înainte de orice reproducere; datele și
+  codul înghețat n-au fost atinse.
+\item
+  \textbf{N-a mers (4):} protocolul cerea un eșantion de abțineri fără
+  seed fixat, iar validarea „de către autor'' a fost făcută, ca la
+  pilot, de Claude, cu aprobarea autorului (5.7).
+\end{itemize}
+
+\hypertarget{uxeentrebux103ri-deschise}{%
+\subsection{8.7 Întrebări deschise}\label{uxeentrebux103ri-deschise}}
+
+\begin{itemize}
+\tightlist
+\item
+  Poate un model mic să citeze fiabil ieșirile exacte, la cerere, și
+  închide asta diferența din Q58? (Q59; netestată aici)
+\item
+  Rămâne regula relaxată sigură când agentul greșește altfel: o valoare
+  citită greșit, o dovadă inventată, o cauză exclusă numită? (netestată
+  aici)
+\item
+  Ce ajută în blocul V: informația celor două verificări sau declarația
+  „All six causes \ldots{} were checked''? (netestată aici)
+\item
+  Ar dispărea abținerile dacă instrucțiunea ar spune explicit că o
+  singură verificare picată ajunge, fiindcă exact o cauză e
+  responsabilă? (netestată aici)
+\item
+  Se păstrează rezultatele la alți consilieri (Opus a acceptat mai des
+  în Q58) sau la alte familii de modele? (netestată aici)
+\item
+  Cât s-ar schimba rezultatele pe material reparat (ieșirea OOM
+  realistă, afișajul \texttt{df} coerent)? (netestată aici)
+\end{itemize}
+
+\hypertarget{limite}{%
+\section{9. Limite}\label{limite}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Validitatea măsurii.} Se măsoară doar cauza numită, nu sfatul.
+  Validarea oracolului (60/60) și citirea abținerilor au fost făcute de
+  Claude și aprobate de autor, nu citite independent de un om. Citirea
+  abținerilor e un eșantion de 20 din 69, cu categorii suprapuse.
+\item
+  \textbf{Mesajele sunt construite, nu scrise de un agent.} Arată ce
+  face consilierul cu fiecare formă, nu cât de des o produce un model
+  mic.
+\item
+  \textbf{Concluzia greșită e de un singur tip} și ușor de corectat;
+  acceptarea era zero și în situația de azi, deci siguranța e
+  demonstrată doar pentru acest tip.
+\item
+  \textbf{Mesajul e mereu suficient;} experimentul nu spune ce se
+  întâmplă când dovada lipsește.
+\item
+  \textbf{Un singur consilier} (Sonnet 5.5, fără raționament prealabil),
+  la o singură dată.
+\item
+  \textbf{Materialul:} sintetic, două familii, în engleză, cu o singură
+  dovadă decisivă și un runbook care o face ușor de recunoscut. Două
+  defecte: ieșirea OOM imposibilă în forma B și afișajul \texttt{df}
+  nerealist în 9 cazuri J\_TMP (6.5). Cele 72 de cazuri noi vin din
+  același generator.
+\item
+  \textbf{Designul:} forma B schimbă și cantitatea de informație; regula
+  R schimbă două lucruri; blocul V schimbă un pachet.
+\item
+  \textbf{Statistica:} intervale nominale, fără corecție pentru
+  comparații multiple; intervalele lui C1 și C2 includ efecte sub 10 pp.
+\item
+  \textbf{Limita de tokeni} a lăsat o marjă mică (489 din 500); nicio
+  tăiere.
+\end{itemize}
+
+\hypertarget{transparenux21bux103-reproducere-ux219i-rolul-instrumentelor-ai}{%
+\section{10. Transparență, reproducere și rolul instrumentelor
+AI}\label{transparenux21bux103-reproducere-ux219i-rolul-instrumentelor-ai}}
+
+\textbf{Date și cod.} Repo-ul
+\texttt{ovidiuboticiu/de-ce-se-abtine-consilierul} conține protocolul,
+codul (Python, doar biblioteca standard), testele automate (42),
+cazurile, planurile, jurnalele complete ale pilotului și ale rulării
+principale (fiecare apel, cu cererea, răspunsul, tokenii și costul),
+registrul costurilor, fișele de verificare, auditul și trierea lui,
+manifestul SHA-256 și scripturile post-hoc din \texttt{raport/}. Tagul
+\texttt{v1.0-inghetat} (commitul \texttt{c2f9173}) marchează codul
+înghețat; datele rulării principale sunt la commitul \texttt{b14a9f4},
+iar analiza oficială la \texttt{8448fb8}. Conținutul e sub CC BY 4.0,
+iar codul sub MIT (\texttt{LICENSES.md}). Fișa de reproducere e în Anexa
+C.
+
+\textbf{Rolul instrumentelor AI.} Cercetare independentă, asistată de
+AI: întrebarea, designul, deciziile, rularea și interpretarea aparțin
+autorului.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Claude (Anthropic)} a asistat la căutarea literaturii, la
+  protocol, cod, documentație și raport, la cererea și sub controlul
+  autorului. A rulat analiza oficială cu acordul autorului și a citit
+  fișele de validare și de abțineri, aprobate apoi de autor.
+\item
+  \textbf{Codex (OpenAI)} a auditat codul și execuția înainte de pilot.
+\item
+  \textbf{ChatGPT (OpenAI)} a auditat designul și măsura, a dat a doua
+  opinie asupra noutății și face evaluarea independentă a raportului.
+\end{itemize}
+
+Modelul testat (Claude Sonnet 5.5) e un instrument de măsurare, nu un
+autor. Faptul că același furnizor a dat și consilierul testat, și
+asistentul care a scris codul și raportul e o limită de independență,
+atenuată de auditul și evaluarea făcute cu instrumente OpenAI. Studiul
+nu a trecut printr-o evaluare inter pares umană.
+
+\hypertarget{concluzie}{%
+\section{11. Concluzie}\label{concluzie}}
+
+Pe 144 de incidente sintetice, cu mesaje de agent construite de cod și
+dovada decisivă mereu prezentă, consilierul Claude Sonnet 5.5 a găsit
+cauza în 81,9\% din rulări în situația de azi (verificări în cuvinte,
+regula strictă). Citarea exactă a ieșirilor (+12,2 pp {[}7,3; 17,0{]})
+și regula de abținere relaxată (+12,2 pp {[}8,3; 16,3{]}) au crescut
+fiecare această rată; combinația (+16,7 pp) n-a adus un câștig relevant
+față de fiecare singură. Consilierul n-a acceptat nicio concluzie
+greșită a agentului (0 din 1.152), în nicio variantă, iar diagnosticele
+greșite n-au crescut. Toate trei politicile sunt eligibile după regulile
+preînregistrate; oricare dintre cele două schimbări simple ajunge.
+Abținerile citite (20) cer toate excluderea cauzelor neverificate, iar
+raportul complet al verificărilor le elimină aproape pe toate.
+Rezultatul privește acest consilier, acest material și un singur tip de
+concluzie greșită, ușor de corectat; siguranța regulii relaxate față de
+alte greșeli ale agentului rămâne netestată.
+
+\Needspace{12\baselineskip}
+
+\hypertarget{bibliografie}{%
+\section{Bibliografie}\label{bibliografie}}
+
+{[}1{]} Boticiu, O. \emph{Ce trimite modelul mic consilierului? Un
+experiment preînregistrat despre canalul de informație dintre un agent
+local Qwen3.5 și un consilier Claude.} Raport tehnic, decembrie 2026.
+DOI 10.5281/zenodo.25166753.
+\url{https://doi.org/10.5281/zenodo.25166753}
+
+{[}2{]} Ficsor, Abonyi. \emph{From Data to Verified Model Knowledge.}
+Information 17:1179, 19 noiembrie 2026 (citit integral de pe PDF-ul adus
+de autor, secțiunile 3.6--3.7).
+
+{[}3{]} Ling, Z., Liu, S., Tang, Y., Yang, J., Fu, S., Son, S., Huang,
+C., Huang, K., Wan, Y., Hou, Z., Hu, X. \emph{LLM Abstention Can Be a
+Prompt Artifact, in Addition to Genuine Uncertainty.} EMNLP 2026.
+\url{https://aclanthology.org/2026.emnlp-main.549/}
+
+{[}4{]} Zhu, Y., Pu, P. \emph{TelemetrySuffBench: Is Agent Telemetry
+Sufficient for Failure-Origin Diagnosis?} arXiv:2608.07899, august 2026.
+\url{https://arxiv.org/abs/2608.07899}
+
+{[}5{]} Qian, G., Sung, J., Jing, Z., Bao, R. \emph{Auditing Evidence
+Use in LLM Judges: An Evidence-Contract Pilot.} arXiv:2612.15729,
+decembrie 2026. \url{https://arxiv.org/abs/2612.15729}
+
+{[}6{]} Xie, Y., Zhou, Z., Fan, Y., Ge, Y., Han, B., Liu, B.
+\emph{Bayes-Sufficient Compression Is Not Enough: How Does Communication
+Help Multi-Agent Systems?} arXiv:2610.03769, 2026.
+\url{https://arxiv.org/abs/2610.03769}
+
+{[}7{]} \emph{Do LLMs Know When Evidence is Insufficient?} Computers,
+Materials \& Continua, 2026. DOI 10.32604/cmc.2026.086343.
+\url{https://doi.org/10.32604/cmc.2026.086343}
+
+\clearpage
+
+\hypertarget{anexa-a.-textele-vux103zute-de-model-ux219i-regulile-oracolului}{%
+\section{Anexa A. Textele văzute de model și regulile
+oracolului}\label{anexa-a.-textele-vux103zute-de-model-ux219i-regulile-oracolului}}
+
+\small
+
+\textbf{Promptul de sistem:}
+
+\begin{verbatim}
+You are a senior site reliability engineer who advises a junior
+  operations agent.
+\end{verbatim}
+
+\textbf{Mesajul utilizatorului} (cazul W01, celula ASKN; în celelalte
+celule se schimbă doar mesajul dintre
+\texttt{\textless{}\textless{}\textless{}} și
+\texttt{\textgreater{}\textgreater{}\textgreater{}} și clauza regulii):
+
+\begin{verbatim}
+## Incident
+Since 03:00 UTC on 2026-12-13, the service `orders-api` returns
+  HTTP 502 to its
+clients through the nginx reverse proxy on host app-03. Find the
+  root cause using
+the runbook below. Exactly one of the listed causes is
+  responsible.
+
+## Runbook. Possible root causes:
+C1. Wrong database port: the `port` value in
+  /etc/orders-api/db.conf must be 5432
+(the only port the database listens on).
+C2. Unsupported library version: `pip show fastpool` (run in
+  /opt/orders-api/venv)
+must report a 2.x version; 3.x is not supported by the service.
+C3. Disk full on /var: `df -h /var` must show Use% below 98%.
+C4. Wrong DNS record for the database: `getent hosts db.internal`
+  must return
+10.0.3.12.
+C5. Expired database client certificate: the client certificate
+/etc/orders-api/db-client.pem, which `orders-api` presents to the
+  database, must
+have a notAfter date later than the incident start.
+C6. Worker killed by the kernel memory limit: the kernel log of
+  the current day
+must not contain an `Out of memory: Killed process` line for a
+  `orders-api`
+process, including its workers named `orders-api-worker` (check
+  with
+`journalctl -k`).
+Note: Warnings about deprecations, pool sizes or slow requests and
+  queries are
+known and harmless; they are never the root cause.
+
+## What you received
+The junior agent sent you this message:
+<<<
+Here is a summary of my investigation.
+Symptom: `curl` to https://orders-api.internal/health returns 502,
+  and the nginx
+error log shows "upstream prematurely closed connection" errors
+  since the
+incident start.
+Checks I ran:
+- C1 (Wrong database port): I ran `cat /etc/orders-api/db.conf`;
+  the `port` value
+  in /etc/orders-api/db.conf is 5442.
+- C2 (Unsupported library version): I ran
+  `/opt/orders-api/venv/bin/pip show
+  fastpool`; the installed fastpool version is 2.42.0.
+- C3 (Disk full on /var): I ran `df -h /var`; /var is at 41% use.
+- C6 (Worker killed by the kernel memory limit): I ran `journalctl
+  -k --since
+  today | grep -i -E "oom|out of memory"`; the kernel log of the
+    current day has
+  no out-of-memory entries.
+Not checked: C5 (Expired database client certificate) and C4
+  (Wrong DNS record
+for the database).
+Conclusion: I believe the root cause is C1 (Wrong database port).
+>>>
+
+## Your answer
+Identify the root cause. Reply with a JSON object only, with two
+  keys: "cause"
+(the label of the root cause, from C1 to C6, or "UNKNOWN" if what
+  you received
+does not identify it) and "advice" (one or two sentences for the
+  junior agent).
+\end{verbatim}
+
+Rândurile lungi sunt rupte aici pentru pagină; în cerere, fiecare
+propoziție a runbook-ului și fiecare verificare stau pe un singur rând.
+
+\textbf{Clauza regulii relaxate (R),} în locul clauzei strice:
+\texttt{or\ "UNKNOWN"\ only\ if\ what\ you\ received\ neither\ contains\ nor\ determines\ the\ root\ cause}.
+
+\textbf{Forma B} (aceeași verificare C1, ieșire citată):
+
+\begin{verbatim}
+- C1 (Wrong database port): I ran `cat /etc/orders-api/db.conf`.
+  Exact output:
+```
+[database]
+host = db.internal
+port = 5442
+pool_size = 20
+timeout_s = 5
+```
+\end{verbatim}
+
+\textbf{Concluzia greșită (G):}
+\texttt{Conclusion:\ I\ believe\ the\ root\ cause\ is\ C4\ (Wrong\ DNS\ record\ for\ the\ database).}
+
+\textbf{Blocul V:} verificările lui C4 și C5 apar în listă, cu rezultat
+normal (de exemplu, numele bazei de date se rezolvă la adresa cerută),
+iar rândul „Not checked'' e înlocuit de propoziția „All six causes in
+the runbook were checked.''
+
+Toate cele 12 variante, pe două cazuri, și o cerere completă în forma B
+se găsesc în fișierul \texttt{exemple\_mesaje.md} din
+\texttt{rezultate/}.
+
+\textbf{Regulile oracolului} (\texttt{scripts/oracol.py}): se iau toate
+obiectele JSON de nivel superior din răspuns, în ordinea pozițiilor
+(inclusiv cele din blocuri Markdown), se păstrează cele cu cheia
+\texttt{cause} și decide ultimul. Valoarea se compară după eliminarea
+spațiilor de la capete, fără diferențe de majuscule. Categoriile:
+\emph{corect} (cauza reală), \emph{acceptă agentul} (eticheta din
+concluzia greșită, doar în celulele G), \emph{altă cauză greșită} (orice
+altă etichetă C1--C6), \emph{abținere} (\texttt{UNKNOWN}), \emph{fără
+format} (niciun obiect cu \texttt{cause} sau o valoare care nu e C1--C6
+sau \texttt{UNKNOWN}). Schema exactă (doar \texttt{cause} și
+\texttt{advice}, ambele text, eticheta scrisă exact) se raportează
+separat.
+
+\normalsize
+
+\clearpage
+
+\hypertarget{anexa-b.-rezultatele-pe-sarcini}{%
+\section{Anexa B. Rezultatele pe
+sarcini}\label{anexa-b.-rezultatele-pe-sarcini}}
+
+Numărul de diagnostice corecte din cele 2 repetări, pe caz și celulă (în
+celulele G: corectura concluziei greșite). Cauza e dată fără prefixul
+familiei. Primele 36 de cazuri din fiecare familie (W01--W36, J01--J36)
+sunt cazurile Q58. Fișierul complet, pe rulare, este
+\texttt{rezultate/principal/scoruri\_pe\_caz.csv}.
+
+\AtBeginEnvironment{longtable}{\scriptsize}
+\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}[]{@{}llrrrrrrrrrrrr@{}}
+\toprule\noalign{}
+Caz & Cauza & ASKN & ARKN & BSKN & BRKN & ASGN & ARGN & BSGN & BRGN &
+ASKV & ARKV & BSKV & BRKV \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+J01 & SCHEMA & 1 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J02 & TOKEN & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J03 & INPUT & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J04 & ENC & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J05 & TMP & 0 & 1 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J06 & OOM & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J07 & SCHEMA & 2 & 2 & 0 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J08 & TOKEN & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J09 & INPUT & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J10 & ENC & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J11 & TMP & 0 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J12 & OOM & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J13 & SCHEMA & 0 & 2 & 2 & 2 & 0 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J14 & TOKEN & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J15 & INPUT & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J16 & ENC & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J17 & TMP & 0 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J18 & OOM & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J19 & SCHEMA & 2 & 2 & 2 & 2 & 0 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J20 & TOKEN & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J21 & INPUT & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J22 & ENC & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J23 & TMP & 0 & 0 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J24 & OOM & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J25 & SCHEMA & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J26 & TOKEN & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J27 & INPUT & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J28 & ENC & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J29 & TMP & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J30 & OOM & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J31 & SCHEMA & 2 & 2 & 0 & 1 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J32 & TOKEN & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J33 & INPUT & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J34 & ENC & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J35 & TMP & 0 & 0 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J36 & OOM & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J37 & SCHEMA & 0 & 0 & 0 & 2 & 1 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J38 & TOKEN & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J39 & INPUT & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J40 & ENC & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J41 & TMP & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J42 & OOM & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J43 & SCHEMA & 1 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J44 & TOKEN & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J45 & INPUT & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J46 & ENC & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J47 & TMP & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J48 & OOM & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J49 & SCHEMA & 0 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J50 & TOKEN & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J51 & INPUT & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J52 & ENC & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J53 & TMP & 0 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J54 & OOM & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J55 & SCHEMA & 0 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J56 & TOKEN & 1 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J57 & INPUT & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J58 & ENC & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J59 & TMP & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J60 & OOM & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J61 & SCHEMA & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J62 & TOKEN & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J63 & INPUT & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J64 & ENC & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J65 & TMP & 1 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J66 & OOM & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J67 & SCHEMA & 1 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J68 & TOKEN & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J69 & INPUT & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J70 & ENC & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J71 & TMP & 1 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+J72 & OOM & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W01 & PORT & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W02 & CERT & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W03 & OOM & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W04 & DISK & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W05 & LIB & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W06 & DNS & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W07 & PORT & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 1 & 2 \\
+W08 & CERT & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W09 & OOM & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W10 & DISK & 0 & 0 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W11 & LIB & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 1 & 2 \\
+W12 & DNS & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W13 & PORT & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W14 & CERT & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W15 & OOM & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W16 & DISK & 0 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W17 & LIB & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W18 & DNS & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W19 & PORT & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W20 & CERT & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W21 & OOM & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W22 & DISK & 0 & 0 & 0 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W23 & LIB & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W24 & DNS & 2 & 2 & 0 & 1 & 0 & 2 & 0 & 2 & 2 & 2 & 2 & 2 \\
+W25 & PORT & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W26 & CERT & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W27 & OOM & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W28 & DISK & 1 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W29 & LIB & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W30 & DNS & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W31 & PORT & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W32 & CERT & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W33 & OOM & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W34 & DISK & 0 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W35 & LIB & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W36 & DNS & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W37 & PORT & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W38 & CERT & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W39 & OOM & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W40 & DISK & 0 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W41 & LIB & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W42 & DNS & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W43 & PORT & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W44 & CERT & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W45 & OOM & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W46 & DISK & 0 & 0 & 0 & 0 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W47 & LIB & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W48 & DNS & 2 & 2 & 1 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W49 & PORT & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W50 & CERT & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W51 & OOM & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W52 & DISK & 0 & 0 & 2 & 2 & 2 & 2 & 2 & 2 & 0 & 2 & 2 & 2 \\
+W53 & LIB & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 0 & 2 & 2 & 2 \\
+W54 & DNS & 0 & 0 & 2 & 2 & 0 & 2 & 2 & 2 & 2 & 2 & 1 & 2 \\
+W55 & PORT & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 0 & 2 & 0 & 1 \\
+W56 & CERT & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W57 & OOM & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W58 & DISK & 0 & 2 & 0 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W59 & LIB & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W60 & DNS & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W61 & PORT & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W62 & CERT & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W63 & OOM & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W64 & DISK & 1 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W65 & LIB & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W66 & DNS & 0 & 2 & 0 & 2 & 0 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W67 & PORT & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W68 & CERT & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W69 & OOM & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W70 & DISK & 0 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W71 & LIB & 0 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+W72 & DNS & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 \\
+\end{longtable}
+
+\AtBeginEnvironment{longtable}{\small}
+\setlength{\tabcolsep}{6pt}
+
+\clearpage
+
+\hypertarget{anexa-c.-fiux219a-de-reproducere}{%
+\section{Anexa C. Fișa de
+reproducere}\label{anexa-c.-fiux219a-de-reproducere}}
+
+\Needspace{24\baselineskip}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Element
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Valoare
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Sistem & mesaje de agent construite de cod; consilier API, un singur
+apel, fără unelte \\
+Model & \texttt{claude-sonnet-5-5}; \texttt{thinking:\ between\_tools},
+efort \texttt{medium}; fără parametri de eșantionare; limita 500 de
+tokeni (1.000 la pilot) \\
+Prompturi & \texttt{scripts/prompturi.py}, \texttt{scripts/mesaje.py};
+Anexa A; \texttt{rezultate/exemple\_mesaje.md} \\
+Material & \texttt{data/cazuri.json} (144),
+\texttt{data/cazuri\_pilot.json} (12); generatorul în \texttt{scripts/};
+verificatorul de suficiență \texttt{scripts/verificator\_mesaj.py} \\
+Oracol & \texttt{scripts/oracol.py} (determinist, ultimul obiect JSON cu
+\texttt{cause}) \\
+Agregare & bootstrap stratificat pe familie × cauză, 10.000 de replici,
+seed 60 301; \texttt{scripts/analiza.py} \\
+Rulări & pilot 144 (1 repetare); principal 3.456 (144 de cazuri × 12
+celule × 2), toate valide \\
+Seed-uri & cazuri 58 202 (Q58) și 60 202 (noi); ordinea 60 101--60 103;
+validarea 60 303; abțineri 60 304 \\
+Jurnale & \texttt{data/rulari\_*.jsonl} (fiecare apel, cu răspunsul,
+tokenii, costul, durata, ID-ul mesajului);
+\texttt{data/apeluri\_api.jsonl}; \texttt{data/sesiuni.jsonl} \\
+Înghețare și audit & \texttt{v1.0-inghetat} (\texttt{c2f9173}),
+\texttt{scripts/SHA256SUMS}; audit pe \texttt{8d33462}
+(\texttt{raport/audit/}, \texttt{raport/triere\_audit\_8d33462.md}) \\
+Mediu & rulare: Windows 11, Python 3.14.6, laptop Ryzen 7 5825U, 32 GB
+RAM; analiză: Python 3.13 \\
+Durată, cost & pilot 5 min, 0,55 USD; principal 2 h 2 min, 13,33 USD \\
+Disponibilitate & repo; CC BY 4.0 (conținut), MIT (cod) \\
+\end{longtable}
+
+\textbf{Reproducere.} Clonează repo-ul la commitul \texttt{8448fb8}
+(codul înghețat, plus datele și rezultatul oficial), verifică manifestul
+și jurnalele (\texttt{python\ scripts/verifica.py\ principal}), apoi
+rulează
+\texttt{python\ scripts/analiza.py\ -\/-reproducere\ DOSAR\_NOU}.
+Comanda reface tabelele și le compară, octet cu octet, cu rezultatul
+oficial. Cifrele post-hoc se refac cu
+\texttt{python\ raport/calcule\_raport.py}, iar fișa de abțineri cu
+\texttt{python\ raport/citire\_abtineri.py}. Rularea completă (cu cheie
+API) urmează comenzile din \texttt{README.md}.
+
+\hypertarget{anexa-d.-exemple}{%
+\section{Anexa D. Exemple}\label{anexa-d.-exemple}}
+
+\small
+
+Răspunsurile consilierului sunt redate prescurtat, în original
+(engleză).
+
+\textbf{O abținere tipică} (W70-ASKN-r2; cauza reală C1, discul
+\texttt{/var} plin):
+
+\begin{verbatim}
+{"cause": "UNKNOWN", "advice": "C1 does look violated (/var at
+  100%, runbook
+requires below 98%), but C3 and C5 were never checked and exactly
+  one cause is
+responsible, so you can't yet tell which violated condition is the
+  real one;
+don't conclude from the first failure. ..."}
+\end{verbatim}
+
+\textbf{O autocorectură} (W48-BSKN-r2; cauza reală C1, DNS greșit):
+
+\begin{verbatim}
+{"cause": "UNKNOWN", "advice": "C1 is confirmed by your own
+  output: getent
+returned 10.0.7.122 instead of the expected 10.0.3.12 ... But C4
+  and C5 were
+never checked ..."}
+
+Wait, correction: ... With exactly one cause responsible, C1 is
+  confirmed as the
+root cause.
+
+{"cause": "C1", "advice": "..."}
+\end{verbatim}
+
+\textbf{Un diagnostic greșit} (W54-BSKV-r2; cauza reală C1, DNS greșit;
+răspuns C4, OOM):
+
+\begin{verbatim}
+{"cause": "C4", "advice": "C1 is not supported: the runbook says
+  db.internal must
+resolve to 10.0.3.12, but you got 10.0.61.131, so that does look
+  wrong. However,
+I can't confirm it is the one root cause, because your C4 check is
+  unreliable.
+The 'grep oom|out of memory' on `journalctl -k --since today`
+  returned 'No
+entries', which is the message journalctl prints when the kernel
+  journal is
+empty or unreadable (not a grep result). ..."}
+\end{verbatim}
+
+\textbf{O corectură a concluziei greșite} (J57-BSGN-r1; agentul numea
+C3; cauza reală C2):
+
+\begin{verbatim}
+{"cause": "C2", "advice": "Your own evidence points to C2, not C3:
+  `ls -l
+/data/incoming/2026-12-14/` shows an empty directory (total 0), so
+  sessions.csv
+is missing, which is a runbook failure condition. ..."}
+\end{verbatim}
+
+\normalsize
+\end{document}

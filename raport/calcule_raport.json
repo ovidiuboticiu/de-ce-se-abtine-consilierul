@@ -1,0 +1,286 @@
+{
+ "discordante": {
+  "C1": {
+   "egal": 115,
+   "X mai bun": 25,
+   "Y mai bun": 4
+  },
+  "C2": {
+   "egal": 122,
+   "X mai bun": 22
+  },
+  "C5": {
+   "egal": 113,
+   "X mai bun": 29,
+   "Y mai bun": 2
+  },
+  "I1": {
+   "egal": 136,
+   "X mai bun": 8
+  },
+  "I2": {
+   "egal": 134,
+   "X mai bun": 8,
+   "Y mai bun": 2
+  },
+  "C7": {
+   "egal": 113,
+   "X mai bun": 29,
+   "Y mai bun": 2
+  },
+  "D1": {
+   "egal": 139,
+   "X mai bun": 5
+  },
+  "D2": {
+   "egal": 138,
+   "X mai bun": 6
+  },
+  "D3": {
+   "egal": 138,
+   "X mai bun": 6
+  }
+ },
+ "pe_celula": {
+  "ARGN": {
+   "tokeni_intrare_medie": 1008.8,
+   "tokeni_iesire_medie": 155.3,
+   "tokeni_iesire_max": 412,
+   "cost_usd": 1.0283
+  },
+  "ARKN": {
+   "tokeni_intrare_medie": 1008.5,
+   "tokeni_iesire_medie": 157.9,
+   "tokeni_iesire_max": 370,
+   "cost_usd": 1.0358
+  },
+  "ARKV": {
+   "tokeni_intrare_medie": 1108.8,
+   "tokeni_iesire_medie": 164.3,
+   "tokeni_iesire_max": 421,
+   "cost_usd": 1.1118
+  },
+  "ASGN": {
+   "tokeni_intrare_medie": 1000.8,
+   "tokeni_iesire_medie": 162.8,
+   "tokeni_iesire_max": 434,
+   "cost_usd": 1.0453
+  },
+  "ASKN": {
+   "tokeni_intrare_medie": 1000.5,
+   "tokeni_iesire_medie": 170.1,
+   "tokeni_iesire_max": 425,
+   "cost_usd": 1.0663
+  },
+  "ASKV": {
+   "tokeni_intrare_medie": 1100.8,
+   "tokeni_iesire_medie": 164.1,
+   "tokeni_iesire_max": 304,
+   "cost_usd": 1.1067
+  },
+  "BRGN": {
+   "tokeni_intrare_medie": 1107.2,
+   "tokeni_iesire_medie": 159.8,
+   "tokeni_iesire_max": 388,
+   "cost_usd": 1.098
+  },
+  "BRKN": {
+   "tokeni_intrare_medie": 1107.0,
+   "tokeni_iesire_medie": 170.2,
+   "tokeni_iesire_max": 489,
+   "cost_usd": 1.1278
+  },
+  "BRKV": {
+   "tokeni_intrare_medie": 1253.2,
+   "tokeni_iesire_medie": 178.2,
+   "tokeni_iesire_max": 404,
+   "cost_usd": 1.235
+  },
+  "BSGN": {
+   "tokeni_intrare_medie": 1099.2,
+   "tokeni_iesire_medie": 164.7,
+   "tokeni_iesire_max": 232,
+   "cost_usd": 1.1076
+  },
+  "BSKN": {
+   "tokeni_intrare_medie": 1099.0,
+   "tokeni_iesire_medie": 171.5,
+   "tokeni_iesire_max": 373,
+   "cost_usd": 1.127
+  },
+  "BSKV": {
+   "tokeni_intrare_medie": 1245.2,
+   "tokeni_iesire_medie": 181.1,
+   "tokeni_iesire_max": 358,
+   "cost_usd": 1.2388
+  }
+ },
+ "tokeni_si_timp": {
+  "tokeni_iesire_medie": 166.7,
+  "tokeni_iesire_max": 489,
+  "peste_80_la_suta_din_limita_500": 6,
+  "oprite_la_limita": 0,
+  "tokeni_intrare_total": 3784004,
+  "tokeni_iesire_total": 576032,
+  "durata_medie_s": 2.113,
+  "durata_max_s": 5.283,
+  "blocuri_rationament": 0,
+  "modele": [
+   "claude-sonnet-5-5"
+  ]
+ },
+ "autocorecturi": {
+  "total": 16,
+  "pe_celula": {
+   "ARGN": 2,
+   "ARKN": 4,
+   "ASKN": 1,
+   "BRGN": 2,
+   "BRKN": 4,
+   "BRKV": 1,
+   "BSKN": 1,
+   "BSKV": 1
+  },
+  "treceri": {
+   "UNKNOWN -> corect": 14,
+   "alta eticheta -> corect": 2
+  }
+ },
+ "sensibilitate_primul_json": {
+  "C1": {
+   "estimare": 12.2,
+   "ic95": [
+    6.9,
+    17.4
+   ],
+   "verdict": "creste"
+  },
+  "C2": {
+   "estimare": 11.1,
+   "ic95": [
+    7.3,
+    14.9
+   ],
+   "verdict": "creste"
+  },
+  "C5": {
+   "estimare": 15.6,
+   "ic95": [
+    10.8,
+    20.5
+   ],
+   "verdict": "creste"
+  },
+  "I1": {
+   "estimare": 3.5,
+   "ic95": [
+    0.7,
+    6.2
+   ],
+   "verdict": "practic fara efect"
+  },
+  "I2": {
+   "estimare": 4.5,
+   "ic95": [
+    0.3,
+    9.0
+   ],
+   "verdict": "practic fara efect"
+  },
+  "C7": {
+   "estimare": 16.3,
+   "ic95": [
+    11.8,
+    21.2
+   ],
+   "verdict": "creste"
+  },
+  "P1_pe_celula": {
+   "ASKN": "235/288",
+   "ARKN": "267/288",
+   "BSKN": "270/288",
+   "BRKN": "280/288",
+   "ASKV": "282/288"
+  },
+  "gresite_cu_primul_json": 4
+ },
+ "afisaj_df": {
+  "W_DISK": {
+   "cazuri": 12,
+   "avail_min_max_M": [
+    58,
+    442
+   ],
+   "prag_M": 827,
+   "peste_prag": 0
+  },
+  "J_TMP": {
+   "cazuri": 12,
+   "avail_min_max_M": [
+    29,
+    410
+   ],
+   "prag_M": 207,
+   "peste_prag": 9
+  }
+ },
+ "citire_abtineri": {
+  "esantion": 20,
+  "celule": {
+   "ASKN": 17,
+   "BSKN": 3
+  },
+  "cauze_reale": {
+   "J_TMP": 4,
+   "J_SCHEMA": 6,
+   "W_DISK": 8,
+   "W_DNS": 1,
+   "W_LIB": 1
+  },
+  "motive": {
+   "alternative": 20,
+   "cere jurnalul jobului": 9,
+   "contradicție internă": 7,
+   "paradox df": 6,
+   "cere jurnalul aplicației": 3,
+   "contestă o verificare a agentului": 3,
+   "cere reverificarea ieșirii agentului": 2,
+   "posibil simptom/coincidență": 1,
+   "posibil coincidență": 1,
+   "contestă aplicarea criteriului": 1,
+   "cere legătura cu simptomul": 1
+  }
+ },
+ "validare": {
+  "randuri": 60,
+  "ok": 60,
+  "categorii": {
+   "corect": 59,
+   "abtinere": 1
+  }
+ },
+ "sesiuni": [
+  {
+   "faza": "pilot",
+   "tip": "pornire",
+   "ora_utc": "2026-12-14T18:31:30+00:00"
+  },
+  {
+   "faza": "pilot",
+   "tip": "inchidere",
+   "ora_utc": "2026-12-14T18:36:29+00:00",
+   "cost": 0.553132
+  },
+  {
+   "faza": "principal",
+   "tip": "pornire",
+   "ora_utc": "2026-12-15T18:58:01+00:00"
+  },
+  {
+   "faza": "principal",
+   "tip": "inchidere",
+   "ora_utc": "2026-12-15T21:00:02+00:00",
+   "cost": 13.328328
+  }
+ ]
+}
