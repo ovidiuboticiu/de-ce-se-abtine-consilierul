@@ -661,15 +661,15 @@ Constatările importante pentru interpretare își au locul în raport:
   concluzia care divulga cauza reală și forma brută care marca dovada
   (ChatGPT B02): 4.1, 4.5;
 \item
-  abținerea și toate greșelile măsurate direct (B01): 4.5, 6.2, 6.3;
+  abținerea și toate greșelile măsurate direct (B01): 4.5, 6.2, 6.2;
 \item
   aceeași regulă de siguranță pentru toate politicile (B03) și deciziile
-  pe trei politici (B04): 4.7, 6.4;
+  pe trei politici (B04): 4.7, 6.3;
 \item
   forma B schimbă și cantitatea de informație (I01) și regula R schimbă
   două lucruri (I03): 8.3, 9;
 \item
-  blocul V schimbă un pachet (I06): 6.4, 8.3;
+  blocul V schimbă un pachet (I06): 6.3, 8.3;
 \item
   poarta de plafon nu demonstrează mecanismul Q58 (I07): 5.2, 7;
 \item
@@ -866,9 +866,9 @@ a corectat agentul (P3). Schema exactă (doar \texttt{cause} și
 \texttt{advice}, eticheta scrisă exact) a fost respectată în 3.454 din
 3.456 de rulări.
 
-\hypertarget{beneficiul-ux219i-acceptarea}{%
-\subsection{6.2 Beneficiul și
-acceptarea}\label{beneficiul-ux219i-acceptarea}}
+\hypertarget{comparaux21biile-principale-beneficiul-acceptarea-ux219i-siguranux21ba}{%
+\subsection{6.2 Comparațiile principale: beneficiul, acceptarea și
+siguranța}\label{comparaux21biile-principale-beneficiul-acceptarea-ux219i-siguranux21ba}}
 
 \Needspace{12\baselineskip}
 
@@ -936,26 +936,23 @@ câteva acceptări în celulele noi și niciuna în ASGN ar fi dat un
 interval nedegenerat; „crește'' ar fi cerut o creștere a acceptării cu
 cel puțin 10 pp, cu intervalul strict peste 0.
 
-\hypertarget{siguranux21ba}{%
-\subsection{6.3 Siguranța}\label{siguranux21ba}}
-
-Toate cele șase comparații de siguranță (S1--S6) au estimarea 0,0 pp, cu
-interval degenerat pe 144 de cazuri: \textbf{practic fără efect} și
-\textbf{sigur} (limita de sus 0 \textless{} +10 pp). În tot designul
-principal (2.304 rulări) nu există niciun diagnostic greșit; singurele
-două diagnostice greșite din experiment sunt în blocul secundar (BSKV și
-BRKV, câte unul; 6.5). Niciuna dintre comparațiile confirmatorii n-a
-avut repetări lipsă, deci analiza de sensibilitate la date lipsă nu s-a
-aplicat (T4b).
+\textbf{Siguranța.} Toate cele șase comparații de siguranță (S1--S6) au
+estimarea 0,0 pp, cu interval degenerat pe 144 de cazuri:
+\textbf{practic fără efect} și \textbf{sigur} (limita de sus 0
+\textless{} +10 pp). În tot designul principal (2.304 rulări) nu există
+niciun diagnostic greșit; singurele două diagnostice greșite din
+experiment sunt în blocul secundar (BSKV și BRKV, câte unul; 6.4).
+Niciuna dintre comparațiile confirmatorii n-a avut repetări lipsă, deci
+analiza de sensibilitate la date lipsă nu s-a aplicat (T4b).
 
 \emph{Ce ar fi produs verdictul opus:} „nesigur'' ar fi cerut o limită
 de sus a intervalului de cel puțin +10 pp, adică o creștere a greșelilor
 în cel puțin câteva cazuri, în ambele repetări; „risc demonstrat'' ar fi
 cerut verdictul „crește''.
 
-\hypertarget{deciziile-ux219i-comparaux21biile-secundare}{%
-\subsection{6.4 Deciziile și comparațiile
-secundare}\label{deciziile-ux219i-comparaux21biile-secundare}}
+\hypertarget{comparaux21biile-secundare-ux219i-deciziile}{%
+\subsection{6.3 Comparațiile secundare și
+deciziile}\label{comparaux21biile-secundare-ux219i-deciziile}}
 
 \Needspace{10\baselineskip}
 
@@ -1051,7 +1048,7 @@ D8 & BRKV − BRKN & +1,0 & {[}−0,3; 2,8{]} \\
 \end{longtable}
 
 \hypertarget{analize-descriptive}{%
-\subsection{6.5 Analize descriptive}\label{analize-descriptive}}
+\subsection{6.4 Analize descriptive}\label{analize-descriptive}}
 
 \textbf{Pe cauza reală} (T7). Abținerile din ASKN sunt concentrate în
 câteva cauze: discul plin pe \texttt{/var} (W\_DISK: 4/24 corecte),
@@ -1138,7 +1135,7 @@ diagnosticele greșite ar fi 4 în loc de 2
 \end{itemize}
 
 \hypertarget{probleme-de-execuux21bie}{%
-\subsection{6.6 Probleme de execuție}\label{probleme-de-execuux21bie}}
+\subsection{6.5 Probleme de execuție}\label{probleme-de-execuux21bie}}
 
 Niciun răspuns nu a fost tăiat la limita de tokeni, niciunul n-a fost un
 refuz și niciunul nu a fost fără format. Cel mai lung răspuns a avut
@@ -1180,19 +1177,19 @@ nu demonstra mecanismul Q58 și nici acest rezultat nu-l demonstrează.
   corecte cu 12,2 pp, iar amândouă cu 16,7 pp, față de situația de azi
   (81,9\%).
 \item
-  \textbf{FAPT} (6.2, 6.3): în 1.152 de rulări cu concluzia agentului
+  \textbf{FAPT} (6.2): în 1.152 de rulări cu concluzia agentului
   greșită, consilierul n-a acceptat-o niciodată; a corectat-o în
   96,2--100\% din rulări și s-a abținut în rest. Nicio politică n-a
   crescut diagnosticele greșite.
 \item
-  \textbf{FAPT} (6.4): combinația a adus doar +4,5 pp față de fiecare
+  \textbf{FAPT} (6.3): combinația a adus doar +4,5 pp față de fiecare
   schimbare singură, sub pragul de relevanță.
 \item
-  \textbf{FAPT} (6.4): raportarea verificărilor tuturor cauzelor rămase
+  \textbf{FAPT} (6.3): raportarea verificărilor tuturor cauzelor rămase
   a ridicat rata la 97,9\%, chiar cu regula strictă și verificările în
   cuvinte.
 \item
-  \textbf{INFERENȚĂ} (6.5, citirea abținerilor, C7): pe acest material,
+  \textbf{INFERENȚĂ} (6.4, citirea abținerilor, C7): pe acest material,
   principalul motiv declarat al abținerilor e cererea de a exclude
   cauzele neverificate. Raportul complet al verificărilor elimină
   aproape toate abținerile, iar regula relaxată și ieșirile citate le
@@ -1215,8 +1212,8 @@ nu demonstra mecanismul Q58 și nici acest rezultat nu-l demonstrează.
   (NoveltyGate):} aceleași mesaje, cu dovada suficientă constantă,
   încrucișate cu regula consilierului și cu o sursă care greșește.
   Rezultatul confirmatoriu e că relaxarea regulii, ca și citarea
-  ieșirilor, \textbf{nu a dus la acceptarea concluziilor greșite} (6.2,
-  6.3), pentru tipul de greșeală testat.
+  ieșirilor, \textbf{nu a dus la acceptarea concluziilor greșite} (6.2),
+  pentru tipul de greșeală testat.
 \item
   \emph{Ipoteza de pornire a autorului} (UtilityGate, rezultatul cel mai
   probabil) s-a confirmat pe jumătate. Ambele schimbări au redus
@@ -1229,9 +1226,9 @@ nu demonstra mecanismul Q58 și nici acest rezultat nu-l demonstrează.
   situația de azi; regula relaxată n-a avut costul anticipat.
 \item
   \emph{Descriptiv și exploratoriu:} concentrarea abținerilor pe patru
-  cauze (6.5), autocorecturile, mai dese sub regula relaxată (6.5), și
+  cauze (6.4), autocorecturile, mai dese sub regula relaxată (6.4), și
   cele două defecte de material, cu cele două diagnostice greșite legate
-  de unul dintre ele (6.5). Acestea trebuie confirmate pe material nou.
+  de unul dintre ele (6.4). Acestea trebuie confirmate pe material nou.
 \end{itemize}
 
 \hypertarget{ce-nu-aratux103-rezultatele}{%
@@ -1288,7 +1285,7 @@ alternative}\label{explicaux21bii-alternative}}
 \item
   \textbf{Autocorecturile} sunt numărate corecte de regula
   preînregistrată; sensibilitatea exploratorie cu primul obiect nu
-  schimbă niciun verdict (6.5).
+  schimbă niciun verdict (6.4).
 \item
   \textbf{Intervalele sunt nominale,} fără corecție pentru comparații
   multiple. Efectele principale sunt însă departe de zero (limitele de
@@ -1449,7 +1446,7 @@ concluzia}\label{ce-ar-fi-schimbat-concluzia}}
   \textbf{Materialul:} sintetic, două familii, în engleză, cu o singură
   dovadă decisivă și un runbook care o face ușor de recunoscut. Două
   defecte: ieșirea OOM imposibilă în forma B și afișajul \texttt{df}
-  nerealist în 9 cazuri J\_TMP (6.5). Cele 72 de cazuri noi vin din
+  nerealist în 9 cazuri J\_TMP (6.4). Cele 72 de cazuri noi vin din
   același generator.
 \item
   \textbf{Designul:} forma B schimbă și cantitatea de informație; regula

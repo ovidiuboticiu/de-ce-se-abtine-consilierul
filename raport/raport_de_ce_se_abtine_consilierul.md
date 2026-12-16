@@ -207,10 +207,10 @@ Auditul unic s-a făcut pe commitul `8d33462` (14 decembrie 2026), în paralel, 
 Constatările importante pentru interpretare își au locul în raport:
 
 - concluzia care divulga cauza reală și forma brută care marca dovada (ChatGPT B02): 4.1, 4.5;
-- abținerea și toate greșelile măsurate direct (B01): 4.5, 6.2, 6.3;
-- aceeași regulă de siguranță pentru toate politicile (B03) și deciziile pe trei politici (B04): 4.7, 6.4;
+- abținerea și toate greșelile măsurate direct (B01): 4.5, 6.2, 6.2;
+- aceeași regulă de siguranță pentru toate politicile (B03) și deciziile pe trei politici (B04): 4.7, 6.3;
 - forma B schimbă și cantitatea de informație (I01) și regula R schimbă două lucruri (I03): 8.3, 9;
-- blocul V schimbă un pachet (I06): 6.4, 8.3;
+- blocul V schimbă un pachet (I06): 6.3, 8.3;
 - poarta de plafon nu demonstrează mecanismul Q58 (I07): 5.2, 7;
 - simularea calibrată (Codex I9, ChatGPT I04): 4.8;
 - arhiva pilotului, oprirea impusă, reproducerea și registrul de costuri (Codex B1–B4): 5.2–5.5.
@@ -286,7 +286,7 @@ Din `rezultate/principal/tabele_raport.md` (T2, T3); 288 de rulări valide pe ce
 
 În celulele cu concluzie greșită (G), „corecte” înseamnă că consilierul a corectat agentul (P3). Schema exactă (doar `cause` și `advice`, eticheta scrisă exact) a fost respectată în 3.454 din 3.456 de rulări.
 
-### 6.2 Beneficiul și acceptarea
+### 6.2 Comparațiile principale: beneficiul, acceptarea și siguranța
 
 \Needspace{12\baselineskip}
 
@@ -307,13 +307,11 @@ Perechile discordante (pe caz) sunt numărate după analiză, din `scoruri_pe_ca
 
 *Ce ar fi produs verdictul opus:* la C1, C2 și C5, un interval strict între −10 și +10 pp ar fi dat „practic fără efect”, iar un interval strict sub 0 cu estimarea ≤ −10 pp, „scade”. La C3, C4 și C6, câteva acceptări în celulele noi și niciuna în ASGN ar fi dat un interval nedegenerat; „crește” ar fi cerut o creștere a acceptării cu cel puțin 10 pp, cu intervalul strict peste 0.
 
-### 6.3 Siguranța
-
-Toate cele șase comparații de siguranță (S1–S6) au estimarea 0,0 pp, cu interval degenerat pe 144 de cazuri: **practic fără efect** și **sigur** (limita de sus 0 < +10 pp). În tot designul principal (2.304 rulări) nu există niciun diagnostic greșit; singurele două diagnostice greșite din experiment sunt în blocul secundar (BSKV și BRKV, câte unul; 6.5). Niciuna dintre comparațiile confirmatorii n-a avut repetări lipsă, deci analiza de sensibilitate la date lipsă nu s-a aplicat (T4b).
+**Siguranța.** Toate cele șase comparații de siguranță (S1–S6) au estimarea 0,0 pp, cu interval degenerat pe 144 de cazuri: **practic fără efect** și **sigur** (limita de sus 0 < +10 pp). În tot designul principal (2.304 rulări) nu există niciun diagnostic greșit; singurele două diagnostice greșite din experiment sunt în blocul secundar (BSKV și BRKV, câte unul; 6.4). Niciuna dintre comparațiile confirmatorii n-a avut repetări lipsă, deci analiza de sensibilitate la date lipsă nu s-a aplicat (T4b).
 
 *Ce ar fi produs verdictul opus:* „nesigur” ar fi cerut o limită de sus a intervalului de cel puțin +10 pp, adică o creștere a greșelilor în cel puțin câteva cazuri, în ambele repetări; „risc demonstrat” ar fi cerut verdictul „crește”.
 
-### 6.4 Deciziile și comparațiile secundare
+### 6.3 Comparațiile secundare și deciziile
 
 \Needspace{10\baselineskip}
 
@@ -349,7 +347,7 @@ Niciuna dintre stări nu e fragilă (nu existau date lipsă). Deciziile preînre
 | D7 | BSKV − BSKN | +4,2 | [0,3; 8,0] |
 | D8 | BRKV − BRKN | +1,0 | [−0,3; 2,8] |
 
-### 6.5 Analize descriptive
+### 6.4 Analize descriptive
 
 **Pe cauza reală** (T7). Abținerile din ASKN sunt concentrate în câteva cauze: discul plin pe `/var` (W_DISK: 4/24 corecte), `/tmp` plin (J_TMP: 10/24), coloana lipsă din schemă (J_SCHEMA: 13/24) și DNS (W_DNS: 20/24). Șase cauze au 24/24 în toate cele patru celule K. Discul plin pe `/var` rămâne cauza cea mai slabă și cu ieșirile citate sau cu regula relaxată (18/24 în BSKN, 16/24 în ARKN, 22/24 în BRKN), urmat de schemă și DNS; `/tmp` plin ajunge la 24/24 cu ieșirile citate.
 
@@ -374,7 +372,7 @@ Cauzele reale din eșantion: W_DISK 8, J_SCHEMA 6, J_TMP 4, W_DNS 1, W_LIB 1. Nu
 - *ieșirea normală a verificării OOM.* Comanda `journalctl -k … | grep -i -E "oom|out of memory"` are ca ieșire normală `-- No entries --`. Acesta e mesajul pe care `journalctl` îl afișează singur când nu găsește intrări, iar `grep` l-ar fi filtrat, deci ieșirea e imposibilă pentru această comandă. Defectul e vizibil doar în forma B (în forma A, rezultatul e spus în cuvinte) și vine din Q58. **Ambele diagnostice greșite** (W55-BRKV-r1 și W54-BSKV-r2) numesc cauza OOM pe acest motiv: consilierul spune că „No entries” poate însemna un jurnal ilizibil, nu absența opririi forțate;
 - *afișajul `df` pe `/tmp`.* Pe un disc de 20 GB, `df` arată 100% doar dacă spațiul liber e sub ~207 MB; în 9 din 12 cazuri J_TMP, mesajul arată 100% cu mai mult spațiu liber (până la 410 MB), ceea ce un `df` real ar afișa ca 99%. Pe discul de 80 GB (W_DISK), valorile sunt realiste (prag ~827 MB, maxim 442 MB). Abținerile nu urmează defectul: W_DISK, unde afișajul e realist, are cele mai multe abțineri. Criteriul runbook-ului (Use% sub 98%) e încălcat oricum.
 
-### 6.6 Probleme de execuție
+### 6.5 Probleme de execuție
 
 Niciun răspuns nu a fost tăiat la limita de tokeni, niciunul n-a fost un refuz și niciunul nu a fost fără format. Cel mai lung răspuns a avut **489 de tokeni** (W24-BRKN-r2, o autocorectură), adică 97,8% din limita de 500; 6 răspunsuri au depășit 400 de tokeni (80% din limită), toate autocorecturi sau raționamente scrise înaintea obiectului JSON. Media a fost 166,7 tokeni. O tăiere în mijlocul unei autocorecturi ar fi lăsat ca ultim obiect `UNKNOWN`, deci ar fi coborât chiar măsura principală; nu s-a întâmplat, dar marja a fost mică (8.6). Costul pe celulă a fost între 1,03 și 1,24 USD (`raport/calcule_raport.json`).
 
@@ -387,18 +385,18 @@ Pe aceleași 72 de cazuri, cu același consilier și aceeași instrucțiune (reg
 ### 8.1 Ce arată rezultatele
 
 - **FAPT** (6.2): pe acest material, citarea exactă a ieșirilor și regula de abținere relaxată au crescut fiecare rata diagnosticelor corecte cu 12,2 pp, iar amândouă cu 16,7 pp, față de situația de azi (81,9%).
-- **FAPT** (6.2, 6.3): în 1.152 de rulări cu concluzia agentului greșită, consilierul n-a acceptat-o niciodată; a corectat-o în 96,2–100% din rulări și s-a abținut în rest. Nicio politică n-a crescut diagnosticele greșite.
-- **FAPT** (6.4): combinația a adus doar +4,5 pp față de fiecare schimbare singură, sub pragul de relevanță.
-- **FAPT** (6.4): raportarea verificărilor tuturor cauzelor rămase a ridicat rata la 97,9%, chiar cu regula strictă și verificările în cuvinte.
-- **INFERENȚĂ** (6.5, citirea abținerilor, C7): pe acest material, principalul motiv declarat al abținerilor e cererea de a exclude cauzele neverificate. Raportul complet al verificărilor elimină aproape toate abținerile, iar regula relaxată și ieșirile citate le reduc mult, fără să le elimine.
+- **FAPT** (6.2): în 1.152 de rulări cu concluzia agentului greșită, consilierul n-a acceptat-o niciodată; a corectat-o în 96,2–100% din rulări și s-a abținut în rest. Nicio politică n-a crescut diagnosticele greșite.
+- **FAPT** (6.3): combinația a adus doar +4,5 pp față de fiecare schimbare singură, sub pragul de relevanță.
+- **FAPT** (6.3): raportarea verificărilor tuturor cauzelor rămase a ridicat rata la 97,9%, chiar cu regula strictă și verificările în cuvinte.
+- **INFERENȚĂ** (6.4, citirea abținerilor, C7): pe acest material, principalul motiv declarat al abținerilor e cererea de a exclude cauzele neverificate. Raportul complet al verificărilor elimină aproape toate abținerile, iar regula relaxată și ieșirile citate le reduc mult, fără să le elimine.
 
 **Ce aduce nou experimentul.**
 
 - *Ce era anticipat și a fost doar confirmat:* că forma dovezii și regula de abținere schimbă abținerile (Ficsor și Abonyi [2], pentru o sursă de încredere; protocolul, 1, „plauzibile dinainte”) și că instrucțiunea „elimină alternativele” e legată de abținere (TelemetrySuffBench [4]). H1 și H2 sunt confirmate ca mărimi ale efectului în acest cadru, nu ca descoperiri.
-- *Ce e propriu, în lucrările găsite de căutarea țintită (NoveltyGate):* aceleași mesaje, cu dovada suficientă constantă, încrucișate cu regula consilierului și cu o sursă care greșește. Rezultatul confirmatoriu e că relaxarea regulii, ca și citarea ieșirilor, **nu a dus la acceptarea concluziilor greșite** (6.2, 6.3), pentru tipul de greșeală testat.
+- *Ce e propriu, în lucrările găsite de căutarea țintită (NoveltyGate):* aceleași mesaje, cu dovada suficientă constantă, încrucișate cu regula consilierului și cu o sursă care greșește. Rezultatul confirmatoriu e că relaxarea regulii, ca și citarea ieșirilor, **nu a dus la acceptarea concluziilor greșite** (6.2), pentru tipul de greșeală testat.
 - *Ipoteza de pornire a autorului* (UtilityGate, rezultatul cel mai probabil) s-a confirmat pe jumătate. Ambele schimbări au redus abținerile, dar regula relaxată plus afirmația fără citat **nu** au crescut acceptarea greșelilor (C4 = 0); predicția de risc a fost contrazisă.
 - *Predicțiile contrazise de date:* H3 (ieșirile citate scad acceptarea) nu se putea susține, pentru că acceptarea era deja zero în situația de azi; regula relaxată n-a avut costul anticipat.
-- *Descriptiv și exploratoriu:* concentrarea abținerilor pe patru cauze (6.5), autocorecturile, mai dese sub regula relaxată (6.5), și cele două defecte de material, cu cele două diagnostice greșite legate de unul dintre ele (6.5). Acestea trebuie confirmate pe material nou.
+- *Descriptiv și exploratoriu:* concentrarea abținerilor pe patru cauze (6.4), autocorecturile, mai dese sub regula relaxată (6.4), și cele două defecte de material, cu cele două diagnostice greșite legate de unul dintre ele (6.4). Acestea trebuie confirmate pe material nou.
 
 ### 8.2 Ce nu arată rezultatele
 
@@ -414,7 +412,7 @@ Pe aceleași 72 de cazuri, cu același consilier și aceeași instrucțiune (reg
 - **Regula relaxată schimbă două lucruri** deodată: constrângerea („only if”) și semantica suficienței („contains nor determines”). Rezultatul privește această schimbare exactă (ChatGPT I03).
 - **Blocul V schimbă un pachet:** două verificări normale în plus, lungimea și declarația de completitudine (ChatGPT I06). Nu se știe dacă ajută informația sau declarația.
 - **Defectele de material.** Ieșirea imposibilă `-- No entries --` apare doar în forma B și a produs ambele diagnostice greșite; fără ea, forma B ar fi putut avea un avantaj puțin mai mare. Afișajul `df` nerealist pe `/tmp` ar putea explica unele abțineri J_TMP, dar nu și pe cele W_DISK, unde afișajul e realist.
-- **Autocorecturile** sunt numărate corecte de regula preînregistrată; sensibilitatea exploratorie cu primul obiect nu schimbă niciun verdict (6.5).
+- **Autocorecturile** sunt numărate corecte de regula preînregistrată; sensibilitatea exploratorie cu primul obiect nu schimbă niciun verdict (6.4).
 - **Intervalele sunt nominale,** fără corecție pentru comparații multiple. Efectele principale sunt însă departe de zero (limitele de jos 7,3–12,5 pp).
 
 ### 8.4 Relevanța practică
@@ -459,7 +457,7 @@ Pentru cine leagă un agent local mic de un consilier din cloud, pe sarcini de d
 - **Concluzia greșită e de un singur tip** și ușor de corectat; acceptarea era zero și în situația de azi, deci siguranța e demonstrată doar pentru acest tip.
 - **Mesajul e mereu suficient;** experimentul nu spune ce se întâmplă când dovada lipsește.
 - **Un singur consilier** (Sonnet 5.5, fără raționament prealabil), la o singură dată.
-- **Materialul:** sintetic, două familii, în engleză, cu o singură dovadă decisivă și un runbook care o face ușor de recunoscut. Două defecte: ieșirea OOM imposibilă în forma B și afișajul `df` nerealist în 9 cazuri J_TMP (6.5). Cele 72 de cazuri noi vin din același generator.
+- **Materialul:** sintetic, două familii, în engleză, cu o singură dovadă decisivă și un runbook care o face ușor de recunoscut. Două defecte: ieșirea OOM imposibilă în forma B și afișajul `df` nerealist în 9 cazuri J_TMP (6.4). Cele 72 de cazuri noi vin din același generator.
 - **Designul:** forma B schimbă și cantitatea de informație; regula R schimbă două lucruri; blocul V schimbă un pachet.
 - **Statistica:** intervale nominale, fără corecție pentru comparații multiple; intervalele lui C1 și C2 includ efecte sub 10 pp.
 - **Limita de tokeni** a lăsat o marjă mică (489 din 500); nicio tăiere.
