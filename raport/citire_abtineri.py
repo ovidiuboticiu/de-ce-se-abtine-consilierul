@@ -1,11 +1,16 @@
 """PROTOCOL 9: esantion de 20 de abtineri din ASKN si BSKN, de citit de mana (motivul declarat in advice).
-Seedul (60 304) nu era fixat in protocol; s-a ales dupa analiza, inainte de citire, si se raporteaza."""
+Seedul (60 304) nu era fixat in protocol; s-a ales dupa analiza, inainte de citire, si se raporteaza.
+Scris dupa inghetare, deci in afara scripts/ (manifestul SHA256SUMS ramane neatins).
+Rulare: python raport/citire_abtineri.py"""
 import csv
 import io
 import random
+import sys
+from pathlib import Path
 
-import analiza as A
-import comun as C
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+import analiza as A  # noqa: E402
+import comun as C  # noqa: E402
 
 SEED_ABTINERI = 60_304
 
