@@ -177,7 +177,8 @@ Plafonul logic e deci 100% la P1 și 0% la P2: orice abținere la concluzie core
 | Limita de tokeni | 1.000 la pilot; **500** la rularea principală, fixată după pilot la cel puțin dublul celui mai lung răspuns din pilot (244) |
 | Prețurile | 2 USD / 10 USD pe milion de tokeni (intrare / ieșire), reverificate înainte de înghețare |
 | Plafonul de cost | 3 USD la pilot; 34 USD la rularea principală (costul maxim absolut × 1,25) |
-| Mediul de rulare | laptop Acer Aspire Lite 15, Ryzen 7 5825U, 32 GB RAM; Windows 11 și Python 3.14.6 (citite din jurnalul sesiunilor); hardware-ul declarat de autor |
+| Unde a rulat modelul | pe serverele Anthropic, prin API (hardware necunoscut, fără influență din partea laptopului) |
+| Mediul scripturilor | laptop Acer Aspire Lite 15, Ryzen 7 5825U, 32 GB RAM; Windows 11, Python 3.14.6 (citite din jurnalul sesiunilor) |
 | Mediul analizei | Python 3.13 (mediul de lucru al lui Claude), pe datele urcate în repo de pe laptop |
 | Datele | pilotul pe 14 decembrie 2026 (18:31–18:36 UTC); rularea principală pe 15 decembrie 2026 (18:58–21:00 UTC); analiza pe 15 decembrie, la 21:09 UTC |
 
@@ -789,7 +790,7 @@ Numărul de diagnostice corecte din cele 2 repetări, pe caz și celulă (în ce
 | Seed-uri | cazuri 58 202 (Q58) și 60 202 (noi); ordinea 60 101–60 103; validarea 60 303; abțineri 60 304 |
 | Jurnale | `data/rulari_*.jsonl` (fiecare apel, cu răspunsul, tokenii, costul, durata, ID-ul mesajului); `data/apeluri_api.jsonl`; `data/sesiuni.jsonl` |
 | Înghețare și audit | `v1.0-inghetat` (`c2f9173`), `scripts/SHA256SUMS`; audit pe `8d33462` (`raport/audit/`, `raport/triere_audit_8d33462.md`) |
-| Mediu | rulare: Windows 11, Python 3.14.6, laptop Ryzen 7 5825U, 32 GB RAM; analiză: Python 3.13 |
+| Mediu | modelul: serverele Anthropic, prin API; scripturile: laptop Ryzen 7 5825U, 32 GB RAM, Windows 11, Python 3.14.6; analiza: Python 3.13 |
 | Durată, cost | pilot 5 min, 0,55 USD; principal 2 h 2 min, 13,33 USD |
 | Disponibilitate | repo; CC BY 4.0 (conținut), MIT (cod) |
 
