@@ -30,6 +30,9 @@ def fisa() -> str:
 
 
 if __name__ == "__main__":
-    p = C.REZULTATE / "principal" / "fisa_abtineri.csv"
+    # Scrie intr-un fisier nou: fisa adnotata (fisa_abtineri.csv) nu se suprascrie (evaluarea independenta, 12).
+    p = C.REZULTATE / "principal" / "fisa_abtineri_necompletata.csv"
+    if p.exists():
+        sys.exit(f"OPRIT: {p.name} exista deja; sterge-l sau compara-l cu fisa adnotata, nu o suprascrie")
     C.scrie_atomic(p, fisa())
     print(f"Scris {p.relative_to(C.ROOT)} (de citit de mana)")

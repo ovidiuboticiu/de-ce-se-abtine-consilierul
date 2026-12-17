@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "Dacă folosești acest raport, datele sau ideile lui, te rog să-l citezi astfel. / If you use this report, its data or its ideas, please cite it as below."
-title: "De ce se abține consilierul? Un experiment preînregistrat despre forma dovezii și regula de abținere a unui consilier Claude care primește concluzia unui agent mic"
-type: report
+title: "De ce se abține consilierul? Un experiment preînregistrat despre forma dovezii, regula de abținere și concluziile greșite ale unui agent mic, cu un consilier Claude"
 authors:
   - family-names: Boticiu
     given-names: Ovidiu
     affiliation: "Cercetător independent, România"
-version: "0.1"
+date-released: 2026-12-16
+version: "1.0"
 license: CC-BY-4.0
 repository-code: "https://github.com/ovidiuboticiu/de-ce-se-abtine-consilierul"
 keywords:
@@ -14,6 +14,25 @@ keywords:
   - local agents
   - advisor models
   - abstention
-  - evidence form
+  - evidence format
+  - abstention rule
   - preregistration
-abstract: "Preregistered experiment (protocol draft): on 144 generated incident cases, Claude Sonnet 5.5 receives code-built messages from a junior agent that always contain the decisive value; the form of the evidence (stated vs quoted raw), the advisor's abstention rule (strict vs relaxed) and the agent's conclusion (correct vs wrong) are crossed, measuring correct diagnoses, abstentions and acceptance of wrong conclusions. AI-assisted independent research; not human peer-reviewed."
+abstract: "Preregistered experiment on 144 generated IT incidents with code-built agent messages that always contained the decisive evidence. When the agent proposed the correct cause and left two causes unchecked, Claude Sonnet 5.5 was right in 81.9% of runs; quoting command outputs exactly and a more permissive abstention rule each raised this to 94.1% (+12.2 pp, 95% CI 7.3 to 17.0 and 8.3 to 16.3), both together to 98.6%. The advisor never accepted a wrong conclusion of the agent (0 of 1,152 runs). The gain came mostly from full-disk incidents. AI-assisted independent research; not human peer-reviewed."
+references:
+  - type: report
+    title: "Ce trimite modelul mic consilierului? Un experiment preînregistrat despre canalul de informație dintre un agent local Qwen3.5 și un consilier Claude"
+    authors:
+      - family-names: Boticiu
+        given-names: Ovidiu
+    year: 2026
+    doi: 10.5281/zenodo.25166753
+preferred-citation:
+  type: report
+  title: "De ce se abține consilierul? Un experiment preînregistrat despre forma dovezii, regula de abținere și concluziile greșite ale unui agent mic, cu un consilier Claude"
+  authors:
+    - family-names: Boticiu
+      given-names: Ovidiu
+      affiliation: "Cercetător independent, România"
+  year: 2026
+  month: 12
+  url: "https://github.com/ovidiuboticiu/de-ce-se-abtine-consilierul"

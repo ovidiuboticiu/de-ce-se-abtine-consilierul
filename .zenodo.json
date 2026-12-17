@@ -2,11 +2,33 @@
   "upload_type": "publication",
   "publication_type": "report",
   "language": "ron",
-  "title": "De ce se abține consilierul? Un experiment preînregistrat despre forma dovezii și regula de abținere a unui consilier Claude care primește concluzia unui agent mic",
+  "title": "De ce se abține consilierul? Un experiment preînregistrat despre forma dovezii, regula de abținere și concluziile greșite ale unui agent mic, cu un consilier Claude",
+  "version": "1.0",
+  "publication_date": "2026-12-16",
   "creators": [
-    {"name": "Boticiu, Ovidiu", "affiliation": "Cercetător independent, România"}
+    {
+      "name": "Boticiu, Ovidiu",
+      "affiliation": "Cercetător independent, România"
+    }
   ],
-  "description": "Descrierea (Abstract-ul raportului) se completează la publicare, înainte de release (PROTOCOL, procesul, punctul 7; L58).",
-  "keywords": ["small language models", "local agents", "advisor models", "abstention", "evidence form", "preregistration"],
-  "license": "cc-by-4.0"
+  "description": "<p><strong>Background.</strong> A small local AI agent can ask a large cloud model for help. In the author's previous experiment (<em>Ce trimite modelul mic consilierului?</em>, \"What does the small model send the advisor?\", December 2026), the advisor (Claude Sonnet 5.5) often answered \"unknown\" although the evidence was in the agent's message.</p><p><strong>Question.</strong> What reduces these abstentions without making the advisor accept the agent's wrong conclusions: how the agent presents its checks, or the advisor's abstention rule?</p><p><strong>Design.</strong> Agent messages were built by code for 144 fictional IT incidents, each with the decisive evidence and the agent's conclusion. They varied in three ways: checks summarized in words or quoted as exact outputs; the original abstention rule or a more permissive one; the agent's conclusion correct or wrong. A secondary block added the checks of the remaining causes. Each message was sent twice (3,456 valid runs). The protocol was preregistered, audited once by separate AI tools (not human peer review) and frozen with a Git tag and a SHA-256 manifest; pilot data were excluded.</p><p><strong>Results.</strong> When the agent proposed the correct cause and left two causes unchecked, the advisor found it in 81.9% of runs (checks in words, original rule). Exact quotes raised this to 94.1% (+12.2 pp, 95% CI 7.3 to 17.0), the permissive rule also to 94.1% (+12.2 pp, 8.3 to 16.3), and both together to 98.6% (+16.7 pp, 12.5 to 21.2): preregistered verdict <strong>increases</strong> for all three. The gain came mostly from full-disk incidents. When the agent wrongly proposed a cause it had itself listed as unchecked, the advisor never accepted it (0 of 1,152 runs) and corrected it in 1,139. No variant produced wrong diagnoses, so the preregistered safety criterion (10 pp margin) was met. The combination added only +4.5 pp over either change alone (<strong>practically no effect</strong>). With the remaining checks included in the message, accuracy rose to 97.9%. In all 20 abstentions read, the advisor asked for the remaining causes to be checked.</p><p><strong>Conclusion.</strong> In a similar setup, give the advisor the tested permissive abstention rule (\"answer unknown only if what you received neither contains nor determines the cause\") or ask the small agent to quote command outputs exactly; either was enough here, and the rule needs no change to the agent. If the agent has checked all causes, send the advisor all the results. Limits: messages were written by code; the wrong conclusion was of a single kind, recognizable from the message; the gain came mostly from two incident types; one advisor, on generated incidents in English.</p><p><strong>Rezumat în română (textul autoritativ).</strong></p><p><strong>Obiectiv.</strong> Un agent AI mic, local, poate cere ajutor unui model mare din cloud. În experimentul anterior al autorului, <em>Ce trimite modelul mic consilierului?</em> (decembrie 2026), consilierul (Claude Sonnet 5.5) răspundea des „nu știu”, deși dovada era în mesajul agentului. Ce reduce aceste abțineri fără să-l facă pe consilier să accepte concluziile greșite ale agentului: modul în care agentul își prezintă verificările sau regula prin care consilierul are voie să se abțină?</p><p><strong>Metodă.</strong> Am scris prin cod mesaje de agent pentru 144 de incidente informatice fictive, fiecare cu dovada decisivă și o concluzie a agentului. Mesajele difereau prin trei lucruri: verificările rezumate în cuvinte sau citate exact; regula de abținere veche sau una mai permisivă; concluzia agentului corectă sau greșită. Într-un bloc secundar, agentul raporta și verificările celor două cauze rămase. Fiecare mesaj a fost trimis de două ori (3.456 de răspunsuri valide), după un protocol fixat înainte de rulare.</p><p><strong>Rezultate.</strong> Când agentul propunea cauza corectă și lăsa două cauze neverificate, consilierul a găsit-o în 81,9% din rulări (verificări în cuvinte, regula veche). Citarea exactă a ridicat rata la 94,1% (+12,2 puncte procentuale, IC 95% [7,3; 17,0]), regula mai permisivă tot la 94,1% (+12,2 pp [8,3; 16,3]), iar amândouă la 98,6% (+16,7 pp [12,5; 21,2]): verdictul preînregistrat e <strong>crește</strong> în toate trei. Câștigul vine mai ales din incidentele cu discul plin. Când agentul propunea greșit o cauză pe care el însuși o trecea ca neverificată, consilierul n-a acceptat-o niciodată (0 din 1.152 de rulări) și a corectat-o în 1.139. Nicio variantă n-a produs diagnostice greșite, deci criteriul preînregistrat de siguranță (marja de 10 pp) a fost îndeplinit. Combinația a adus doar +4,5 pp peste fiecare schimbare singură (<strong>practic fără efect</strong>). Cu verificările cauzelor rămase în mesaj, rata a urcat la 97,9%. În toate cele 20 de abțineri citite, consilierul cerea verificarea cauzelor rămase.</p><p><strong>Concluzie.</strong> Într-o situație asemănătoare, dă-i consilierului regula de abținere permisivă testată („răspunde «nu știu» doar dacă ce ai primit nici nu conține, nici nu determină cauza”) sau cere-i agentului mic să citeze exact ieșirile comenzilor; oricare a ajuns aici, iar regula nu cere nicio schimbare la agent. Dacă agentul a verificat toate cauzele, trimite consilierului toate rezultatele. Limitele: mesajele au fost scrise de cod; concluzia greșită era de un singur fel, recognoscibilă din mesaj; câștigul vine mai ales din două tipuri de incidente; un singur consilier, pe incidente generate, în engleză.</p><p>Independent research, AI-assisted: the question, design, decisions, runs and interpretation belong to the author. Audited by separate AI tools; not human peer-reviewed. Report in Romanian (PDF in the archive: raport/raport_de_ce_se_abtine_consilierul.pdf).</p>",
+  "keywords": [
+    "small language models",
+    "local agents",
+    "advisor models",
+    "abstention",
+    "evidence format",
+    "abstention rule",
+    "preregistration",
+    "stratified bootstrap"
+  ],
+  "license": "cc-by-4.0",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25166753",
+      "relation": "continues",
+      "scheme": "doi",
+      "resource_type": "publication-report"
+    }
+  ]
 }

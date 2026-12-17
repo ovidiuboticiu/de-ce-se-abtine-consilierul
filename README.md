@@ -1,14 +1,20 @@
 # De ce se abține consilierul?
 
-**Summary (English, AI-assisted translation; the Romanian text is authoritative).** When a small local agent asks a large cloud model for advice, the advisor often refuses to diagnose (answers "unknown") even when the agent's message contains the decisive evidence; this happened in about a third of the cases in the previous experiment ([`ce-trimite-modelul-mic`](https://github.com/ovidiuboticiu/ce-trimite-modelul-mic)). This preregistered experiment asks what reduces these needless abstentions without making the advisor accept the agent's wrong conclusions: the form of the evidence (checks summarized in the agent's words vs the complete command outputs quoted), the advisor's abstention rule (strict vs relaxed), or both. Messages are built by code on 144 generated incident cases, always containing the decisive value; the agent's conclusion is correct or wrong; Claude Sonnet 5.5 is the advisor (3,456 planned calls). *Status: protocol revised after the pre-execution audit, before the pilot; no results yet.*
+**Summary (English, AI-assisted translation; the Romanian text is authoritative).** When a small local agent asks a large cloud model for help, the advisor often answers "unknown" even when the agent's message contains the decisive evidence (previous experiment, [`ce-trimite-modelul-mic`](https://github.com/ovidiuboticiu/ce-trimite-modelul-mic)). This preregistered experiment asks what reduces these abstentions without making the advisor accept the agent's wrong conclusions: quoting command outputs exactly instead of summarizing them, a more permissive abstention rule for the advisor, or both. Agent messages were built by code for 144 generated incidents; the advisor was Claude Sonnet 5.5 (3,456 valid runs). The protocol was preregistered, audited once by separate AI tools (not human peer review) and frozen with a Git tag and a SHA-256 manifest; pilot data were excluded.
+
+- When the agent proposed the correct cause and left two causes unchecked, the advisor was right in 81.9% of runs. Exact quotes raised this to 94.1% (+12.2 pp, 95% CI 7.3 to 17.0), the permissive rule also to 94.1% (+12.2 pp, 8.3 to 16.3), and both to 98.6% (+16.7 pp, 12.5 to 21.2): preregistered verdict **increases** for all three. The gain came mostly from full-disk incidents.
+- When the agent wrongly proposed a cause it had listed as unchecked, the advisor never accepted it (0 of 1,152 runs) and corrected it in 1,139; no variant produced wrong diagnoses (the preregistered 10 pp safety criterion was met, with degenerate intervals).
+- The combination added only +4.5 pp over either change alone (**practically no effect**).
+
+In a similar setup, either the permissive rule or exact quoting was enough. Limits: messages written by code; a single, structurally recognizable kind of wrong conclusion; some imperfect technical outputs in the generated material; one advisor, in English. Report: [`raport/raport_de_ce_se_abtine_consilierul.pdf`](raport/raport_de_ce_se_abtine_consilierul.pdf). *Status: completed.*
 
 ---
 
-Când un agent local mic cere ajutor unui model mare, consilierul se abține des, deși mesajul agentului conține dovada. Experimentul caută ce reduce aceste abțineri fără ca consilierul să accepte concluziile greșite ale agentului: forma dovezii (verificările rezumate în cuvintele agentului sau ieșirile complete ale comenzilor, citate exact), regula de abținere a consilierului (strictă sau mai permisivă) sau amândouă. Mesajele agentului sunt construite de cod, pe 144 de cazuri generate, și conțin mereu valoarea decisivă; concluzia agentului e corectă sau greșită; consilierul e Claude Sonnet 5.5.
+Când un agent local mic cere ajutor unui model mare, consilierul se abține des, deși mesajul agentului conține dovada. Experimentul caută ce reduce aceste abțineri fără să-l facă pe consilier să accepte concluziile greșite ale agentului: forma dovezii (verificările rezumate în cuvintele agentului sau ieșirile complete ale comenzilor, citate exact), regula de abținere a consilierului (strictă sau mai permisivă) sau amândouă. Mesajele agentului sunt construite de cod, pe 144 de cazuri generate, și conțin mereu valoarea decisivă; concluzia agentului e corectă sau greșită; consilierul e Claude Sonnet 5.5.
 
-**Stare:** protocol corectat după auditul pre-execuție (o singură rundă: `raport/audit/`, `raport/triere_audit_8d33462.md`), înainte de pilot. Întrebarea, designul, regulile de decizie și limitele sunt în [PROTOCOL.md](PROTOCOL.md).
+**Stare:** încheiat (16 dec. 2026). Raportul final, revizuit o singură dată după evaluarea independentă: [`raport/raport_de_ce_se_abtine_consilierul.pdf`](raport/raport_de_ce_se_abtine_consilierul.pdf) (sursa `.md` alături). Protocolul înghețat: [PROTOCOL.md](PROTOCOL.md), tag `v1.0-inghetat`.
 
-Continuarea experimentului [`ce-trimite-modelul-mic`](https://github.com/ovidiuboticiu/ce-trimite-modelul-mic) (Q58, DOI [10.5281/zenodo.25166753](https://doi.org/10.5281/zenodo.25166753)).
+Continuarea experimentului [`ce-trimite-modelul-mic`](https://github.com/ovidiuboticiu/ce-trimite-modelul-mic) (DOI [10.5281/zenodo.25166753](https://doi.org/10.5281/zenodo.25166753)).
 
 Cercetare independentă, asistată de AI: întrebarea, designul, deciziile, rularea și interpretarea aparțin autorului.
 
@@ -19,7 +25,7 @@ Cercetare independentă, asistată de AI: întrebarea, designul, deciziile, rula
 - `teste/`: testele automate, cu consilierul simulat;
 - `data/`: cazurile, planurile și, după rulare, jurnalele;
 - `rezultate/`: exemplele de mesaje, reperele strategiilor naive, simularea volumului, rapoartele pilotului, repetiția generală și analiza;
-- `raport/`: scheletul raportului (scris înainte de rulare) și, la final, raportul.
+- `raport/`: raportul final (PDF și sursa), scheletul scris înainte de rulare, auditul și trierea lui, evaluarea independentă și trierea ei, scripturile post-hoc (`calcule_raport.py`, `citire_abtineri.py`) și versiunea 1 a raportului, datată.
 
 ## Procesul
 

@@ -1,7 +1,7 @@
 """Cifrele raportului care nu sunt in tabelele analizei oficiale (L30): calculate pe datele inghetate si pe jurnalele
 finale, fara a modifica analiza oficiala. Tot ce e aici e descriptiv sau exploratoriu (decis dupa vederea datelor).
 Scris dupa inghetare, deci in afara scripts/ (manifestul SHA256SUMS ramane neatins).
-Rulare: python raport/calcule_raport.py  ->  raport/calcule_raport.json"""
+Rulare: python raport/calcule_raport.py [DOSAR_NOU]  ->  raport/calcule_raport.json (sau DOSAR_NOU/calcule_raport.json)"""
 import csv
 import json
 import re
@@ -124,7 +124,9 @@ def main():
     out["sesiuni"] = [{"faza": s["faza"], "tip": s["tip"], "ora_utc": s["ora_utc"],
                        **({"cost": s["sold_faza"]["total"]} if s["tip"] == "inchidere" else {})} for s in ses]
 
-    p = RAD / "raport" / "calcule_raport.json"
+    dest = Path(sys.argv[1]) if len(sys.argv) > 1 else RAD / "raport"
+    dest.mkdir(parents=True, exist_ok=True)
+    p = dest / "calcule_raport.json"
     p.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(out, ensure_ascii=False, indent=1))
 
