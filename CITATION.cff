@@ -6,6 +6,7 @@ authors:
     given-names: Ovidiu
     affiliation: "Cercetător independent, România"
 date-released: 2026-12-16
+doi: 10.5281/zenodo.25324507
 version: "1.0"
 license: CC-BY-4.0
 repository-code: "https://github.com/ovidiuboticiu/de-ce-se-abtine-consilierul"
@@ -35,4 +36,5 @@ preferred-citation:
       affiliation: "Cercetător independent, România"
   year: 2026
   month: 12
-  url: "https://github.com/ovidiuboticiu/de-ce-se-abtine-consilierul"
+  doi: 10.5281/zenodo.25324507
+  url: "https://doi.org/10.5281/zenodo.25324507"

@@ -1,12 +1,14 @@
 # De ce se abține consilierul?
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25324507.svg)](https://doi.org/10.5281/zenodo.25324507)
+
 **Summary (English, AI-assisted translation; the Romanian text is authoritative).** When a small local agent asks a large cloud model for help, the advisor often answers "unknown" even when the agent's message contains the decisive evidence (previous experiment, [`ce-trimite-modelul-mic`](https://github.com/ovidiuboticiu/ce-trimite-modelul-mic)). This preregistered experiment asks what reduces these abstentions without making the advisor accept the agent's wrong conclusions: quoting command outputs exactly instead of summarizing them, a more permissive abstention rule for the advisor, or both. Agent messages were built by code for 144 generated incidents; the advisor was Claude Sonnet 5.5 (3,456 valid runs). The protocol was preregistered, audited once by separate AI tools (not human peer review) and frozen with a Git tag and a SHA-256 manifest; pilot data were excluded.
 
 - When the agent proposed the correct cause and left two causes unchecked, the advisor was right in 81.9% of runs. Exact quotes raised this to 94.1% (+12.2 pp, 95% CI 7.3 to 17.0), the permissive rule also to 94.1% (+12.2 pp, 8.3 to 16.3), and both to 98.6% (+16.7 pp, 12.5 to 21.2): preregistered verdict **increases** for all three. The gain came mostly from full-disk incidents.
 - When the agent wrongly proposed a cause it had listed as unchecked, the advisor never accepted it (0 of 1,152 runs) and corrected it in 1,139; no variant produced wrong diagnoses (the preregistered 10 pp safety criterion was met, with degenerate intervals).
 - The combination added only +4.5 pp over either change alone (**practically no effect**).
 
-In a similar setup, either the permissive rule or exact quoting was enough. Limits: messages written by code; a single, structurally recognizable kind of wrong conclusion; some imperfect technical outputs in the generated material; one advisor, in English. Report: [`raport/raport_de_ce_se_abtine_consilierul.pdf`](raport/raport_de_ce_se_abtine_consilierul.pdf). *Status: completed.*
+In a similar setup, either the permissive rule or exact quoting was enough. Limits: messages written by code; a single, structurally recognizable kind of wrong conclusion; some imperfect technical outputs in the generated material; one advisor, in English. Report: [`raport/raport_de_ce_se_abtine_consilierul.pdf`](raport/raport_de_ce_se_abtine_consilierul.pdf). Archived on Zenodo: [10.5281/zenodo.25324507](https://doi.org/10.5281/zenodo.25324507). *Status: completed.*
 
 ---
 
@@ -17,6 +19,8 @@ Când un agent local mic cere ajutor unui model mare, consilierul se abține des
 Continuarea experimentului [`ce-trimite-modelul-mic`](https://github.com/ovidiuboticiu/ce-trimite-modelul-mic) (DOI [10.5281/zenodo.25166753](https://doi.org/10.5281/zenodo.25166753)).
 
 Cercetare independentă, asistată de AI: întrebarea, designul, deciziile, rularea și interpretarea aparțin autorului.
+
+**Citare:** Boticiu, O. (2026). *De ce se abține consilierul?* (v1.0). Zenodo. https://doi.org/10.5281/zenodo.25324507 (vezi și `CITATION.cff`).
 
 ## Structura
 
