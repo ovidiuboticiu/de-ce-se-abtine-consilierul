@@ -24,7 +24,7 @@ Cercetare independentă, asistată de AI: întrebarea, designul, deciziile, rula
 - `scripts/`: codul (Python 3.10+, biblioteca standard; `keyring` doar pentru cheia API din Windows Credential Manager);
 - `teste/`: testele automate, cu consilierul simulat;
 - `data/`: cazurile, planurile și, după rulare, jurnalele;
-- `rezultate/`: exemplele de mesaje, reperele strategiilor naive, simularea volumului, rapoartele pilotului, repetiția generală și analiza;
+- `rezultate/`: exemplele de mesaje, reperele strategiilor naive, simularea volumului, rapoartele pilotului, rezultatul parcurgerii complete cu un consilier simulat (repetiția generală, făcută înainte de înghețare) și analiza;
 - `raport/`: raportul final (PDF și sursa), scheletul scris înainte de rulare, auditul și trierea lui, evaluarea independentă și trierea ei, scripturile post-hoc (`calcule_raport.py`, `citire_abtineri.py`) și versiunea 1 a raportului, datată.
 
 ## Procesul
@@ -48,7 +48,7 @@ Ordinea etapelor e fixă:
 
 ## Cum se rulează
 
-Folderul de lucru de pe laptop e o clonă a acestui repo: înghețarea și rularea se fac din același loc. Înainte de orice sincronizare a clonei (`git pull`, `git reset`), datele noi din `data/` și `rezultate/` se urcă întâi în repo (L50).
+Folderul de lucru de pe laptop e o clonă a acestui repo: înghețarea și rularea se fac din același loc. Înainte de orice sincronizare a clonei (`git pull`, `git reset`), datele noi din `data/` și `rezultate/` se urcă întâi în repo.
 
 Cheia API Anthropic se citește din Windows Credential Manager (serviciul `ExploratorConexiuni`, aceeași cheie ca în experimentele anterioare) sau din variabila de mediu `ANTHROPIC_API_KEY`. Cheia nu se scrie în fișiere.
 
