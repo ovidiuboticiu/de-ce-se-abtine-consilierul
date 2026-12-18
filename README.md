@@ -103,6 +103,10 @@ sha256sum -c scripts/SHA256SUMS      # după înghețare (pe macOS: shasum -a 25
 - **Reproducerea analizei:** intrările sunt jurnalul brut (`data/rulari_principal.jsonl`), planul (`data/plan_principal.json`), jurnalul sesiunilor (`data/sesiuni.jsonl`), registrul apelurilor API (`data/apeluri_api.jsonl`), cazurile și manifestul `scripts/SHA256SUMS`. Comanda `python scripts/analiza.py --reproducere DOSAR_NOU` reface tabelele și scorurile pe caz într-un dosar nou și le compară octet cu octet (SHA-256) cu rezultatul oficial. Fișierele text au finaluri de linie LF (`.gitattributes`), ca manifestul să fie valabil și pe Windows.
 - **Replicarea:** rulările cu modelul sunt replicări, nu reproduceri: modelul prin API nu dă aceleași texte la a doua rulare. ID-ul modelului și prețurile, fixate în `scripts/comun.py` și `scripts/api.py`, se adaptează într-o copie.
 
+## Notă despre etichetele interne
+
+În protocol, în cod și în fișierele de audit apar etichete de lucru ale autorului: coduri formate din litera „Q” și două cifre (întrebările din lista lui de cercetare), din litera „L” și două cifre (lecții de proces din experimentele anterioare) și codurile constatărilor din audit (numele auditorului urmat de o literă și un număr). Experimentul anterior e [`ce-trimite-modelul-mic`](https://github.com/ovidiuboticiu/ce-trimite-modelul-mic). Protocolul și scripturile sunt înghețate cu amprente SHA-256, așa că etichetele au rămas în text. Ele nu sunt necesare pentru înțelegerea sau reproducerea experimentului: raportul final le explică în cuvinte acolo unde contează.
+
 ## Licențe
 
 Textele, datele și rezultatele: CC BY 4.0; codul: MIT. Detalii în [LICENSES.md](LICENSES.md).
